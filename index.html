@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://unpkg.com/ahdjs/build/css/index.css" />
+    <title>Document</title>
+</head>
+<body>
+    <div id="FUNNEL"></div>
+    <br>
+    <!-- <div id="FUNNELS"></div>
+    <hr>
+    <div id="INSIGHT"></div>
+    <br>
+    <div id="INSIGHT_M"></div>
+    <hr>
+    <div id="APPS"></div>
+    <br>
+    <div id="APPS_M"></div>
+    <hr>
+    <div id="GALLERY"></div>
+    <br>
+    <div id="GALLERY_M"></div> -->
+
+
+    <script src="https://unpkg.com/ahdjs/build/index.js"></script>
+    <script>
+        const AHDjs = window.AHDjs.default;
+
+        const ahdJs = AHDjs(undefined, {
+            applicationId: "6754c71afc22646fb4a77d0b",
+            apiHost: 'https://pagepilot.fabbuilder.com',
+            visitorId: 'test-user-1',
+            showProgressbar: false,
+        });
+
+        async function renderBanners() {
+            await Promise.all([
+                ahdJs.renderAppBanner('FUNNEL', true),
+                // ahdJs.renderAppBanner('FUNNELS', true),
+                // ahdJs.renderAppBanner('INSIGHT', true),
+                // ahdJs.renderAppBanner('INSIGHT_M', true),
+                // ahdJs.renderAppBanner('APPS', true),
+                // ahdJs.renderAppBanner('APPS_M', true),
+                // ahdJs.renderAppBanner('GALLERY', true),
+                // ahdJs.renderAppBanner('GALLERY_M', true),
+            ]);
+        }
+
+        renderBanners();
+    </script>
+</body>
+</html>
