@@ -54,6 +54,7 @@ body {
   color: #334155;
   text-rendering: optimizeLegibility;
   margin: 0;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 h1, h2, h3, h4 {
@@ -64,6 +65,70 @@ h1, h2, h3, h4 {
 ::selection {
   background: rgba(68, 64, 204, 0.18);
 }
+
+/* ── Dark theme (class-based, toggled on <html> by site.js) ── */
+html.dark {
+  color: #cbd5e1;
+}
+html.dark body {
+  background-color: #0b1120;
+  color: #cbd5e1;
+}
+html.dark h1,
+html.dark h2,
+html.dark h3,
+html.dark h4 {
+  color: #f1f5f9;
+}
+html.dark ::selection {
+  background: rgba(129, 140, 248, 0.32);
+}
+
+/* ── Dark-surface parity with React (mirrors index.css @layer utilities) ──
+   The HTML markup uses the Tailwind slate-900/800 family for dark surfaces via
+   `dark:` variant classes, while React remaps its light utilities to a darker
+   custom navy (#0b1120 page, #111827 surfaces). Retarget the specific `dark:`
+   surface utilities used in the markup to React's values so cards, the header,
+   and panels read identically.
+
+   Note: Tailwind compiles a `dark:bg-slate-800` class to the selector
+   `.dark\:bg-slate-800:is(.dark *)` — the whole token is the class name, gated
+   by `:is(.dark *)`. Since `:is()` takes the specificity of its most specific
+   argument (`.dark *` = 0,1,0), that rule is (0,2,0). Prefixing with `html`
+   here gives `html.dark .dark\:bg-slate-800` = (0,2,1), which wins regardless
+   of the CDN's later injection order. */
+html.dark .dark\:bg-slate-900\/80 { background-color: rgba(17, 24, 39, 0.8); }  /* header — React bg-white/80 */
+html.dark .dark\:bg-slate-900\/40 { background-color: #1e293b; }               /* demo-block code panel — React bg-slate-50 */
+html.dark .dark\:bg-slate-800 { background-color: #111827; }                    /* cards / code — React bg-white */
+/* PropertyCard surface. React's card is `bg-slate-50` → a SOLID #1e293b. The HTML
+   markup uses `dark:bg-slate-800/60`, which is 60% opaque and composites over the
+   #0b1120 page — same hex family, but visibly darker/flatter once blended. Force
+   the solid value so it renders identically to React. */
+html.dark .dark\:bg-slate-800\/60 { background-color: #1e293b; }           /* elevated cards — React bg-slate-50 */
+html.dark .dark\:border-slate-800 { border-color: rgba(51, 65, 85, 0.8); } /* header border — React border-slate-200/80 */
+
+/* ── PropertyCard meta badges (type / required / optional) ──
+   These three badges are written with bare light utilities and carry NO `dark:`
+   variants, so in dark mode they render as pale light chips. React recolors the
+   same utilities through its central remap (index.css:139/141/104 and 158/141/118).
+   Scoped to `span.rounded-md` — verified to match ONLY these badges, so it can't
+   disturb the `bg-slate-200` divider (which has its own `dark:bg-slate-800`). */
+html.dark span.rounded-md.bg-emerald-50 { background-color: rgba(16, 185, 129, 0.14); }  /* React .dark .bg-emerald-50 */
+html.dark span.rounded-md.text-emerald-700 { color: #6ee7b7; }                           /* React .dark .text-emerald-700 */
+html.dark span.rounded-md.bg-rose-50 { background-color: rgba(244, 63, 94, 0.12); }      /* React .dark .bg-rose-50 */
+/* note: React intentionally leaves `text-rose-600` un-remapped, so the `required`
+   badge keeps its light rose text on the muted tint — mirrored here by omission. */
+html.dark span.rounded-md.bg-slate-200 { background-color: #475569; }                    /* React .dark .bg-slate-200 */
+html.dark span.rounded-md.text-slate-600 { color: #94a3b8; }                             /* React .dark .text-slate-600 */
+
+/* PropertyCard body copy + the `default:` meta line — all bare light utilities with
+   no `dark:` variant, so they stay too dark on the dark card. Scoped to their exact
+   class combos (verified: none of these elements carry a `dark:text-*`), leaving the
+   many other bare `text-slate-600/500/700` elements — which DO have their own dark
+   variants — untouched. Values mirror React's central remap. */
+html.dark .text-sm.leading-relaxed.text-slate-600 { color: #94a3b8; }  /* React .dark .text-slate-600 */
+html.dark span.text-slate-500 { color: #94a3b8; }                      /* React .dark .text-slate-500 */
+html.dark code.font-mono.text-slate-700 { color: #cbd5e1; }            /* React .dark .text-slate-700 */
 
 /* ── Slim inner-scroll utility (opt-in via class="scroll-slim") ── */
 .scroll-slim {
@@ -132,6 +197,30 @@ h1, h2, h3, h4 {
   max-height: 20rem;
   overflow: auto;
   white-space: pre-wrap;
+}
+
+/* ── AiPromptBlock dark theme ──
+   The card markup uses light utilities (from-brand-tint/70 to-white, text-ink,
+   text-slate-500, text-brand …) with no dark: variants, so in dark mode it
+   renders as a bright card. Remap it here to match the React app's dark look:
+   a subtle brand-tinted surface that blends into the dark page. */
+html.dark .ai-prompt-block {
+  /* from-brand/10 → transparent, over the dark page */
+  background-image: linear-gradient(
+    to bottom,
+    rgba(85, 80, 255, 0.1),
+    transparent
+  );
+  border-color: rgba(85, 80, 255, 0.25);
+}
+html.dark .ai-prompt-block .text-slate-500 {
+  color: #94a3b8;
+}
+html.dark .ai-prompt-toggle {
+  color: #a5b4fc;
+}
+html.dark .ai-prompt-toggle:hover {
+  background-color: rgba(99, 102, 241, 0.16);
 }
 
 /* ── FloatingGoogleTranslator (ported verbatim) ── */
@@ -493,4 +582,72 @@ body {
     transform: scale(2.2);
     opacity: 0;
   }
+}
+
+/* ── Dark theme overrides for hand-rolled (non-Tailwind) widgets ── */
+
+html.dark .floating-translator-panel {
+  background: #1e293b;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+html.dark .floating-translator-panel-content .goog-te-gadget-simple {
+  background: #0f172a;
+  border-color: #334155;
+  color: #f1f5f9;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+html.dark .floating-translator-panel-content .goog-te-gadget-simple:hover {
+  background: #1e293b;
+  border-color: #4f46e5;
+}
+html.dark .floating-translator-panel-content .goog-te-gadget-simple span {
+  color: #f1f5f9 !important;
+}
+html.dark .floating-translator-panel-content .goog-te-gadget-simple span[aria-hidden="true"] {
+  color: #94a3b8 !important;
+}
+html.dark .floating-translator-help {
+  color: #94a3b8;
+}
+
+html.dark .pp-cal-grid {
+  background-color: #334155;
+  border-color: #334155;
+}
+html.dark .pp-cal-weekday {
+  background: #1e293b;
+  color: #94a3b8;
+}
+html.dark .pp-cal-day {
+  background: #0f172a;
+}
+html.dark .pp-cal-day-number {
+  color: #cbd5e1;
+}
+html.dark .pp-cal-outside-month {
+  background: #0b1220;
+}
+html.dark .pp-cal-outside-month .pp-cal-day-number {
+  color: #475569;
+}
+html.dark .pp-cal-event-chip {
+  background: rgba(85, 80, 255, 0.18);
+  color: #a5b4fc;
+}
+html.dark .pp-cal-event-chip:hover {
+  background: rgba(85, 80, 255, 0.28);
+}
+html.dark .pp-cal-more-chip {
+  color: #94a3b8;
+}
+html.dark .pp-cal-more-chip:hover {
+  color: #e2e8f0;
+}
+html.dark .pp-cal-dialog {
+  background: #1e293b;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+}
+
+html.dark .pp-countdown-tile {
+  background: #1e293b;
 }

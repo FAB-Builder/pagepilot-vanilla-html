@@ -5,9 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tours — PagePilot Playground</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <!-- Favicons (mirrors the React app's set) -->
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" sizes="120x120" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="mask-icon" href="safari-pinned-tab.svg" color="#5bbad5" />
+  <meta name="msapplication-TileColor" content="#da532c" />
+  <meta name="theme-color" content="#ffffff" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem('pp-theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if (theme === 'dark') document.documentElement.classList.add('dark');
+    })();
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           colors: {
@@ -33,19 +50,19 @@
 </head>
 <body class="font-sans">
   <div class="flex h-screen flex-col overflow-hidden">
-    <header id="site-header" class="z-20 shrink-0 border-b border-slate-200/80 bg-white/80 backdrop-blur-md"></header>
+    <header id="site-header" class="z-20 shrink-0 border-b border-slate-200/80 bg-white/80 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/80"></header>
 
     <div class="flex flex-1 overflow-hidden">
       <main class="scroll-slim flex-1 overflow-y-auto">
         <div class="mx-auto max-w-[1700px] px-4 pb-16 pt-8 sm:px-6">
-          <div class="flex gap-6 lg:gap-10">
+          <div class="lg:flex lg:gap-6 xl:gap-10">
             <aside id="doc-left-rail" class="hidden w-56 shrink-0 lg:block xl:w-64"></aside>
 
-            <div class="min-w-0 w-0 flex-1 overflow-x-hidden">
+            <div class="min-w-0 lg:w-0 lg:flex-1 overflow-x-hidden">
               <article id="tours-article">
-                <header id="tours-header" class="mb-8 border-b border-slate-200 pb-6">
-                  <h1 id="tours-title" class="mt-1 text-3xl font-bold" style="width:fit-content">Tours</h1>
-                  <p id="tours-intro" class="mt-3 text-lg leading-relaxed text-slate-600">
+                <header id="tours-header" class="mb-8 border-b border-slate-200 pb-6 dark:border-slate-700">
+                  <h1 id="tours-title" class="mt-1 text-3xl font-bold dark:text-slate-100" style="width:fit-content">Tours</h1>
+                  <p id="tours-intro" class="mt-3 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
                     A tour is a step-by-step guided walkthrough. Each step highlights an element on a page
                     and shows a tooltip card with content and next / previous controls. PagePilot fetches the
                     tour for a given <strong id="tours-intro-target">Target Page</strong> and renders it over
@@ -54,8 +71,8 @@
                 </header>
 
                 <section id="overview" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Overview</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Overview</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
                     <p id="overview-text">
                       A tour has <strong id="overview-tour-level">tour-level</strong> settings (which pages it
                       runs on, scheduling, device) and a list of <strong id="overview-steps">steps</strong>.
@@ -66,15 +83,15 @@
                 </section>
 
                 <section id="live-demo" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Live demo</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Live demo</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
                     <p id="live-demo-text">
                       Press <strong id="live-demo-cta-text">Start Tour</strong> to run the tour published
-                      against the <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">/tours</code> slug for this demo app. It
+                      against the <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">/tours</code> slug for this demo app. It
                       highlights the sample buttons below.
                     </p>
 
-                    <div class="demo-block mb-6 overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-card">
+                    <div class="demo-block mb-6 overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-card dark:border-slate-700/80 dark:bg-slate-800">
                       <div class="px-6 py-6">
                         <div id="tours-live-demo" class="flex flex-col gap-4">
                           <div id="tours-live-controls" class="flex items-center gap-3">
@@ -92,26 +109,26 @@
                             </span>
                           </div>
 
-                          <div id="tours-demo-stage" class="flex flex-wrap items-center gap-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-5">
+                          <div id="tours-demo-stage" class="flex flex-wrap items-center gap-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-5 dark:border-slate-600 dark:bg-slate-800/60">
                             <button id="demo-create" type="button" class="rounded-lg bg-brand px-3.5 py-2 text-sm text-white">+ Create project</button>
-                            <button id="demo-search" type="button" class="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm">Search</button>
-                            <button id="demo-settings" type="button" class="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm">Settings</button>
+                            <button id="demo-search" type="button" class="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200">Search</button>
+                            <button id="demo-settings" type="button" class="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm dark:border-slate-600 dark:bg-slate-700 dark:text-slate-200">Settings</button>
                             <div id="demo-profile" title="Profile" class="ml-auto grid h-9 w-9 place-items-center rounded-full bg-brand-tint text-sm font-bold text-brand">JD</div>
                           </div>
                         </div>
                       </div>
-                      <div class="border-t border-dashed border-slate-200 px-6 pb-4 pt-4">
+                      <div class="border-t border-dashed border-slate-200 px-6 pb-4 pt-4 dark:border-slate-700">
                         <div class="flex items-start justify-between gap-3">
                           <div>
-                            <span class="text-sm font-semibold text-ink">Start a tour</span>
-                            <p class="mt-1 text-sm leading-relaxed text-slate-500">Calls <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">showHighlights("/tours", true)</code> after initializing the client.</p>
+                            <span class="text-sm font-semibold text-ink dark:text-slate-100">Start a tour</span>
+                            <p class="mt-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">Calls <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">showHighlights("/tours", true)</code> after initializing the client.</p>
                           </div>
-                          <button type="button" class="demo-block-toggle flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-brand" aria-expanded="true" title="Hide code">
+                          <button type="button" class="demo-block-toggle flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-brand dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-brand" aria-expanded="true" title="Hide code">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>Hide code
                           </button>
                         </div>
                       </div>
-                      <div class="demo-block-code bg-slate-50 px-6 pb-6 pt-4">
+                      <div class="demo-block-code bg-slate-50 px-6 pb-6 pt-4 dark:bg-slate-900/40">
                         <div class="code-snippet overflow-hidden rounded-xl border border-slate-800 shadow-sm">
                           <div class="flex items-center justify-between border-b border-white/5 bg-[#1e1e2e] px-4 py-2">
                             <div class="flex items-center gap-1.5">
@@ -148,35 +165,35 @@ window.addEventListener('beforeunload', () =&gt; ahdJs?.stop());">
                 </section>
 
                 <section id="integration" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Integration</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Integration</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
                     <p id="integration-text">
                       Integrating a tour takes three things: load the SDK, create the client once, then
-                      call <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">showHighlights(slug, true)</code> for the page you want the tour to run on.
+                      call <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">showHighlights(slug, true)</code> for the page you want the tour to run on.
                     </p>
 
-                    <ol class="my-4 space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-600">
-                      <li><strong class="text-ink">1. Install</strong> — add the <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">ahdjs</code> script tag (or npm install ahdjs) to your page.</li>
-                      <li><strong class="text-ink">2. Configure</strong> — create the client with your <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">applicationId</code> and pass the logged-in user's id as <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">visitorId</code>.</li>
-                      <li><strong class="text-ink">3. Run once</strong> — call <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">initializeSiteMap()</code> then <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">showHighlights("/tours", true)</code> after the target elements exist on the page (a <code class="font-mono text-[13px]">DOMContentLoaded</code> listener is the usual place).</li>
+                    <ol class="my-4 space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-400">
+                      <li><strong class="text-ink dark:text-slate-100">1. Install</strong> — add the <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">ahdjs</code> script tag (or npm install ahdjs) to your page.</li>
+                      <li><strong class="text-ink dark:text-slate-100">2. Configure</strong> — create the client with your <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">applicationId</code> and pass the logged-in user's id as <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">visitorId</code>.</li>
+                      <li><strong class="text-ink dark:text-slate-100">3. Run once</strong> — call <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">initializeSiteMap()</code> then <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">showHighlights("/tours", true)</code> after the target elements exist on the page (a <code class="font-mono text-[13px]">DOMContentLoaded</code> listener is the usual place).</li>
                     </ol>
 
-                    <h3 class="mt-6 text-base font-semibold text-ink">Vanilla JS (script tag)</h3>
+                    <h3 class="mt-6 text-base font-semibold text-ink dark:text-slate-100">Vanilla JS (script tag)</h3>
                     <p class="text-sm text-slate-600">Best when PagePilot lives on a plain HTML page. Load the SDK and its CSS once, then run it from a script block.</p>
 
-                    <div class="demo-block mb-6 overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-card">
-                      <div class="border-t border-dashed border-slate-200 px-6 pb-4 pt-4">
+                    <div class="demo-block mb-6 overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-card dark:border-slate-700/80 dark:bg-slate-800">
+                      <div class="border-t border-dashed border-slate-200 px-6 pb-4 pt-4 dark:border-slate-700">
                         <div class="flex items-start justify-between gap-3">
                           <div>
-                            <span class="text-sm font-semibold text-ink">Initialize and run a tour</span>
-                            <p class="mt-1 text-sm leading-relaxed text-slate-500"><code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">showHighlights("/tours", true)</code> renders the tour for that slug once the sitemap is ready.</p>
+                            <span class="text-sm font-semibold text-ink dark:text-slate-100">Initialize and run a tour</span>
+                            <p class="mt-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400"><code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">showHighlights("/tours", true)</code> renders the tour for that slug once the sitemap is ready.</p>
                           </div>
-                          <button type="button" class="demo-block-toggle flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-brand" aria-expanded="true" title="Hide code">
+                          <button type="button" class="demo-block-toggle flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-brand dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-brand" aria-expanded="true" title="Hide code">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>Hide code
                           </button>
                         </div>
                       </div>
-                      <div class="demo-block-code bg-slate-50 px-6 pb-6 pt-4">
+                      <div class="demo-block-code bg-slate-50 px-6 pb-6 pt-4 dark:bg-slate-900/40">
                         <div class="code-snippet overflow-hidden rounded-xl border border-slate-800 shadow-sm">
                           <div class="flex items-center justify-between border-b border-white/5 bg-[#1e1e2e] px-4 py-2">
                             <div class="flex items-center gap-1.5">
@@ -211,8 +228,8 @@ window.addEventListener('beforeunload', () =&gt; ahdJs?.stop());">
                 </section>
 
                 <section id="ai-prompt" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Integrate using AI</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Integrate using AI</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
                     <p class="text-sm text-slate-600">Don't want to wire it by hand? Hand this prompt to Cursor, Claude, or GitHub Copilot — it walks through install, config, and the <code class="font-mono text-[13px]">showHighlights</code> call so the tour loads on the right page.</p>
                     <div id="tours-ai-prompt" class="ai-prompt-block mb-6 overflow-hidden rounded-xl border border-brand/20 bg-gradient-to-b from-brand-tint/70 to-white shadow-card">
                       <div class="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
@@ -221,7 +238,7 @@ window.addEventListener('beforeunload', () =&gt; ahdJs?.stop());">
                             <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.8L20 9.5l-5.8 1.9L12 17l-1.9-5.8L4 9.5l5.8-1.6L12 2z"/></svg>
                           </div>
                           <div>
-                            <p class="text-sm font-semibold text-ink">Integrate using AI</p>
+                            <p class="text-sm font-semibold text-ink dark:text-slate-100">Integrate using AI</p>
                             <p class="mt-0.5 text-sm leading-relaxed text-slate-500">Copy this prompt into Cursor, Claude, or GitHub Copilot and let it wire PagePilot into your codebase, step by step.</p>
                           </div>
                         </div>
@@ -286,25 +303,25 @@ Add brief comments explaining what each step does.</pre>
                 </section>
 
                 <section id="target-page" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Target Page</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
-                    <p id="target-page-text">The page (slug) where the tour appears. PagePilot matches the visitor's current URL path against this slug; when it matches, the tour renders. It must start with a <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">/</code>.</p>
-                    <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Target Page</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
+                    <p id="target-page-text">The page (slug) where the tour appears. PagePilot matches the visitor's current URL path against this slug; when it matches, the tour renders. It must start with a <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">/</code>.</p>
+                    <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/60">
                       <div class="mb-2 flex flex-wrap items-center gap-2 text-xs">
                         <span class="rounded-md bg-emerald-50 px-2 py-0.5 font-mono text-emerald-700">string</span>
                         <span class="rounded-md bg-rose-50 px-2 py-0.5 font-medium text-rose-600">required</span>
                         <span class="text-slate-500">default: <code class="font-mono text-slate-700">'/'</code></span>
                       </div>
-                      <div class="text-sm leading-relaxed text-slate-600">The URL path the tour is bound to, e.g. <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">/dashboard</code> or <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">/tours</code>. In code this is the first argument to <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">showHighlights(slug, refetch)</code>.</div>
+                      <div class="text-sm leading-relaxed text-slate-600">The URL path the tour is bound to, e.g. <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">/dashboard</code> or <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">/tours</code>. In code this is the first argument to <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">showHighlights(slug, refetch)</code>.</div>
                     </div>
                   </div>
                 </section>
 
                 <section id="alt-target-page" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Alternative Target Page</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
-                    <p>Additional slugs the same tour should also run on. Useful when the same screen is reached via multiple URLs (e.g. <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">/home</code> and <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">/dashboard</code>). Each alternative must also start with <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">/</code>.</p>
-                    <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Alternative Target Page</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
+                    <p>Additional slugs the same tour should also run on. Useful when the same screen is reached via multiple URLs (e.g. <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">/home</code> and <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">/dashboard</code>). Each alternative must also start with <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">/</code>.</p>
+                    <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/60">
                       <div class="mb-2 flex flex-wrap items-center gap-2 text-xs">
                         <span class="rounded-md bg-emerald-50 px-2 py-0.5 font-mono text-emerald-700">string[]</span>
                         <span class="rounded-md bg-slate-200 px-2 py-0.5 font-medium text-slate-600">optional</span>
@@ -316,10 +333,10 @@ Add brief comments explaining what each step does.</pre>
                 </section>
 
                 <section id="selector" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Element / Selector</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
-                    <p id="selector-text">Per step, the <strong>Element ID</strong> (CSS selector) of the element to highlight. The tooltip anchors to this element. On this demo page the selectors are <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">#demo-create</code>, <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">#demo-search</code>, <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">#demo-settings</code> and <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">#demo-profile</code>.</p>
-                    <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Element / Selector</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
+                    <p id="selector-text">Per step, the <strong>Element ID</strong> (CSS selector) of the element to highlight. The tooltip anchors to this element. On this demo page the selectors are <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">#demo-create</code>, <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">#demo-search</code>, <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">#demo-settings</code> and <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">#demo-profile</code>.</p>
+                    <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/60">
                       <div class="mb-2 flex flex-wrap items-center gap-2 text-xs">
                         <span class="rounded-md bg-emerald-50 px-2 py-0.5 font-mono text-emerald-700">string</span>
                         <span class="rounded-md bg-rose-50 px-2 py-0.5 font-medium text-rose-600">required</span>
@@ -330,46 +347,46 @@ Add brief comments explaining what each step does.</pre>
                 </section>
 
                 <section id="position" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Position</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Position</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
                     <p id="position-text">Where the tooltip card sits relative to the highlighted element.</p>
-                    <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                    <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/60">
                       <div class="mb-2 flex flex-wrap items-center gap-2 text-xs">
                         <span class="rounded-md bg-emerald-50 px-2 py-0.5 font-mono text-emerald-700">'top' | 'bottom' | 'left' | 'right'</span>
                         <span class="rounded-md bg-slate-200 px-2 py-0.5 font-medium text-slate-600">optional</span>
                         <span class="text-slate-500">default: <code class="font-mono text-slate-700">'bottom'</code></span>
                       </div>
-                      <div class="text-sm leading-relaxed text-slate-600">Placement of the step tooltip. Falls back to <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">bottom</code> when not set.</div>
+                      <div class="text-sm leading-relaxed text-slate-600">Placement of the step tooltip. Falls back to <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">bottom</code> when not set.</div>
                     </div>
                     <div id="position-grid" class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
-                      <div class="rounded-lg border border-slate-200 bg-white px-3 py-4 text-center text-sm font-medium capitalize text-slate-700">top</div>
-                      <div class="rounded-lg border border-slate-200 bg-white px-3 py-4 text-center text-sm font-medium capitalize text-slate-700">bottom</div>
-                      <div class="rounded-lg border border-slate-200 bg-white px-3 py-4 text-center text-sm font-medium capitalize text-slate-700">left</div>
-                      <div class="rounded-lg border border-slate-200 bg-white px-3 py-4 text-center text-sm font-medium capitalize text-slate-700">right</div>
+                      <div class="rounded-lg border border-slate-200 bg-white px-3 py-4 text-center text-sm font-medium capitalize text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">top</div>
+                      <div class="rounded-lg border border-slate-200 bg-white px-3 py-4 text-center text-sm font-medium capitalize text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">bottom</div>
+                      <div class="rounded-lg border border-slate-200 bg-white px-3 py-4 text-center text-sm font-medium capitalize text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">left</div>
+                      <div class="rounded-lg border border-slate-200 bg-white px-3 py-4 text-center text-sm font-medium capitalize text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">right</div>
                     </div>
                   </div>
                 </section>
 
                 <section id="backdrop" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Backdrop</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
-                    <p id="backdrop-text">The dimmed overlay drawn behind the highlighted element to focus attention. Its color is controlled by <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">backdropColor</code> on the step's layout. A cut-out around the target element keeps it bright while the rest of the page is dimmed.</p>
-                    <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Backdrop</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
+                    <p id="backdrop-text">The dimmed overlay drawn behind the highlighted element to focus attention. Its color is controlled by <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">backdropColor</code> on the step's layout. A cut-out around the target element keeps it bright while the rest of the page is dimmed.</p>
+                    <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/60">
                       <div class="mb-2 flex flex-wrap items-center gap-2 text-xs">
                         <span class="rounded-md bg-emerald-50 px-2 py-0.5 font-mono text-emerald-700">string (hex color)</span>
                         <span class="rounded-md bg-slate-200 px-2 py-0.5 font-medium text-slate-600">optional</span>
                         <span class="text-slate-500">default: <code class="font-mono text-slate-700">'#F5F5F5'</code></span>
                       </div>
-                      <div class="text-sm leading-relaxed text-slate-600">Backdrop / overlay color for the step. Set per step via the step's EmailLayout <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">backdropColor</code>.</div>
+                      <div class="text-sm leading-relaxed text-slate-600">Backdrop / overlay color for the step. Set per step via the step's EmailLayout <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">backdropColor</code>.</div>
                     </div>
                   </div>
                 </section>
 
                 <section id="device-language" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Device &amp; Language</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Device &amp; Language</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
                     <p id="device-language-text">Restrict where the tour shows and which localized content is served.</p>
-                    <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                    <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/60">
                       <div class="mb-2 flex flex-wrap items-center gap-2 text-xs">
                         <span class="rounded-md bg-emerald-50 px-2 py-0.5 font-mono text-emerald-700">'desktop' | 'tablet' | 'mobile'</span>
                         <span class="rounded-md bg-slate-200 px-2 py-0.5 font-medium text-slate-600">optional</span>
@@ -377,7 +394,7 @@ Add brief comments explaining what each step does.</pre>
                       </div>
                       <div class="text-sm leading-relaxed text-slate-600">Device the tour targets.</div>
                     </div>
-                    <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                    <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/60">
                       <div class="mb-2 flex flex-wrap items-center gap-2 text-xs">
                         <span class="rounded-md bg-emerald-50 px-2 py-0.5 font-mono text-emerald-700">'en' | 'hi'</span>
                         <span class="rounded-md bg-slate-200 px-2 py-0.5 font-medium text-slate-600">optional</span>
@@ -389,10 +406,10 @@ Add brief comments explaining what each step does.</pre>
                 </section>
 
                 <section id="scheduling" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Scheduling</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Scheduling</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
                     <p id="scheduling-text">Control when a tour is live with a start date, an end date, or "run forever". Outside the window the tour is not served.</p>
-                    <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                    <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/60">
                       <div class="mb-2 flex flex-wrap items-center gap-2 text-xs">
                         <span class="rounded-md bg-emerald-50 px-2 py-0.5 font-mono text-emerald-700">Date</span>
                         <span class="rounded-md bg-slate-200 px-2 py-0.5 font-medium text-slate-600">optional</span>
@@ -400,7 +417,7 @@ Add brief comments explaining what each step does.</pre>
                       </div>
                       <div class="text-sm leading-relaxed text-slate-600"><strong>Start date</strong> — when the tour goes live.</div>
                     </div>
-                    <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                    <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/60">
                       <div class="mb-2 flex flex-wrap items-center gap-2 text-xs">
                         <span class="rounded-md bg-emerald-50 px-2 py-0.5 font-mono text-emerald-700">Date | null</span>
                         <span class="rounded-md bg-slate-200 px-2 py-0.5 font-medium text-slate-600">optional</span>
@@ -412,10 +429,10 @@ Add brief comments explaining what each step does.</pre>
                 </section>
 
                 <section id="show-once" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Show only once</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
-                    <p id="show-once-text">When enabled, a visitor sees the tour a single time; once they finish or dismiss it, it won't show again for them (tracked per <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">visitorId</code>).</p>
-                    <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Show only once</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
+                    <p id="show-once-text">When enabled, a visitor sees the tour a single time; once they finish or dismiss it, it won't show again for them (tracked per <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">visitorId</code>).</p>
+                    <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/60">
                       <div class="mb-2 flex flex-wrap items-center gap-2 text-xs">
                         <span class="rounded-md bg-emerald-50 px-2 py-0.5 font-mono text-emerald-700">boolean</span>
                         <span class="rounded-md bg-slate-200 px-2 py-0.5 font-medium text-slate-600">optional</span>
@@ -427,25 +444,25 @@ Add brief comments explaining what each step does.</pre>
                 </section>
 
                 <section id="step-style" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Step styling</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Step styling</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
                     <p id="step-style-text">Each step's tooltip card can be styled independently.</p>
-                    <div class="scroll-slim overflow-x-auto rounded-xl border border-slate-200">
+                    <div class="scroll-slim overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
                       <table class="w-full border-collapse text-sm">
                         <thead>
-                          <tr class="bg-slate-50 text-left text-slate-500">
-                            <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold">Property</th>
-                            <th class="border-b border-slate-200 px-4 py-2.5 font-semibold">Description</th>
-                            <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold">Type</th>
-                            <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold">Default</th>
+                          <tr class="bg-slate-50 text-left text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                            <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold dark:border-slate-700">Property</th>
+                            <th class="border-b border-slate-200 px-4 py-2.5 font-semibold dark:border-slate-700">Description</th>
+                            <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold dark:border-slate-700">Type</th>
+                            <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold dark:border-slate-700">Default</th>
                           </tr>
                         </thead>
                         <tbody>
-                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">canvasColor</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Background color of the tooltip card.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string</code></td><td class="border-b border-slate-200 px-4 py-2.5"><code class="font-mono text-[13px] text-slate-700">'#FFFFFF'</code></td></tr>
-                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">textColor</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Text color inside the card.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string</code></td><td class="border-b border-slate-200 px-4 py-2.5"><code class="font-mono text-[13px] text-slate-700">'#262626'</code></td></tr>
-                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">fontFamily</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Font family for the card content.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string</code></td><td class="border-b border-slate-200 px-4 py-2.5"><code class="font-mono text-[13px] text-slate-700">'MODERN_SANS'</code></td></tr>
-                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">borderRadius / borderColor / borderWidth</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Card border styling.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string | number</code></td><td class="border-b border-slate-200 px-4 py-2.5"><span class="text-slate-400">—</span></td></tr>
-                          <tr class="align-top last:[&>td]:border-b-0"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">width / height / top / left</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Manual size and offset overrides for the card.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string | number</code></td><td class="border-b border-slate-200 px-4 py-2.5"><span class="text-slate-400">—</span></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">canvasColor</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">Background color of the tooltip card.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string</code></td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="font-mono text-[13px] text-slate-700">'#FFFFFF'</code></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">textColor</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">Text color inside the card.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string</code></td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="font-mono text-[13px] text-slate-700">'#262626'</code></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">fontFamily</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">Font family for the card content.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string</code></td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="font-mono text-[13px] text-slate-700">'MODERN_SANS'</code></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">borderRadius / borderColor / borderWidth</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">Card border styling.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string | number</code></td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><span class="text-slate-400">—</span></td></tr>
+                          <tr class="align-top last:[&>td]:border-b-0"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">width / height / top / left</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">Manual size and offset overrides for the card.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string | number</code></td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><span class="text-slate-400">—</span></td></tr>
                         </tbody>
                       </table>
                     </div>
@@ -453,42 +470,42 @@ Add brief comments explaining what each step does.</pre>
                 </section>
 
                 <section id="api" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">API reference</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
-                    <h3 class="mb-2 mt-2 text-base font-semibold text-ink">Constructor options</h3>
-                    <div class="scroll-slim overflow-x-auto rounded-xl border border-slate-200">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">API reference</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
+                    <h3 class="mb-2 mt-2 text-base font-semibold text-ink dark:text-slate-100">Constructor options</h3>
+                    <div class="scroll-slim overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
                       <table class="w-full border-collapse text-sm">
                         <thead>
-                          <tr class="bg-slate-50 text-left text-slate-500">
-                            <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold">Property</th>
-                            <th class="border-b border-slate-200 px-4 py-2.5 font-semibold">Description</th>
-                            <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold">Type</th>
-                            <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold">Default</th>
+                          <tr class="bg-slate-50 text-left text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                            <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold dark:border-slate-700">Property</th>
+                            <th class="border-b border-slate-200 px-4 py-2.5 font-semibold dark:border-slate-700">Description</th>
+                            <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold dark:border-slate-700">Type</th>
+                            <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold dark:border-slate-700">Default</th>
                           </tr>
                         </thead>
                         <tbody>
-                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">applicationId</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Your PagePilot workspace ID.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string</code></td><td class="border-b border-slate-200 px-4 py-2.5"><span class="text-slate-400">—</span></td></tr>
-                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">apiHost</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">PagePilot API host.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string</code></td><td class="border-b border-slate-200 px-4 py-2.5"><code class="font-mono text-[13px] text-slate-700">'https://pagepilot.fabbuilder.com'</code></td></tr>
-                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">visitorId</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">The current logged-in user's ID from your platform (e.g. user.id or auth.uid). PagePilot uses this to track tour progress per user — so "show only once" and analytics work correctly per individual. Pass your own unique user identifier here, not a generic placeholder.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string</code></td><td class="border-b border-slate-200 px-4 py-2.5"><span class="text-slate-400">—</span></td></tr>
-                          <tr class="align-top last:[&>td]:border-b-0"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">showProgressbar</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Whether to show a progress bar across tour steps.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">boolean</code></td><td class="border-b border-slate-200 px-4 py-2.5"><code class="font-mono text-[13px] text-slate-700">false</code></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">applicationId</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">Your PagePilot workspace ID.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string</code></td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><span class="text-slate-400">—</span></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">apiHost</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">PagePilot API host.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string</code></td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="font-mono text-[13px] text-slate-700">'https://pagepilot.fabbuilder.com'</code></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">visitorId</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">The current logged-in user's ID from your platform (e.g. user.id or auth.uid). PagePilot uses this to track tour progress per user — so "show only once" and analytics work correctly per individual. Pass your own unique user identifier here, not a generic placeholder.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string</code></td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><span class="text-slate-400">—</span></td></tr>
+                          <tr class="align-top last:[&>td]:border-b-0"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">showProgressbar</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">Whether to show a progress bar across tour steps.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">boolean</code></td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="font-mono text-[13px] text-slate-700">false</code></td></tr>
                         </tbody>
                       </table>
                     </div>
-                    <h3 class="mb-2 mt-6 text-base font-semibold text-ink">Methods</h3>
-                    <div class="scroll-slim overflow-x-auto rounded-xl border border-slate-200">
+                    <h3 class="mb-2 mt-6 text-base font-semibold text-ink dark:text-slate-100">Methods</h3>
+                    <div class="scroll-slim overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
                       <table class="w-full border-collapse text-sm">
                         <thead>
-                          <tr class="bg-slate-50 text-left text-slate-500">
-                            <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold">Property</th>
-                            <th class="border-b border-slate-200 px-4 py-2.5 font-semibold">Description</th>
-                            <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold">Type</th>
-                            <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold">Default</th>
+                          <tr class="bg-slate-50 text-left text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                            <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold dark:border-slate-700">Property</th>
+                            <th class="border-b border-slate-200 px-4 py-2.5 font-semibold dark:border-slate-700">Description</th>
+                            <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold dark:border-slate-700">Type</th>
+                            <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold dark:border-slate-700">Default</th>
                           </tr>
                         </thead>
                         <tbody>
-                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">initializeSiteMap(refetch)</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Builds the sitemap before rendering any experience.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">(refetch: boolean) =&gt; Promise&lt;void&gt;</code></td><td class="border-b border-slate-200 px-4 py-2.5"><span class="text-slate-400">—</span></td></tr>
-                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">showHighlights(slug, refetch)</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Renders the tour / highlights published for the given slug.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">(slug: string, refetch: boolean) =&gt; Promise&lt;void&gt;</code></td><td class="border-b border-slate-200 px-4 py-2.5"><span class="text-slate-400">—</span></td></tr>
-                          <tr class="align-top last:[&>td]:border-b-0"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">stop()</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Stops the currently running tour.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">() =&gt; void</code></td><td class="border-b border-slate-200 px-4 py-2.5"><span class="text-slate-400">—</span></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">initializeSiteMap(refetch)</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">Builds the sitemap before rendering any experience.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">(refetch: boolean) =&gt; Promise&lt;void&gt;</code></td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><span class="text-slate-400">—</span></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">showHighlights(slug, refetch)</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">Renders the tour / highlights published for the given slug.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">(slug: string, refetch: boolean) =&gt; Promise&lt;void&gt;</code></td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><span class="text-slate-400">—</span></td></tr>
+                          <tr class="align-top last:[&>td]:border-b-0"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">stop()</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">Stops the currently running tour.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">() =&gt; void</code></td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><span class="text-slate-400">—</span></td></tr>
                         </tbody>
                       </table>
                     </div>

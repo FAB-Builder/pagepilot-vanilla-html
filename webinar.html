@@ -5,9 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Webinar — PagePilot Playground</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <!-- Favicons (mirrors the React app's set) -->
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" sizes="120x120" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="mask-icon" href="safari-pinned-tab.svg" color="#5bbad5" />
+  <meta name="msapplication-TileColor" content="#da532c" />
+  <meta name="theme-color" content="#ffffff" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem('pp-theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if (theme === 'dark') document.documentElement.classList.add('dark');
+    })();
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           colors: {
@@ -36,17 +53,17 @@
 </head>
 <body class="font-sans">
   <div class="flex h-screen flex-col overflow-hidden">
-    <header id="site-header" class="z-20 shrink-0 border-b border-slate-200/80 bg-white/80 backdrop-blur-md"></header>
+    <header id="site-header" class="z-20 shrink-0 border-b border-slate-200/80 bg-white/80 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/80"></header>
     <div class="flex flex-1 overflow-hidden">
       <main class="scroll-slim flex-1 overflow-y-auto">
         <div class="mx-auto max-w-[1700px] px-4 pb-16 pt-8 sm:px-6">
-          <div class="flex gap-6 lg:gap-10">
+          <div class="lg:flex lg:gap-6 xl:gap-10">
             <aside id="doc-left-rail" class="hidden w-56 shrink-0 lg:block xl:w-64"></aside>
-            <div class="min-w-0 w-0 flex-1 overflow-x-hidden">
+            <div class="min-w-0 lg:w-0 lg:flex-1 overflow-x-hidden">
               <article>
-                <header class="mb-8 border-b border-slate-200 pb-6">
-                  <h1 class="mt-1 text-3xl font-bold" style="width:fit-content">Webinar</h1>
-                  <p class="mt-3 text-lg leading-relaxed text-slate-600">
+                <header class="mb-8 border-b border-slate-200 pb-6 dark:border-slate-700">
+                  <h1 class="mt-1 text-3xl font-bold dark:text-slate-100" style="width:fit-content">Webinar</h1>
+                  <p class="mt-3 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
                     Host pre-recorded video sessions with timed messages, polls, emoji reactions, and live
                     audience engagement. Page Pilot supports two approaches — a no-code setup via the
                     dashboard, and a set of REST APIs for developers to embed webinar data directly in their
@@ -55,8 +72,8 @@
                 </header>
 
                 <section id="overview" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Overview</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Overview</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
                     <p>A webinar is a scheduled video session you publish to an audience through a shareable link. Attendees optionally complete a registration form, then watch the video with your timed content — messages, polls, reactions, and viewer count badges — appearing automatically at precisely the right moments without interrupting playback.</p>
                     <h3 class="mt-4 font-semibold text-slate-800">No-code setup</h3>
                     <p>Everything is managed from <a href="https://pagepilot.fabbuilder.com/webinar" target="_blank" rel="noreferrer" class="font-medium text-brand underline underline-offset-2 hover:text-brand-dark">Page Pilot → Webinars</a>. Create a webinar, upload a video, schedule sessions, add timeline events, configure registration, and share the link — no code required. The full feature set includes:</p>
@@ -81,15 +98,15 @@
                 </section>
 
                 <section id="calendar" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Calendar view</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Calendar view</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
                     <p>Webinar sessions — including every individual occurrence of a recurring webinar — can be rendered on a full interactive calendar. The live demo below is powered by the Page Pilot demo workspace, rendered with a lightweight vanilla-JS month calendar.</p>
                     <p>Click a webinar chip (or a "+N more" chip) to see its details and join link. Navigate between months with the Back / Today / Next controls.</p>
                     <div id="webinar-calendar-ai-prompt" class="ai-prompt-block mb-6 overflow-hidden rounded-xl border border-brand/20 bg-gradient-to-b from-brand-tint/70 to-white shadow-card">
                       <div class="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
                         <div class="flex items-start gap-3">
                           <div class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-brand text-white"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.8L20 9.5l-5.8 1.9L12 17l-1.9-5.8L4 9.5l5.8-1.6L12 2z"/></svg></div>
-                          <div><p class="text-sm font-semibold text-ink">Integrate using AI</p><p class="mt-0.5 text-sm leading-relaxed text-slate-500">Copy this prompt into Cursor, Claude, or GitHub Copilot and let it wire PagePilot into your codebase, step by step.</p></div>
+                          <div><p class="text-sm font-semibold text-ink dark:text-slate-100">Integrate using AI</p><p class="mt-0.5 text-sm leading-relaxed text-slate-500">Copy this prompt into Cursor, Claude, or GitHub Copilot and let it wire PagePilot into your codebase, step by step.</p></div>
                         </div>
                         <button type="button" class="ai-prompt-copy flex shrink-0 items-center gap-1.5 self-start rounded-lg bg-brand px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-dark sm:self-center" data-prompt="Build a WebinarCalendar widget using plain HTML/CSS/JavaScript (no framework, no build step) and the Page Pilot schedule API.
 
@@ -126,24 +143,24 @@ Requirements
 - Show a loading overlay while fetching
 - Handle errors gracefully with a visible error state</pre>
                     </div>
-                    <div id="webinar-calendar-root" class="rounded-xl border border-slate-200 bg-white p-4"></div>
+                    <div id="webinar-calendar-root" class="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-800"></div>
                   </div>
                 </section>
 
                 <section id="schedule-api" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Schedule API</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
-                    <p>The <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">GET /get-webinars-schedule</code> endpoint returns every scheduled occurrence within a requested time window — including individual recurrences of repeating webinars. Each item in the response carries its own <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">occurrenceStart</code> and <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">occurrenceEnd</code> timestamps, ready to map directly to a calendar event without any extra computation.</p>
-                    <p>Requests are scoped to your <strong>workspace id</strong>. Replace <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">YOUR_WORKSPACE_ID</code> in the URL with yours — find it in <a href="https://pagepilot.fabbuilder.com/tenant" target="_blank" rel="noreferrer" class="font-medium text-brand underline underline-offset-2 hover:text-brand-dark">Page Pilot</a>.</p>
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Schedule API</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
+                    <p>The <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">GET /get-webinars-schedule</code> endpoint returns every scheduled occurrence within a requested time window — including individual recurrences of repeating webinars. Each item in the response carries its own <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">occurrenceStart</code> and <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">occurrenceEnd</code> timestamps, ready to map directly to a calendar event without any extra computation.</p>
+                    <p>Requests are scoped to your <strong>workspace id</strong>. Replace <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">YOUR_WORKSPACE_ID</code> in the URL with yours — find it in <a href="https://pagepilot.fabbuilder.com/tenant" target="_blank" rel="noreferrer" class="font-medium text-brand underline underline-offset-2 hover:text-brand-dark">Page Pilot</a>.</p>
 
-                    <div class="demo-block mb-6 overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-card">
-                      <div class="border-t border-dashed border-slate-200 px-6 pb-4 pt-4">
+                    <div class="demo-block mb-6 overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-card dark:border-slate-700/80 dark:bg-slate-800">
+                      <div class="border-t border-dashed border-slate-200 px-6 pb-4 pt-4 dark:border-slate-700">
                         <div class="flex items-start justify-between gap-3">
-                          <div><span class="text-sm font-semibold text-ink">Endpoint</span><p class="mt-1 text-sm leading-relaxed text-slate-500">Supply the date range as ISO 8601 UTC strings using bracket-notation query params.</p></div>
-                          <button type="button" class="demo-block-toggle flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-brand" aria-expanded="true" title="Hide code"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>Hide code</button>
+                          <div><span class="text-sm font-semibold text-ink dark:text-slate-100">Endpoint</span><p class="mt-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">Supply the date range as ISO 8601 UTC strings using bracket-notation query params.</p></div>
+                          <button type="button" class="demo-block-toggle flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-brand dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-brand" aria-expanded="true" title="Hide code"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>Hide code</button>
                         </div>
                       </div>
-                      <div class="demo-block-code bg-slate-50 px-6 pb-6 pt-4">
+                      <div class="demo-block-code bg-slate-50 px-6 pb-6 pt-4 dark:bg-slate-900/40">
                         <div class="code-snippet overflow-hidden rounded-xl border border-slate-800 shadow-sm">
                           <div class="flex items-center justify-between border-b border-white/5 bg-[#1e1e2e] px-4 py-2"><div class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-[#ff5f56]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#27c93f]"></span><span class="ml-2 font-mono text-xs text-slate-400">bash</span></div><button type="button" class="code-snippet-copy flex items-center gap-1.5 rounded-md border border-white/10 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:bg-white/10"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button></div>
                           <pre class="scroll-slim overflow-x-auto bg-[#181825] py-3"><code class="block font-mono text-[13px] leading-relaxed text-slate-200" data-code="GET https://pagepilot.fabbuilder.com/api/tenant/YOUR_WORKSPACE_ID/get-webinars-schedule?filter[startTime]=2026-06-01T00:00:00.000Z&filter[endTime]=2026-06-30T23:59:59.999Z"><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">1</span><span class="whitespace-pre pr-4">GET https://pagepilot.fabbuilder.com/api/tenant/YOUR_WORKSPACE_ID/get-webinars-schedule?filter[startTime]=2026-06-01T00:00:00.000Z&filter[endTime]=2026-06-30T23:59:59.999Z</span></span></code></pre>
@@ -151,14 +168,14 @@ Requirements
                       </div>
                     </div>
 
-                    <div class="demo-block mb-6 overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-card">
-                      <div class="border-t border-dashed border-slate-200 px-6 pb-4 pt-4">
+                    <div class="demo-block mb-6 overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-card dark:border-slate-700/80 dark:bg-slate-800">
+                      <div class="border-t border-dashed border-slate-200 px-6 pb-4 pt-4 dark:border-slate-700">
                         <div class="flex items-start justify-between gap-3">
-                          <div><span class="text-sm font-semibold text-ink">Response</span><p class="mt-1 text-sm leading-relaxed text-slate-500">The root key is <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">occurrences</code>. Each item is a flat object with a stable <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">_id</code>, display name, and precise start/end timestamps.</p></div>
-                          <button type="button" class="demo-block-toggle flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-brand" aria-expanded="true" title="Hide code"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>Hide code</button>
+                          <div><span class="text-sm font-semibold text-ink dark:text-slate-100">Response</span><p class="mt-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">The root key is <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">occurrences</code>. Each item is a flat object with a stable <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">_id</code>, display name, and precise start/end timestamps.</p></div>
+                          <button type="button" class="demo-block-toggle flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-brand dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-brand" aria-expanded="true" title="Hide code"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>Hide code</button>
                         </div>
                       </div>
-                      <div class="demo-block-code bg-slate-50 px-6 pb-6 pt-4">
+                      <div class="demo-block-code bg-slate-50 px-6 pb-6 pt-4 dark:bg-slate-900/40">
                         <div class="code-snippet overflow-hidden rounded-xl border border-slate-800 shadow-sm">
                           <div class="flex items-center justify-between border-b border-white/5 bg-[#1e1e2e] px-4 py-2"><div class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-[#ff5f56]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#27c93f]"></span><span class="ml-2 font-mono text-xs text-slate-400">json</span></div><button type="button" class="code-snippet-copy flex items-center gap-1.5 rounded-md border border-white/10 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:bg-white/10"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button></div>
                           <pre class="scroll-slim overflow-x-auto bg-[#181825] py-3"><code class="block font-mono text-[13px] leading-relaxed text-slate-200" data-code="{
@@ -186,23 +203,23 @@ Requirements
                       <table class="w-full text-sm">
                         <thead><tr class="border-b border-slate-200 bg-slate-50 text-left"><th class="px-4 py-2.5 font-semibold text-slate-700">Parameter</th><th class="px-4 py-2.5 font-semibold text-slate-700">Type</th><th class="px-4 py-2.5 font-semibold text-slate-700">Description</th></tr></thead>
                         <tbody class="divide-y divide-slate-100">
-                          <tr><td class="px-4 py-2.5"><code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">filter[startTime]</code></td><td class="px-4 py-2.5 text-slate-500">ISO 8601 UTC</td><td class="px-4 py-2.5 text-slate-600">Return only occurrences that end after this time.</td></tr>
-                          <tr><td class="px-4 py-2.5"><code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">filter[endTime]</code></td><td class="px-4 py-2.5 text-slate-500">ISO 8601 UTC</td><td class="px-4 py-2.5 text-slate-600">Return only occurrences that start before this time.</td></tr>
+                          <tr><td class="px-4 py-2.5"><code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">filter[startTime]</code></td><td class="px-4 py-2.5 text-slate-500">ISO 8601 UTC</td><td class="px-4 py-2.5 text-slate-600">Return only occurrences that end after this time.</td></tr>
+                          <tr><td class="px-4 py-2.5"><code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">filter[endTime]</code></td><td class="px-4 py-2.5 text-slate-500">ISO 8601 UTC</td><td class="px-4 py-2.5 text-slate-600">Return only occurrences that start before this time.</td></tr>
                         </tbody>
                       </table>
                     </div>
-                    <p class="text-xs text-slate-500">Pass brackets literally in the URL — do not use <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">URLSearchParams</code> as it percent-encodes <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">[</code> and <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">]</code> and the server will ignore the filter.</p>
+                    <p class="text-xs text-slate-500">Pass brackets literally in the URL — do not use <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">URLSearchParams</code> as it percent-encodes <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">[</code> and <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">]</code> and the server will ignore the filter.</p>
 
                     <h3 class="pt-2 text-base font-semibold text-slate-800">Vanilla JS integration</h3>
                     <p>The function below wires the API to a plain month-grid calendar. Re-fetch it whenever the user navigates to a different month.</p>
-                    <div class="demo-block mb-6 overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-card">
-                      <div class="border-t border-dashed border-slate-200 px-6 pb-4 pt-4">
+                    <div class="demo-block mb-6 overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-card dark:border-slate-700/80 dark:bg-slate-800">
+                      <div class="border-t border-dashed border-slate-200 px-6 pb-4 pt-4 dark:border-slate-700">
                         <div class="flex items-start justify-between gap-3">
-                          <div><span class="text-sm font-semibold text-ink">fetchWebinarSchedule function</span><p class="mt-1 text-sm leading-relaxed text-slate-500">Fetches <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">get-webinars-schedule</code> for a given month and maps each occurrence to a calendar event.</p></div>
-                          <button type="button" class="demo-block-toggle flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-brand" aria-expanded="true" title="Hide code"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>Hide code</button>
+                          <div><span class="text-sm font-semibold text-ink dark:text-slate-100">fetchWebinarSchedule function</span><p class="mt-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">Fetches <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">get-webinars-schedule</code> for a given month and maps each occurrence to a calendar event.</p></div>
+                          <button type="button" class="demo-block-toggle flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-brand dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-brand" aria-expanded="true" title="Hide code"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>Hide code</button>
                         </div>
                       </div>
-                      <div class="demo-block-code bg-slate-50 px-6 pb-6 pt-4">
+                      <div class="demo-block-code bg-slate-50 px-6 pb-6 pt-4 dark:bg-slate-900/40">
                         <div class="code-snippet overflow-hidden rounded-xl border border-slate-800 shadow-sm">
                           <div class="flex items-center justify-between border-b border-white/5 bg-[#1e1e2e] px-4 py-2"><div class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-[#ff5f56]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#27c93f]"></span><span class="ml-2 font-mono text-xs text-slate-400">javascript</span></div><button type="button" class="code-snippet-copy flex items-center gap-1.5 rounded-md border border-white/10 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:bg-white/10"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button></div>
                           <pre class="scroll-slim overflow-x-auto bg-[#181825] py-3"><code class="block font-mono text-[13px] leading-relaxed text-slate-200" data-code="// Replace YOUR_WORKSPACE_ID with your workspace id.
@@ -232,21 +249,21 @@ async function fetchWebinarSchedule(monthDate) {
                 </section>
 
                 <section id="live-upcoming" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Live &amp; Upcoming API</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Live &amp; Upcoming API</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
                     <p>Page Pilot exposes two lightweight endpoints that let you surface live and upcoming webinar sessions anywhere in your product — a banner, a sidebar widget, a notification badge, or a dashboard card.</p>
-                    <p>Both endpoints are scoped to your <strong>workspace id</strong>. Replace <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">YOUR_WORKSPACE_ID</code> in the URL with yours — find it in <a href="https://pagepilot.fabbuilder.com/tenant" target="_blank" rel="noreferrer" class="font-medium text-brand underline underline-offset-2 hover:text-brand-dark">Page Pilot</a>.</p>
+                    <p>Both endpoints are scoped to your <strong>workspace id</strong>. Replace <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">YOUR_WORKSPACE_ID</code> in the URL with yours — find it in <a href="https://pagepilot.fabbuilder.com/tenant" target="_blank" rel="noreferrer" class="font-medium text-brand underline underline-offset-2 hover:text-brand-dark">Page Pilot</a>.</p>
 
                     <h3 class="pt-2 text-base font-bold text-slate-800">Upcoming webinars</h3>
-                    <p>Returns all sessions whose next occurrence falls within the next <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">inNextHours</code> hours. Default is <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">36</code>. Use this to power countdown banners or "starting soon" widgets.</p>
-                    <div class="demo-block mb-6 overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-card">
-                      <div class="border-t border-dashed border-slate-200 px-6 pb-4 pt-4">
+                    <p>Returns all sessions whose next occurrence falls within the next <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">inNextHours</code> hours. Default is <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">36</code>. Use this to power countdown banners or "starting soon" widgets.</p>
+                    <div class="demo-block mb-6 overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-card dark:border-slate-700/80 dark:bg-slate-800">
+                      <div class="border-t border-dashed border-slate-200 px-6 pb-4 pt-4 dark:border-slate-700">
                         <div class="flex items-start justify-between gap-3">
-                          <div><span class="text-sm font-semibold text-ink">Endpoint</span><p class="mt-1 text-sm leading-relaxed text-slate-500">Pass <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">inNextHours</code> to control the look-ahead window.</p></div>
-                          <button type="button" class="demo-block-toggle flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-brand" aria-expanded="true" title="Hide code"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>Hide code</button>
+                          <div><span class="text-sm font-semibold text-ink dark:text-slate-100">Endpoint</span><p class="mt-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">Pass <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">inNextHours</code> to control the look-ahead window.</p></div>
+                          <button type="button" class="demo-block-toggle flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-brand dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-brand" aria-expanded="true" title="Hide code"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>Hide code</button>
                         </div>
                       </div>
-                      <div class="demo-block-code bg-slate-50 px-6 pb-6 pt-4">
+                      <div class="demo-block-code bg-slate-50 px-6 pb-6 pt-4 dark:bg-slate-900/40">
                         <div class="code-snippet overflow-hidden rounded-xl border border-slate-800 shadow-sm">
                           <div class="flex items-center justify-between border-b border-white/5 bg-[#1e1e2e] px-4 py-2"><div class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-[#ff5f56]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#27c93f]"></span><span class="ml-2 font-mono text-xs text-slate-400">bash</span></div><button type="button" class="code-snippet-copy flex items-center gap-1.5 rounded-md border border-white/10 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:bg-white/10"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button></div>
                           <pre class="scroll-slim overflow-x-auto bg-[#181825] py-3"><code class="block font-mono text-[13px] leading-relaxed text-slate-200" data-code="GET https://pagepilot.fabbuilder.com/api/tenant/YOUR_WORKSPACE_ID/webinars/upcoming?inNextHours=36"><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">1</span><span class="whitespace-pre pr-4">GET https://pagepilot.fabbuilder.com/api/tenant/YOUR_WORKSPACE_ID/webinars/upcoming?inNextHours=36</span></span></code></pre>
@@ -256,14 +273,14 @@ async function fetchWebinarSchedule(monthDate) {
 
                     <h3 class="pt-4 text-base font-bold text-slate-800">Currently running</h3>
                     <p>Returns all sessions that are currently inside their scheduled window — i.e. started but not yet ended. Use this to show a live badge or "Join now" prompt in real time.</p>
-                    <div class="demo-block mb-6 overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-card">
-                      <div class="border-t border-dashed border-slate-200 px-6 pb-4 pt-4">
+                    <div class="demo-block mb-6 overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-card dark:border-slate-700/80 dark:bg-slate-800">
+                      <div class="border-t border-dashed border-slate-200 px-6 pb-4 pt-4 dark:border-slate-700">
                         <div class="flex items-start justify-between gap-3">
-                          <div><span class="text-sm font-semibold text-ink">Endpoint</span><p class="mt-1 text-sm leading-relaxed text-slate-500">No query params required. Returns sessions happening right now.</p></div>
-                          <button type="button" class="demo-block-toggle flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-brand" aria-expanded="true" title="Hide code"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>Hide code</button>
+                          <div><span class="text-sm font-semibold text-ink dark:text-slate-100">Endpoint</span><p class="mt-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">No query params required. Returns sessions happening right now.</p></div>
+                          <button type="button" class="demo-block-toggle flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-brand dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-brand" aria-expanded="true" title="Hide code"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>Hide code</button>
                         </div>
                       </div>
-                      <div class="demo-block-code bg-slate-50 px-6 pb-6 pt-4">
+                      <div class="demo-block-code bg-slate-50 px-6 pb-6 pt-4 dark:bg-slate-900/40">
                         <div class="code-snippet overflow-hidden rounded-xl border border-slate-800 shadow-sm">
                           <div class="flex items-center justify-between border-b border-white/5 bg-[#1e1e2e] px-4 py-2"><div class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-[#ff5f56]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#27c93f]"></span><span class="ml-2 font-mono text-xs text-slate-400">bash</span></div><button type="button" class="code-snippet-copy flex items-center gap-1.5 rounded-md border border-white/10 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:bg-white/10"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button></div>
                           <pre class="scroll-slim overflow-x-auto bg-[#181825] py-3"><code class="block font-mono text-[13px] leading-relaxed text-slate-200" data-code="GET https://pagepilot.fabbuilder.com/api/tenant/YOUR_WORKSPACE_ID/webinars/currently-running"><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">1</span><span class="whitespace-pre pr-4">GET https://pagepilot.fabbuilder.com/api/tenant/YOUR_WORKSPACE_ID/webinars/currently-running</span></span></code></pre>
@@ -286,14 +303,14 @@ async function fetchWebinarSchedule(monthDate) {
                     </div>
 
                     <h3 class="pt-4 text-base font-bold text-slate-800">Vanilla JS integration</h3>
-                    <div class="demo-block mb-6 overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-card">
-                      <div class="border-t border-dashed border-slate-200 px-6 pb-4 pt-4">
+                    <div class="demo-block mb-6 overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-card dark:border-slate-700/80 dark:bg-slate-800">
+                      <div class="border-t border-dashed border-slate-200 px-6 pb-4 pt-4 dark:border-slate-700">
                         <div class="flex items-start justify-between gap-3">
-                          <div><span class="text-sm font-semibold text-ink">renderUpcomingWebinars function</span><p class="mt-1 text-sm leading-relaxed text-slate-500">Fetches from <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">/webinars/upcoming</code> and renders a list with name and start time.</p></div>
-                          <button type="button" class="demo-block-toggle flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-brand" aria-expanded="true" title="Hide code"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>Hide code</button>
+                          <div><span class="text-sm font-semibold text-ink dark:text-slate-100">renderUpcomingWebinars function</span><p class="mt-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">Fetches from <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">/webinars/upcoming</code> and renders a list with name and start time.</p></div>
+                          <button type="button" class="demo-block-toggle flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-brand dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-brand" aria-expanded="true" title="Hide code"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>Hide code</button>
                         </div>
                       </div>
-                      <div class="demo-block-code bg-slate-50 px-6 pb-6 pt-4">
+                      <div class="demo-block-code bg-slate-50 px-6 pb-6 pt-4 dark:bg-slate-900/40">
                         <div class="code-snippet overflow-hidden rounded-xl border border-slate-800 shadow-sm">
                           <div class="flex items-center justify-between border-b border-white/5 bg-[#1e1e2e] px-4 py-2"><div class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-[#ff5f56]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#27c93f]"></span><span class="ml-2 font-mono text-xs text-slate-400">javascript</span></div><button type="button" class="code-snippet-copy flex items-center gap-1.5 rounded-md border border-white/10 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:bg-white/10"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button></div>
                           <pre class="scroll-slim overflow-x-auto bg-[#181825] py-3"><code class="block font-mono text-[13px] leading-relaxed text-slate-200" data-code="// Replace YOUR_WORKSPACE_ID with your workspace id.
@@ -331,7 +348,7 @@ async function renderUpcomingWebinars(container) {
                       <div class="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
                         <div class="flex items-start gap-3">
                           <div class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-brand text-white"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.8L20 9.5l-5.8 1.9L12 17l-1.9-5.8L4 9.5l5.8-1.6L12 2z"/></svg></div>
-                          <div><p class="text-sm font-semibold text-ink">Integrate using AI</p><p class="mt-0.5 text-sm leading-relaxed text-slate-500">Copy this prompt into Cursor, Claude, or GitHub Copilot and let it wire PagePilot into your codebase, step by step.</p></div>
+                          <div><p class="text-sm font-semibold text-ink dark:text-slate-100">Integrate using AI</p><p class="mt-0.5 text-sm leading-relaxed text-slate-500">Copy this prompt into Cursor, Claude, or GitHub Copilot and let it wire PagePilot into your codebase, step by step.</p></div>
                         </div>
                         <button type="button" class="ai-prompt-copy flex shrink-0 items-center gap-1.5 self-start rounded-lg bg-brand px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-dark sm:self-center" data-prompt="Build a live and upcoming webinar widget using plain HTML/CSS/JavaScript (no framework, no build step) and the Page Pilot API.
 
@@ -374,22 +391,22 @@ Requirements
                 </section>
 
                 <section id="create" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Creating a webinar</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Creating a webinar</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
                     <p>Go to <strong>Page Pilot → Webinars</strong> and click <strong>+ Create webinar</strong>. A short setup wizard walks you through the basics before opening the full editor.</p>
                     <ol class="mt-3 space-y-2">
                       <li class="flex gap-3"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand text-[11px] font-bold text-white">1</span><span>Enter a <strong>Name</strong> — this is the title attendees see on the viewer page. Add an optional <strong>Description</strong> to give context about the session.</span></li>
                       <li class="flex gap-3"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand text-[11px] font-bold text-white">2</span><span>Add <strong>Speakers</strong> by selecting from your workspace users. Their names and avatars are displayed prominently on the viewer page.</span></li>
                       <li class="flex gap-3"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand text-[11px] font-bold text-white">3</span><span>Upload a <strong>Thumbnail</strong> image. It appears as cover art before the video begins and in social share previews.</span></li>
                     </ol>
-                    <p>The webinar opens in the editor at <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">draft</code> status. From there you attach the video, set the schedule, add timeline events, and configure registration.</p>
-                    <div class="rounded-lg border border-brand/20 bg-brand-tint px-4 py-3 text-sm text-slate-700"><strong>Webinar statuses:</strong> <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">draft</code> — not yet published. <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">upcoming</code> — scheduled and visible to attendees. <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">ongoing</code> — currently within the session window. <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">previous</code> — time has passed, available for on-demand replay.</div>
+                    <p>The webinar opens in the editor at <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">draft</code> status. From there you attach the video, set the schedule, add timeline events, and configure registration.</p>
+                    <div class="rounded-lg border border-brand/20 bg-brand-tint px-4 py-3 text-sm text-slate-700"><strong>Webinar statuses:</strong> <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">draft</code> — not yet published. <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">upcoming</code> — scheduled and visible to attendees. <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">ongoing</code> — currently within the session window. <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">previous</code> — time has passed, available for on-demand replay.</div>
                   </div>
                 </section>
 
                 <section id="video" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Uploading a video</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Uploading a video</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
                     <p>Inside the webinar editor, the top area shows the video upload zone. Click <strong>Upload video</strong> or drag and drop an MP4 file onto the zone.</p>
                     <ul class="ml-4 list-disc space-y-1.5">
                       <li>A progress bar appears while the file uploads. Keep the editor open until it completes — closing the tab cancels the upload.</li>
@@ -401,37 +418,37 @@ Requirements
                 </section>
 
                 <section id="schedule" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Scheduling</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
-                    <p>The <strong>Schedule</strong> panel in the editor controls when the webinar goes live. Set a <strong>Start date &amp; time</strong> and an <strong>End date &amp; time</strong>. The public viewer shows a live countdown until the session starts. Once the end time passes, the webinar moves to <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">previous</code> status and remains accessible for replay via the share link.</p>
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Scheduling</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
+                    <p>The <strong>Schedule</strong> panel in the editor controls when the webinar goes live. Set a <strong>Start date &amp; time</strong> and an <strong>End date &amp; time</strong>. The public viewer shows a live countdown until the session starts. Once the end time passes, the webinar moves to <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">previous</code> status and remains accessible for replay via the share link.</p>
                     <div class="rounded-lg border border-brand/20 bg-brand-tint px-4 py-3 text-sm text-slate-700">All times are stored in UTC and displayed to each attendee in their local timezone automatically — no manual conversion needed.</div>
                   </div>
                 </section>
 
                 <section id="recurring" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Recurring webinars</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Recurring webinars</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
                     <p>Toggle <strong>Is Recurring</strong> on in the Schedule panel to have the webinar repeat automatically on a defined cadence. Page Pilot calculates every upcoming occurrence and keeps the viewer countdown accurate without any manual work.</p>
                     <h3 class="mt-5 font-semibold text-slate-800">Recurrence options</h3>
                     <ul class="ml-4 list-disc space-y-1.5">
                       <li><strong>Frequency</strong> — choose Daily, Weekly, Monthly, or Yearly.</li>
-                      <li><strong>Interval</strong> — repeat every N units. For example, an interval of <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">2</code> with Weekly frequency runs every two weeks.</li>
+                      <li><strong>Interval</strong> — repeat every N units. For example, an interval of <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">2</code> with Weekly frequency runs every two weeks.</li>
                       <li><strong>Days of week</strong> (Weekly only) — select specific days such as Mon, Wed, Fri for a multi-day-per-week cadence.</li>
                       <li><strong>Series end date</strong> — the date after which no further occurrences are generated. Leave blank for an indefinite series.</li>
                     </ul>
                     <h3 class="mt-5 font-semibold text-slate-800">How occurrences appear</h3>
-                    <p>Each occurrence is listed individually in the calendar view with its own date and time. Attendees always see the next upcoming occurrence in the countdown on the viewer page. After each session ends it moves to <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">previous</code> and the next occurrence becomes active automatically.</p>
+                    <p>Each occurrence is listed individually in the calendar view with its own date and time. Attendees always see the next upcoming occurrence in the countdown on the viewer page. After each session ends it moves to <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">previous</code> and the next occurrence becomes active automatically.</p>
                     <div class="rounded-lg border border-brand/20 bg-brand-tint px-4 py-3 text-sm text-slate-700">Timeline events, registration settings, and the video are shared across all occurrences — configure them once and every session uses the same setup.</div>
                   </div>
                 </section>
 
                 <section id="late-entry" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Late entry</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Late entry</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
                     <p>By default, attendees can join a webinar at any point during its scheduled window. The <strong>Late Entry Upto</strong> setting lets you restrict access to a defined number of minutes after the start time, preventing attendees from joining a session that is already well underway.</p>
                     <ul class="ml-4 list-disc space-y-1.5">
                       <li>Open the <strong>Advanced Info</strong> tab in the webinar editor and locate <strong>Late Entry Upto</strong>.</li>
-                      <li>Enter the number of minutes after the session start time during which late arrivals are still permitted — for example, <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">15</code> allows entry up to 15 minutes past the start.</li>
+                      <li>Enter the number of minutes after the session start time during which late arrivals are still permitted — for example, <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">15</code> allows entry up to 15 minutes past the start.</li>
                       <li>Attendees who attempt to join after this window see a message informing them the session is no longer accepting new participants.</li>
                     </ul>
                     <div class="rounded-lg border border-brand/20 bg-brand-tint px-4 py-3 text-sm text-slate-700">Leave <strong>Late Entry Upto</strong> blank to allow attendees to join at any point during the scheduled window — including near the end for replay purposes.</div>
@@ -439,11 +456,11 @@ Requirements
                 </section>
 
                 <section id="tags" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Tags</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Tags</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
                     <p>Tags are free-form labels you attach to a webinar to make it easier to organise, search, and filter your sessions as your library grows.</p>
                     <ul class="ml-4 list-disc space-y-1.5">
-                      <li>In the webinar editor, locate the <strong>Tags</strong> field and type a label — for example <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">onboarding</code>, <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">product-update</code>, or <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">Q2-2026</code>. Press <strong>Enter</strong> to add it.</li>
+                      <li>In the webinar editor, locate the <strong>Tags</strong> field and type a label — for example <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">onboarding</code>, <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">product-update</code>, or <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">Q2-2026</code>. Press <strong>Enter</strong> to add it.</li>
                       <li>Add as many tags as needed. Each tag appears as a chip and can be removed individually by clicking the × on the chip.</li>
                       <li>On the webinar list page, use the <strong>Filter by tag</strong> option in the toolbar to instantly narrow the list to sessions sharing a specific label.</li>
                     </ul>
@@ -452,8 +469,8 @@ Requirements
                 </section>
 
                 <section id="timeline" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Timeline events</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Timeline events</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
                     <p>The <strong>Timeline</strong> strip beneath the video scrubber is where you place timed interactions. Each event is pinned to a specific second in the video and fires automatically for every attendee when playback reaches that point — no manual triggering required.</p>
                     <h3 class="mt-5 font-semibold text-slate-800">Adding an event</h3>
                     <ol class="mt-2 space-y-2">
@@ -488,11 +505,11 @@ Requirements
                 </section>
 
                 <section id="messages" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Messages</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Messages</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
                     <p>A <strong>Message</strong> event displays a chat-style bubble overlaid on the video at a specific timestamp. Use messages to welcome attendees as they join, draw attention to something happening on screen, or prompt questions at key moments.</p>
                     <ul class="ml-4 list-disc space-y-1.5">
-                      <li>Set <strong>At</strong> to the second in the video where the bubble should appear — for example, <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">120</code> for the two-minute mark.</li>
+                      <li>Set <strong>At</strong> to the second in the video where the bubble should appear — for example, <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">120</code> for the two-minute mark.</li>
                       <li>Write the message text. Keep it concise — it renders as a small floating card over the player and is visible for a few seconds before auto-dismissing.</li>
                       <li>Stack multiple messages at different timestamps to maintain engagement throughout the session without any live presenter involvement.</li>
                     </ul>
@@ -501,14 +518,14 @@ Requirements
                 </section>
 
                 <section id="reactions" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Reactions</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Reactions</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
                     <p>A <strong>Reaction</strong> event triggers an animated emoji burst that overlays the video player at the exact second you specify. Reactions are a powerful tool for creating energy at high-impact moments — a product reveal, a key statistic, or a celebratory milestone — making the pre-recorded session feel live and dynamic.</p>
                     <h3 class="mt-5 font-semibold text-slate-800">How they work</h3>
                     <p>When playback reaches the configured timestamp, the chosen emoji animates across the player for all attendees simultaneously. The animation is brief and non-intrusive — it does not pause or obscure the video content.</p>
                     <h3 class="mt-5 font-semibold text-slate-800">Configuring a reaction</h3>
                     <ul class="ml-4 list-disc space-y-1.5">
-                      <li>Set <strong>At</strong> to the video second where the reaction should fire — for example, <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">45</code> to trigger it 45 seconds into the video.</li>
+                      <li>Set <strong>At</strong> to the video second where the reaction should fire — for example, <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">45</code> to trigger it 45 seconds into the video.</li>
                       <li>Pick an emoji from the selector. Common choices are 🎉 for launches, 🔥 for excitement, or 👏 for applause moments.</li>
                       <li>Save the event. It appears as a reaction marker on the timeline strip, making it easy to visualise the pacing of your engagement throughout the video.</li>
                     </ul>
@@ -517,8 +534,8 @@ Requirements
                 </section>
 
                 <section id="polls-forms" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Polls &amp; forms</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Polls &amp; forms</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
                     <p>A <strong>Poll</strong> event pops up an embedded survey or form overlay at a chosen timestamp. Use polls to check comprehension, gather opinions, or collect feedback mid-session without attendees ever leaving the player.</p>
                     <ul class="ml-4 list-disc space-y-1.5">
                       <li>Set <strong>At</strong> to the second the poll overlay should appear.</li>
@@ -530,11 +547,11 @@ Requirements
                 </section>
 
                 <section id="views" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Viewer count</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Viewer count</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
                     <p>A <strong>Views</strong> event displays a live viewer count badge on the player at the timestamp you configure. The badge shows how many people are currently watching, reinforcing the sense of a shared, attended event even though the session is pre-recorded.</p>
                     <ul class="ml-4 list-disc space-y-1.5">
-                      <li>Set <strong>At</strong> to the second the badge should appear — typically early in the video, such as <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">10</code> seconds, so attendees immediately see the audience size.</li>
+                      <li>Set <strong>At</strong> to the second the badge should appear — typically early in the video, such as <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">10</code> seconds, so attendees immediately see the audience size.</li>
                       <li>The count updates in real time as attendees join or leave during the session window.</li>
                       <li>The badge auto-hides after a short display period and can be placed multiple times at different timestamps if you want periodic audience size reminders.</li>
                     </ul>
@@ -542,8 +559,8 @@ Requirements
                 </section>
 
                 <section id="registration" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Registration form</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Registration form</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
                     <p>Require attendees to register before watching by linking a form to your webinar. Open the <strong>Advanced Info</strong> tab in the editor and locate <strong>Registration Settings</strong>.</p>
                     <ol class="mt-3 space-y-2">
                       <li class="flex gap-3"><span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand text-[11px] font-bold text-white">1</span><span>From the <strong>Form</strong> dropdown, pick a form you have built in <a href="https://pagepilot.fabbuilder.com/forms" target="_blank" rel="noreferrer" class="font-medium text-brand underline underline-offset-2 hover:text-brand-dark">Page Pilot → Forms</a>. The form URL is filled in automatically.</span></li>
@@ -552,7 +569,7 @@ Requirements
                     </ol>
                     <p>Prefer an external form? Paste its URL into the <strong>Custom Form URL</strong> field instead. Attendees are redirected to that URL before the video becomes accessible.</p>
                     <h3 class="mt-6 font-semibold text-slate-800">Redirecting attendees to the webinar after submission</h3>
-                    <p>After a registrant submits the form, you need a button that sends them directly into the webinar session. The webinar URL requires two values — the <strong>webinar ID</strong> (<code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">w</code>) and the <strong>form response ID</strong> (<code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">l</code>) — both filled in automatically at runtime using placeholders.</p>
+                    <p>After a registrant submits the form, you need a button that sends them directly into the webinar session. The webinar URL requires two values — the <strong>webinar ID</strong> (<code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">w</code>) and the <strong>form response ID</strong> (<code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">l</code>) — both filled in automatically at runtime using placeholders.</p>
                     <p>Don't have a form yet? <a href="https://pagepilot.fabbuilder.com/forms" target="_blank" rel="noreferrer" class="font-medium text-brand underline underline-offset-2 hover:text-brand-dark">Create one in Page Pilot → Forms</a>.</p>
                     <h4 class="mt-4 font-semibold text-slate-700">Option A — Go To Webinar button (recommended)</h4>
                     <p>In the form builder, add a <strong>Button</strong> element and set its <strong>Button Type</strong> to <strong>Go To Webinar</strong>. The link and label are set automatically — no further configuration needed.</p>
@@ -564,8 +581,8 @@ Requirements
                 </section>
 
                 <section id="cs-channel" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">CS Channel integration</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">CS Channel integration</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
                     <p>Link a <strong>Fab CS</strong> communication channel to your webinar so every registration is forwarded automatically into CS — ready for your team to send reminders, answer questions, and manage attendees without switching tools.</p>
                     <h3 class="mt-5 font-semibold text-slate-800">Step 1 — Connect your CS workspace</h3>
                     <p>In the webinar editor open <strong>Advanced Info → Registration Settings</strong> and click <strong>Connect Fab CRM</strong>. Enter your <strong>CS Workspace ID</strong>, found in <a href="https://cs.fabbuilder.com/settings/general_settings" target="_blank" rel="noreferrer" class="font-medium text-brand underline underline-offset-2 hover:text-brand-dark">Fab CS → Settings → General Settings</a> under <em>Account Details</em>. Click <strong>Save</strong>. This is a one-time setup per workspace.</p>
@@ -578,8 +595,8 @@ Requirements
                 </section>
 
                 <section id="share-link" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Shareable link</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Shareable link</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
                     <p>Every webinar has a permanent public viewer link generated the moment it is created. Click the <strong>Share</strong> button in the editor toolbar, then open the <strong>Share Link</strong> tab.</p>
                     <ul class="ml-4 list-disc space-y-1.5">
                       <li>Click <strong>Copy link</strong> to copy the URL to your clipboard. Paste it into an email, calendar invite, Slack message, or any other channel.</li>
@@ -590,8 +607,8 @@ Requirements
                 </section>
 
                 <section id="social" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Social sharing</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Social sharing</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
                     <p>The <strong>Social Share</strong> tab in the share modal lets you promote the webinar on LinkedIn or X (Twitter) with one click. Page Pilot pre-fills the post with the webinar title and viewer link so there is nothing to write.</p>
                     <ul class="ml-4 list-disc space-y-1.5">
                       <li>Click <strong>Share on LinkedIn</strong> or <strong>Share on X</strong>. Your browser opens the platform's native composer in a new tab with everything pre-filled — review and post.</li>
@@ -601,8 +618,8 @@ Requirements
                 </section>
 
                 <section id="status" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Live status</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Live status</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
                     <p>The webinar list includes a <strong>Status</strong> panel on the right side that groups sessions by their current state so you always have a clear picture of what is happening across your entire webinar programme.</p>
                     <ul class="ml-4 list-disc space-y-1.5">
                       <li><strong>Live now</strong> — sessions currently inside their scheduled window. A prominent live badge is shown on the card and in the status panel.</li>
@@ -689,8 +706,8 @@ Requirements
         }
         function paint() {
           const p = calc();
-          if (!p) { el.innerHTML = '<span class="text-xs font-semibold text-green-600">Starting now</span>'; return; }
-          const tile = (val, label) => `<div class="pp-countdown-tile border border-indigo-100 shadow-sm"><span class="text-base font-bold leading-none text-slate-800">${String(val).padStart(2, '0')}</span><span class="mt-0.5 text-[9px] font-semibold uppercase tracking-widest text-slate-400">${label}</span></div>`;
+          if (!p) { el.innerHTML = '<span class="text-xs font-semibold text-green-600 dark:text-green-400">Starting now</span>'; return; }
+          const tile = (val, label) => `<div class="pp-countdown-tile border border-indigo-100 shadow-sm dark:border-indigo-900"><span class="text-base font-bold leading-none text-slate-800 dark:text-slate-100">${String(val).padStart(2, '0')}</span><span class="mt-0.5 text-[9px] font-semibold uppercase tracking-widest text-slate-400">${label}</span></div>`;
           el.innerHTML = `<div class="flex items-center gap-1.5">${p.d > 0 ? tile(p.d, 'Days') : ''}${tile(p.h, 'Hours')}${tile(p.m, 'Mins')}${tile(p.s, 'Secs')}</div>`;
         }
         paint();
@@ -704,24 +721,24 @@ Requirements
         if (loading) {
           inner = '<div class="flex items-center justify-center py-6"><svg class="chd-spin" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg></div>';
         } else if (!items.length) {
-          inner = '<div class="rounded-lg border border-dashed border-green-200 bg-green-50/50 px-4 py-5 text-center"><p class="text-sm font-medium text-slate-500">No sessions currently running</p></div>';
+          inner = '<div class="rounded-lg border border-dashed border-green-200 bg-green-50/50 px-4 py-5 text-center dark:border-green-900 dark:bg-green-950/20"><p class="text-sm font-medium text-slate-500 dark:text-slate-400">No sessions currently running</p></div>';
         } else {
           inner = `<div class="space-y-2.5">${items.map(({ event }) => `
-            <div class="flex items-center justify-between gap-3 rounded-lg border border-green-200 bg-green-50 px-4 py-3">
+            <div class="flex items-center justify-between gap-3 rounded-lg border border-green-200 bg-green-50 px-4 py-3 dark:border-green-900 dark:bg-green-950/30">
               <div class="min-w-0 flex-1">
-                <p class="truncate text-sm font-semibold text-slate-800">${event.name}</p>
-                <p class="mt-0.5 text-xs text-slate-500">${fmtDate(event.startDate)} · ${fmtTime(event.startDate)} – ${fmtTime(event.endDate)}</p>
+                <p class="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">${event.name}</p>
+                <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">${fmtDate(event.startDate)} · ${fmtTime(event.startDate)} – ${fmtTime(event.endDate)}</p>
               </div>
               <a href="${webinarUrl(event._id)}" target="_blank" rel="noreferrer" class="flex shrink-0 items-center gap-1.5 rounded-lg bg-green-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-green-700">Join now</a>
             </div>
           `).join('')}</div>`;
         }
         livePanel.innerHTML = `
-          <div class="overflow-hidden rounded-xl border border-green-200 bg-white shadow-sm">
-            <div class="flex items-center gap-2.5 border-b border-green-100 bg-green-50 px-5 py-3.5">
+          <div class="overflow-hidden rounded-xl border border-green-200 bg-white shadow-sm dark:border-green-900 dark:bg-slate-800">
+            <div class="flex items-center gap-2.5 border-b border-green-100 bg-green-50 px-5 py-3.5 dark:border-green-900 dark:bg-green-950/30">
               <span class="pp-live-dot"></span>
-              <span class="text-sm font-bold text-green-800">Live now</span>
-              <span class="ml-auto rounded-full bg-green-100 px-2 py-0.5 text-xs font-semibold text-green-700">${countBadge}</span>
+              <span class="text-sm font-bold text-green-800 dark:text-green-400">Live now</span>
+              <span class="ml-auto rounded-full bg-green-100 px-2 py-0.5 text-xs font-semibold text-green-700 dark:bg-green-900/50 dark:text-green-300">${countBadge}</span>
             </div>
             <div class="p-4">${inner}</div>
           </div>
@@ -734,27 +751,27 @@ Requirements
         if (loading) {
           inner = '<div class="flex items-center justify-center py-6"><svg class="chd-spin" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#818cf8" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg></div>';
         } else if (!items.length) {
-          inner = '<div class="rounded-lg border border-dashed border-indigo-200 bg-indigo-50/50 px-4 py-5 text-center"><p class="text-sm font-medium text-slate-500">No upcoming webinars in the next 36 hours</p></div>';
+          inner = '<div class="rounded-lg border border-dashed border-indigo-200 bg-indigo-50/50 px-4 py-5 text-center dark:border-indigo-900 dark:bg-indigo-950/20"><p class="text-sm font-medium text-slate-500 dark:text-slate-400">No upcoming webinars in the next 36 hours</p></div>';
         } else {
           inner = `<div class="space-y-3">${items.map(({ event, nextOccurrence }, i) => `
-            <div class="rounded-xl border border-indigo-100 bg-gradient-to-br from-indigo-50 to-white px-4 py-4">
+            <div class="rounded-xl border border-indigo-100 bg-gradient-to-br from-indigo-50 to-white px-4 py-4 dark:border-indigo-900 dark:from-indigo-950/30 dark:to-slate-800">
               <div class="flex items-start justify-between gap-3">
                 <div class="min-w-0 flex-1">
-                  <p class="text-[10px] font-bold uppercase tracking-widest text-brand">Upcoming</p>
-                  <p class="mt-0.5 truncate text-sm font-bold text-slate-800">${event.name}</p>
-                  <p class="mt-0.5 text-xs text-slate-500">${fmtDate(nextOccurrence)} · ${fmtTime(nextOccurrence)}</p>
+                  <p class="text-[10px] font-bold uppercase tracking-widest text-brand dark:text-indigo-300">Upcoming</p>
+                  <p class="mt-0.5 truncate text-sm font-bold text-slate-800 dark:text-slate-100">${event.name}</p>
+                  <p class="mt-0.5 text-xs text-slate-500 dark:text-slate-400">${fmtDate(nextOccurrence)} · ${fmtTime(nextOccurrence)}</p>
                 </div>
-                <a href="${webinarUrl(event._id)}" target="_blank" rel="noreferrer" class="flex shrink-0 items-center gap-1.5 rounded-lg border border-brand px-3.5 py-1.5 text-xs font-semibold text-brand hover:bg-brand hover:text-white">Register</a>
+                <a href="${webinarUrl(event._id)}" target="_blank" rel="noreferrer" class="flex shrink-0 items-center gap-1.5 rounded-lg border border-brand px-3.5 py-1.5 text-xs font-semibold text-brand hover:bg-brand hover:text-white dark:border-indigo-400 dark:text-indigo-300 dark:hover:bg-indigo-500 dark:hover:text-white">Register</a>
               </div>
-              <div class="mt-3 border-t border-indigo-100 pt-3" data-countdown="${i}" data-to="${nextOccurrence}"></div>
+              <div class="mt-3 border-t border-indigo-100 pt-3 dark:border-indigo-900" data-countdown="${i}" data-to="${nextOccurrence}"></div>
             </div>
           `).join('')}</div>`;
         }
         upcomingPanel.innerHTML = `
-          <div class="overflow-hidden rounded-xl border border-indigo-200 bg-white shadow-sm">
-            <div class="flex items-center gap-2.5 border-b border-indigo-100 bg-indigo-50 px-5 py-3.5">
-              <span class="text-sm font-bold text-indigo-800">Upcoming — next 36 h</span>
-              <span class="ml-auto rounded-full bg-brand-tint px-2 py-0.5 text-xs font-semibold text-brand">${countBadge}</span>
+          <div class="overflow-hidden rounded-xl border border-indigo-200 bg-white shadow-sm dark:border-indigo-900 dark:bg-slate-800">
+            <div class="flex items-center gap-2.5 border-b border-indigo-100 bg-indigo-50 px-5 py-3.5 dark:border-indigo-900 dark:bg-indigo-950/30">
+              <span class="text-sm font-bold text-indigo-800 dark:text-indigo-300">Upcoming — next 36 h</span>
+              <span class="ml-auto rounded-full bg-brand-tint px-2 py-0.5 text-xs font-semibold text-brand dark:bg-brand/20 dark:text-indigo-300">${countBadge}</span>
             </div>
             <div class="p-4">${inner}</div>
           </div>

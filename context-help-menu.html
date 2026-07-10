@@ -5,9 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Context Help Menu — PagePilot Playground</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <!-- Favicons (mirrors the React app's set) -->
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" sizes="120x120" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="mask-icon" href="safari-pinned-tab.svg" color="#5bbad5" />
+  <meta name="msapplication-TileColor" content="#da532c" />
+  <meta name="theme-color" content="#ffffff" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem('pp-theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if (theme === 'dark') document.documentElement.classList.add('dark');
+    })();
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           colors: {
@@ -30,6 +47,64 @@
   </script>
   <link rel="stylesheet" href="site.css" />
   <style>
+    .chd-overlay {
+      position: fixed; inset: 0; z-index: 1300; background: rgba(0, 0, 0, 0.35);
+      display: flex; justify-content: flex-end;
+    }
+    .chd-panel {
+      position: relative; width: min(45vw, 540px); min-width: 360px; height: 100%;
+      background: #fff; display: flex; flex-direction: column;
+      box-shadow: -4px 0 24px rgba(0, 0, 0, 0.12);
+    }
+    html.dark .chd-panel { background: #0f172a; }
+
+    .chd-close {
+      position: absolute; top: 8px; right: 12px; z-index: 999;
+      background: transparent; border: none; cursor: pointer; padding: 4px; color: #5550ff;
+    }
+    .chd-view { display: flex; flex-direction: column; height: 100%; }
+
+    .chd-content-header {
+      position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid #e5e7eb;
+      padding: 10px 48px 10px 12px; display: flex; align-items: center; gap: 8px; min-height: 46px;
+    }
+    html.dark .chd-content-header { background: #0f172a; border-color: #334155; }
+    .chd-back { background: transparent; border: none; cursor: pointer; display: flex; align-items: center; padding: 2px; flex-shrink: 0; color: #5550ff; }
+    .chd-content-title { font-size: 16px; font-weight: 600; color: #111827; word-break: break-word; }
+    html.dark .chd-content-title { color: #f1f5f9; }
+
+    .chd-content-body { flex: 1; overflow-y: auto; background: #fff; }
+    html.dark .chd-content-body { background: #0f172a; }
+    .chd-article { font-size: 15px; line-height: 1.7; color: #374151; padding: 20px; word-break: break-word; }
+    html.dark .chd-article { color: #cbd5e1; }
+
+    .chd-state-block { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 32px; gap: 12px; text-align: center; }
+    .chd-state-block-text { padding-top: 40px; }
+    .chd-state-block-row { flex-direction: row; padding: 40px 20px; color: #9ca3af; }
+    .chd-error-icon { color: #f87171; }
+    .chd-error-text { font-size: 14px; color: #dc2626; margin: 0; }
+    html.dark .chd-error-text { color: #f87171; }
+    .chd-empty-text { font-size: 14px; color: #6b7280; margin: 0; }
+    html.dark .chd-empty-text { color: #94a3b8; }
+    .chd-retry {
+      padding: 9px 22px; background: #5550ff; color: #fff; border: none;
+      border-radius: 6px; font-size: 14px; font-weight: 500; cursor: pointer;
+    }
+
+    .chd-list-title { padding: 16px 48px 8px 16px; font-size: 16px; font-weight: 600; color: #111827; }
+    html.dark .chd-list-title { color: #f1f5f9; }
+    .chd-search-bar { border-bottom: 1px solid #e5e7eb; background: #fff; position: sticky; top: 0; z-index: 20; }
+    html.dark .chd-search-bar { background: #0f172a; border-color: #334155; }
+    .chd-search-inner { padding: 10px 14px; }
+    .chd-search {
+      width: 100%; padding: 8px 12px; border: 1px solid #e5e7eb; border-radius: 6px;
+      font-size: 14px; outline: none; color: #111827; box-sizing: border-box; background: #fff;
+    }
+    html.dark .chd-search { background: #1e293b; border-color: #334155; color: #f1f5f9; }
+    .chd-list-label { padding: 10px 0 7px 15px; border-bottom: 1px solid #e5e7eb; color: #374151; display: block; font-size: 13px; font-weight: 500; }
+    html.dark .chd-list-label { border-color: #334155; color: #cbd5e1; }
+    .chd-list-body { flex: 1; overflow-y: auto; padding-bottom: 24px; }
+
     .chd-tree-item {
       display: flex; align-items: center; justify-content: space-between;
       padding: 10px 16px; cursor: pointer; border-bottom: 1px solid #e5e7eb;
@@ -37,14 +112,21 @@
     }
     .chd-tree-item:hover { background: #f3f4f6; }
     .chd-tree-item.is-active { background: #eef2ff; color: #5550ff; }
+    html.dark .chd-tree-item { border-color: #334155; color: #cbd5e1; }
+    html.dark .chd-tree-item:hover { background: #1e293b; }
+    html.dark .chd-tree-item.is-active { background: rgba(85, 80, 255, 0.18); color: #a5b4fc; }
     .chd-tree-item .chd-toggle { color: #9ca3af; display: flex; align-items: center; cursor: pointer; }
     .chd-tree-children { display: flex; flex-direction: column; gap: 8px; padding: 10px; background: #f9fafb; border-radius: 8px; margin: 0 8px 8px; }
+    html.dark .chd-tree-children { background: #1e293b; }
     .chd-tree-item-nested {
       padding: 7px 12px; border-radius: 6px; cursor: pointer; color: #4b5563;
       display: flex; align-items: center; justify-content: space-between; font-size: 13px; transition: all 0.15s;
     }
     .chd-tree-item-nested:hover { background: #f3f4f6; }
     .chd-tree-item-nested.is-active { background: #eef2ff; color: #5550ff; font-weight: 500; }
+    html.dark .chd-tree-item-nested { color: #94a3b8; }
+    html.dark .chd-tree-item-nested:hover { background: #1e293b; }
+    html.dark .chd-tree-item-nested.is-active { background: rgba(85, 80, 255, 0.18); color: #a5b4fc; }
     .chd-tree-children-nested { padding-left: 10px; margin-top: 6px; display: flex; flex-direction: column; gap: 6px; }
     @keyframes chd-spin { to { transform: rotate(360deg); } }
     .chd-spin { animation: chd-spin 1s linear infinite; }
@@ -52,19 +134,19 @@
 </head>
 <body class="font-sans">
   <div class="flex h-screen flex-col overflow-hidden">
-    <header id="site-header" class="z-20 shrink-0 border-b border-slate-200/80 bg-white/80 backdrop-blur-md"></header>
+    <header id="site-header" class="z-20 shrink-0 border-b border-slate-200/80 bg-white/80 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/80"></header>
 
     <div class="flex flex-1 overflow-hidden">
       <main class="scroll-slim flex-1 overflow-y-auto">
         <div class="mx-auto max-w-[1700px] px-4 pb-16 pt-8 sm:px-6">
-          <div class="flex gap-6 lg:gap-10">
+          <div class="lg:flex lg:gap-6 xl:gap-10">
             <aside id="doc-left-rail" class="hidden w-56 shrink-0 lg:block xl:w-64"></aside>
 
-            <div class="min-w-0 w-0 flex-1 overflow-x-hidden">
+            <div class="min-w-0 lg:w-0 lg:flex-1 overflow-x-hidden">
               <article>
-                <header class="mb-8 border-b border-slate-200 pb-6">
-                  <h1 class="mt-1 text-3xl font-bold" style="width:fit-content">Context Help Menu</h1>
-                  <p class="mt-3 text-lg leading-relaxed text-slate-600">
+                <header class="mb-8 border-b border-slate-200 pb-6 dark:border-slate-700">
+                  <h1 class="mt-1 text-3xl font-bold dark:text-slate-100" style="width:fit-content">Context Help Menu</h1>
+                  <p class="mt-3 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
                     A right-anchored help drawer that surfaces contextual documentation to your users.
                     Create any menu in <a href="https://pagepilot.fabbuilder.com/menu" target="_blank" rel="noreferrer" class="font-medium text-brand underline underline-offset-2 hover:text-brand-dark">Page Pilot → Menus</a>,
                     fetch it by name, and render it as a help drawer — no code changes needed when
@@ -79,10 +161,10 @@
                 </header>
 
                 <section id="overview" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Overview</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Overview</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
                     <p>The <strong>Context Help Menu</strong> is a right-anchored drawer that gives your users instant access to help content without leaving the page. It is driven entirely by a menu you create in Page Pilot — no code changes are needed when you add, reorder, or rename topics.</p>
-                    <p>You create a menu in <a href="https://pagepilot.fabbuilder.com/menu" target="_blank" rel="noreferrer" class="font-medium text-brand underline underline-offset-2 hover:text-brand-dark">Page Pilot → Menus</a> and give it any name you like — for example <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">my-help-menu</code>. You then fetch it by that name using the endpoint:</p>
+                    <p>You create a menu in <a href="https://pagepilot.fabbuilder.com/menu" target="_blank" rel="noreferrer" class="font-medium text-brand underline underline-offset-2 hover:text-brand-dark">Page Pilot → Menus</a> and give it any name you like — for example <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">my-help-menu</code>. You then fetch it by that name using the endpoint:</p>
                     <pre class="rounded-lg bg-slate-100 px-4 py-3 font-mono text-sm text-slate-700">GET /api/tenant/{WORKSPACE_ID}/menu-by-name/{MENU_NAME}</pre>
                     <p>Each menu item can link to a Page Pilot <strong>page</strong> (via its slug). When a user clicks the item the drawer fetches and renders that page's content inline.</p>
                     <ul class="ml-4 list-disc space-y-1">
@@ -95,30 +177,30 @@
                 </section>
 
                 <section id="live-demo" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Live demo</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Live demo</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
                     <p>The drawer above fetches the <strong>fab-docs-site</strong> menu from Page Pilot. Click any item to load its full page content inline. The menu is cached in <strong>localStorage</strong> for 1 hour so the API is only called once per session.</p>
                   </div>
                 </section>
 
                 <section id="api-endpoint" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">The API endpoint</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
-                    <p>Send a <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">GET</code> request to:</p>
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">The API endpoint</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
+                    <p>Send a <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">GET</code> request to:</p>
                     <pre class="rounded-lg bg-slate-100 px-4 py-3 font-mono text-sm text-slate-700">GET /api/tenant/{WORKSPACE_ID}/menu-by-name/{MENU_NAME}</pre>
                     <ul class="ml-4 list-disc space-y-1">
-                      <li><code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">WORKSPACE_ID</code> — your Page Pilot workspace id. Find it in <strong>Page Pilot → Settings → General</strong>.</li>
-                      <li><code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">MENU_NAME</code> — the <strong>name</strong> you gave the menu when you created it in <a href="https://pagepilot.fabbuilder.com/menu" target="_blank" rel="noreferrer" class="font-medium text-brand underline underline-offset-2 hover:text-brand-dark">Page Pilot → Menus</a>. For example, if your menu is named <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">my-help-menu</code>, the URL ends with <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">/menu-by-name/my-help-menu</code>.</li>
+                      <li><code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">WORKSPACE_ID</code> — your Page Pilot workspace id. Find it in <strong>Page Pilot → Settings → General</strong>.</li>
+                      <li><code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">MENU_NAME</code> — the <strong>name</strong> you gave the menu when you created it in <a href="https://pagepilot.fabbuilder.com/menu" target="_blank" rel="noreferrer" class="font-medium text-brand underline underline-offset-2 hover:text-brand-dark">Page Pilot → Menus</a>. For example, if your menu is named <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">my-help-menu</code>, the URL ends with <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">/menu-by-name/my-help-menu</code>.</li>
                     </ul>
-                    <p>No request body is needed. The response is a menu object whose <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">configuration</code> field contains the root array of <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">HelpItem</code> nodes.</p>
-                    <div class="demo-block mb-6 overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-card">
-                      <div class="border-t border-dashed border-slate-200 px-6 pb-4 pt-4">
+                    <p>No request body is needed. The response is a menu object whose <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">configuration</code> field contains the root array of <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">HelpItem</code> nodes.</p>
+                    <div class="demo-block mb-6 overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-card dark:border-slate-700/80 dark:bg-slate-800">
+                      <div class="border-t border-dashed border-slate-200 px-6 pb-4 pt-4 dark:border-slate-700">
                         <div class="flex items-start justify-between gap-3">
-                          <div><span class="text-sm font-semibold text-ink">Fetch a menu by name</span><p class="mt-1 text-sm leading-relaxed text-slate-500">Replace YOUR_MENU_NAME with the name of your menu in Page Pilot.</p></div>
-                          <button type="button" class="demo-block-toggle flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-brand" aria-expanded="true" title="Hide code"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>Hide code</button>
+                          <div><span class="text-sm font-semibold text-ink dark:text-slate-100">Fetch a menu by name</span><p class="mt-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">Replace YOUR_MENU_NAME with the name of your menu in Page Pilot.</p></div>
+                          <button type="button" class="demo-block-toggle flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-brand dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-brand" aria-expanded="true" title="Hide code"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>Hide code</button>
                         </div>
                       </div>
-                      <div class="demo-block-code bg-slate-50 px-6 pb-6 pt-4">
+                      <div class="demo-block-code bg-slate-50 px-6 pb-6 pt-4 dark:bg-slate-900/40">
                         <div class="code-snippet overflow-hidden rounded-xl border border-slate-800 shadow-sm">
                           <div class="flex items-center justify-between border-b border-white/5 bg-[#1e1e2e] px-4 py-2"><div class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-[#ff5f56]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#27c93f]"></span><span class="ml-2 font-mono text-xs text-slate-400">javascript</span></div><button type="button" class="code-snippet-copy flex items-center gap-1.5 rounded-md border border-white/10 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:bg-white/10"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button></div>
                           <pre class="scroll-slim overflow-x-auto bg-[#181825] py-3"><code class="block font-mono text-[13px] leading-relaxed text-slate-200" data-code="// WORKSPACE_ID  — your workspace id from Page Pilot → Settings → General
@@ -141,40 +223,40 @@ const items = await fetchMenu('my-help-menu');"><span class="flex"><span class="
                 </section>
 
                 <section id="menu-structure" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Menu structure</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
-                    <p>The API response has a <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">configuration</code> array — the root menu items. Each item can have a <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">children</code> array for nested sections, with no depth limit.</p>
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Menu structure</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
+                    <p>The API response has a <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">configuration</code> array — the root menu items. Each item can have a <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">children</code> array for nested sections, with no depth limit.</p>
                     <p>Key fields on each item:</p>
                     <ul class="ml-4 list-disc space-y-1">
-                      <li><code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">name</code> — label shown in the drawer.</li>
-                      <li><code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">href</code> — slug of a Page Pilot page. When clicked the drawer fetches and renders that page's content. Items without an <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">href</code> act as category headers.</li>
-                      <li><code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">children</code> — nested sub-items. Empty array for leaf nodes.</li>
-                      <li><code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">depth</code> — <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">0</code> for root items, increments for each nesting level.</li>
-                      <li><code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">index</code> — sort order within the parent. Lower values appear first.</li>
+                      <li><code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">name</code> — label shown in the drawer.</li>
+                      <li><code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">href</code> — slug of a Page Pilot page. When clicked the drawer fetches and renders that page's content. Items without an <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">href</code> act as category headers.</li>
+                      <li><code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">children</code> — nested sub-items. Empty array for leaf nodes.</li>
+                      <li><code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">depth</code> — <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">0</code> for root items, increments for each nesting level.</li>
+                      <li><code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">index</code> — sort order within the parent. Lower values appear first.</li>
                     </ul>
                   </div>
                 </section>
 
                 <section id="configure-menu" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Configure the menu in Page Pilot</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Configure the menu in Page Pilot</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
                     <p>Any menu you create in Page Pilot can be used as a help drawer — there is nothing special about the name. Go to <a href="https://pagepilot.fabbuilder.com/menu" target="_blank" rel="noreferrer" class="font-medium text-brand underline underline-offset-2 hover:text-brand-dark">Page Pilot → Menus</a> to create or edit one.</p>
                     <ol class="ml-4 list-decimal space-y-2">
-                      <li>Click <strong>Create menu</strong> and give it any name — e.g. <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">my-help-menu</code>. Note the name; you will pass it to the API.</li>
+                      <li>Click <strong>Create menu</strong> and give it any name — e.g. <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">my-help-menu</code>. Note the name; you will pass it to the API.</li>
                       <li>Add top-level items. Each item has a <strong>Name</strong> (shown in the drawer) and an optional <strong>Href</strong> (the slug of a Page Pilot page that opens when clicked).</li>
                       <li>Drag items inside other items to create nested sections — there is no depth limit.</li>
                       <li><strong>Save.</strong> Changes are reflected on the next fetch (cached for 1 hour per session by default).</li>
                     </ol>
                     <p>Once the menu is saved, fetch it by name:</p>
                     <pre class="rounded-lg bg-slate-100 px-4 py-3 font-mono text-sm text-slate-700">GET /api/tenant/YOUR_WORKSPACE_ID/menu-by-name/my-help-menu</pre>
-                    <div class="demo-block mb-6 overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-card">
-                      <div class="border-t border-dashed border-slate-200 px-6 pb-4 pt-4">
+                    <div class="demo-block mb-6 overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-card dark:border-slate-700/80 dark:bg-slate-800">
+                      <div class="border-t border-dashed border-slate-200 px-6 pb-4 pt-4 dark:border-slate-700">
                         <div class="flex items-start justify-between gap-3">
-                          <div><span class="text-sm font-semibold text-ink">Example menu hierarchy</span><p class="mt-1 text-sm leading-relaxed text-slate-500">A two-level structure — root categories with child articles.</p></div>
-                          <button type="button" class="demo-block-toggle flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-brand" aria-expanded="true" title="Hide code"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>Hide code</button>
+                          <div><span class="text-sm font-semibold text-ink dark:text-slate-100">Example menu hierarchy</span><p class="mt-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">A two-level structure — root categories with child articles.</p></div>
+                          <button type="button" class="demo-block-toggle flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-brand dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-brand" aria-expanded="true" title="Hide code"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>Hide code</button>
                         </div>
                       </div>
-                      <div class="demo-block-code bg-slate-50 px-6 pb-6 pt-4">
+                      <div class="demo-block-code bg-slate-50 px-6 pb-6 pt-4 dark:bg-slate-900/40">
                         <div class="code-snippet overflow-hidden rounded-xl border border-slate-800 shadow-sm">
                           <div class="flex items-center justify-between border-b border-white/5 bg-[#1e1e2e] px-4 py-2"><div class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-[#ff5f56]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#27c93f]"></span><span class="ml-2 font-mono text-xs text-slate-400">javascript</span></div><button type="button" class="code-snippet-copy flex items-center gap-1.5 rounded-md border border-white/10 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:bg-white/10"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button></div>
                           <pre class="scroll-slim overflow-x-auto bg-[#181825] py-3"><code class="block font-mono text-[13px] leading-relaxed text-slate-200" data-code="// 1. Go to Page Pilot → Menus → Create menu
@@ -210,25 +292,25 @@ const { configuration } = await res.json(); // HelpItem[]"><span class="flex"><s
                         </div>
                       </div>
                     </div>
-                    <p>Items without an <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">href</code> act as category headers only — no content is fetched when they are clicked.</p>
+                    <p>Items without an <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">href</code> act as category headers only — no content is fetched when they are clicked.</p>
                   </div>
                 </section>
 
                 <section id="fetch-page-content" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Fetch page content on item click</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
-                    <p>Each <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">HelpItem</code> has an <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">href</code> field — the slug of a Page Pilot page. When a user clicks a menu item you fetch that page by its slug using the <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">/pagebypath</code> endpoint and render its content inside the drawer.</p>
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Fetch page content on item click</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
+                    <p>Each <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">HelpItem</code> has an <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">href</code> field — the slug of a Page Pilot page. When a user clicks a menu item you fetch that page by its slug using the <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">/pagebypath</code> endpoint and render its content inside the drawer.</p>
                     <pre class="rounded-lg bg-slate-100 px-4 py-3 font-mono text-sm text-slate-700">GET /api/tenant/{WORKSPACE_ID}/pagebypath/{slug}</pre>
-                    <p>The response is a <strong>page object</strong> with a <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">sections</code> array. Each section has a <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">content</code> field containing either an HTML string or MDX — check <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">page.editor</code> to decide how to render it:</p>
-                    <p>Each <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">section.content</code> is an HTML string. Sanitize it with <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">DOMPurify</code> before injecting via <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">innerHTML</code>.</p>
-                    <div class="demo-block mb-6 overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-card">
-                      <div class="border-t border-dashed border-slate-200 px-6 pb-4 pt-4">
+                    <p>The response is a <strong>page object</strong> with a <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">sections</code> array. Each section has a <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">content</code> field containing either an HTML string or MDX — check <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">page.editor</code> to decide how to render it:</p>
+                    <p>Each <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">section.content</code> is an HTML string. Sanitize it with <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">DOMPurify</code> before injecting via <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">innerHTML</code>.</p>
+                    <div class="demo-block mb-6 overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-card dark:border-slate-700/80 dark:bg-slate-800">
+                      <div class="border-t border-dashed border-slate-200 px-6 pb-4 pt-4 dark:border-slate-700">
                         <div class="flex items-start justify-between gap-3">
-                          <div><span class="text-sm font-semibold text-ink">Fetch page content when an item is clicked</span><p class="mt-1 text-sm leading-relaxed text-slate-500">Call /pagebypath/{slug} using the item's href, then render its sections.</p></div>
-                          <button type="button" class="demo-block-toggle flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-brand" aria-expanded="true" title="Hide code"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>Hide code</button>
+                          <div><span class="text-sm font-semibold text-ink dark:text-slate-100">Fetch page content when an item is clicked</span><p class="mt-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">Call /pagebypath/{slug} using the item's href, then render its sections.</p></div>
+                          <button type="button" class="demo-block-toggle flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-brand dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-brand" aria-expanded="true" title="Hide code"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>Hide code</button>
                         </div>
                       </div>
-                      <div class="demo-block-code bg-slate-50 px-6 pb-6 pt-4">
+                      <div class="demo-block-code bg-slate-50 px-6 pb-6 pt-4 dark:bg-slate-900/40">
                         <div class="code-snippet overflow-hidden rounded-xl border border-slate-800 shadow-sm">
                           <div class="flex items-center justify-between border-b border-white/5 bg-[#1e1e2e] px-4 py-2"><div class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-[#ff5f56]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#27c93f]"></span><span class="ml-2 font-mono text-xs text-slate-400">javascript</span></div><button type="button" class="code-snippet-copy flex items-center gap-1.5 rounded-md border border-white/10 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:bg-white/10"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button></div>
                           <pre class="scroll-slim overflow-x-auto bg-[#181825] py-3"><code class="block font-mono text-[13px] leading-relaxed text-slate-200" data-code="// When a menu item is clicked, fetch the linked page by its href (slug).
@@ -254,22 +336,22 @@ page.sections.forEach((section) =&gt; {
                         </div>
                       </div>
                     </div>
-                    <p>Items without an <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">href</code> are category headers — skip the fetch and just expand/collapse their children.</p>
+                    <p>Items without an <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">href</code> are category headers — skip the fetch and just expand/collapse their children.</p>
                   </div>
                 </section>
 
                 <section id="render-yourself" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Render it yourself</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Render it yourself</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
                     <p>If you are not using the AHDjs SDK you can fetch the menu and render a drawer entirely in your own code. The example below is plain vanilla JavaScript — adapt the styling to match your design system.</p>
-                    <div class="demo-block mb-6 overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-card">
-                      <div class="border-t border-dashed border-slate-200 px-6 pb-4 pt-4">
+                    <div class="demo-block mb-6 overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-card dark:border-slate-700/80 dark:bg-slate-800">
+                      <div class="border-t border-dashed border-slate-200 px-6 pb-4 pt-4 dark:border-slate-700">
                         <div class="flex items-start justify-between gap-3">
-                          <div><span class="text-sm font-semibold text-ink">Minimal help drawer (no SDK)</span><p class="mt-1 text-sm leading-relaxed text-slate-500">Replace YOUR_WORKSPACE_ID and YOUR_MENU_NAME with your actual values.</p></div>
-                          <button type="button" class="demo-block-toggle flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-brand" aria-expanded="true" title="Hide code"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>Hide code</button>
+                          <div><span class="text-sm font-semibold text-ink dark:text-slate-100">Minimal help drawer (no SDK)</span><p class="mt-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">Replace YOUR_WORKSPACE_ID and YOUR_MENU_NAME with your actual values.</p></div>
+                          <button type="button" class="demo-block-toggle flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-brand dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-brand" aria-expanded="true" title="Hide code"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>Hide code</button>
                         </div>
                       </div>
-                      <div class="demo-block-code bg-slate-50 px-6 pb-6 pt-4">
+                      <div class="demo-block-code bg-slate-50 px-6 pb-6 pt-4 dark:bg-slate-900/40">
                         <div class="code-snippet overflow-hidden rounded-xl border border-slate-800 shadow-sm">
                           <div class="flex items-center justify-between border-b border-white/5 bg-[#1e1e2e] px-4 py-2"><div class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-[#ff5f56]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#27c93f]"></span><span class="ml-2 font-mono text-xs text-slate-400">javascript</span></div><button type="button" class="code-snippet-copy flex items-center gap-1.5 rounded-md border border-white/10 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:bg-white/10"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button></div>
                           <pre class="scroll-slim overflow-x-auto bg-[#181825] py-3"><code class="block font-mono text-[13px] leading-relaxed text-slate-200" data-code="const PAGEPILOT_API = 'https://pagepilot.fabbuilder.com/api/tenant/YOUR_WORKSPACE_ID';
@@ -330,50 +412,50 @@ async function openHelpDrawer(menuName) {
                     <p>For production use you will want to add:</p>
                     <ul class="ml-4 list-disc space-y-1">
                       <li>Session-level caching so the menu is not re-fetched on every open.</li>
-                      <li>A second fetch when an item is clicked — <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">GET /pagebypath/{'{href}'}</code> — to load the article content.</li>
-                      <li>Fuzzy search across <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">item.name</code> and <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">item.description</code>.</li>
+                      <li>A second fetch when an item is clicked — <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">GET /pagebypath/{'{href}'}</code> — to load the article content.</li>
+                      <li>Fuzzy search across <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">item.name</code> and <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">item.description</code>.</li>
                     </ul>
                     <p>Or use the built-in drawer demonstrated at the top of this page (see <strong>Live demo</strong> above) which handles all of this for you.</p>
                   </div>
                 </section>
 
                 <section id="api-reference" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">API reference</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">API reference</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
                     <div class="overflow-x-auto">
                       <table class="w-full border-collapse text-sm">
                         <thead>
                           <tr class="border-b border-slate-200 text-left text-xs font-semibold uppercase tracking-wide text-slate-500"><th class="pb-2 pr-6">Field</th><th class="pb-2 pr-6">Type</th><th class="pb-2">Description</th></tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100 text-slate-600">
-                          <tr><td class="py-2 pr-6 font-mono"><code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">id</code></td><td class="py-2 pr-6 font-mono text-xs text-slate-500">string</td><td class="py-2">Unique identifier for the menu item.</td></tr>
-                          <tr><td class="py-2 pr-6 font-mono"><code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">name</code></td><td class="py-2 pr-6 font-mono text-xs text-slate-500">string</td><td class="py-2">Label shown in the drawer sidebar.</td></tr>
-                          <tr><td class="py-2 pr-6 font-mono"><code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">description</code></td><td class="py-2 pr-6 font-mono text-xs text-slate-500">string</td><td class="py-2">Optional subtitle shown below the name.</td></tr>
-                          <tr><td class="py-2 pr-6 font-mono"><code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">href</code></td><td class="py-2 pr-6 font-mono text-xs text-slate-500">string</td><td class="py-2">Slug of the Page Pilot page rendered when this item is clicked. Leave empty for category-only items.</td></tr>
-                          <tr><td class="py-2 pr-6 font-mono"><code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">menuImage</code></td><td class="py-2 pr-6 font-mono text-xs text-slate-500">string</td><td class="py-2">Optional image URL displayed alongside the item.</td></tr>
-                          <tr><td class="py-2 pr-6 font-mono"><code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">parentId</code></td><td class="py-2 pr-6 font-mono text-xs text-slate-500">string | null</td><td class="py-2">ID of the parent item, or null for root items.</td></tr>
-                          <tr><td class="py-2 pr-6 font-mono"><code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">depth</code></td><td class="py-2 pr-6 font-mono text-xs text-slate-500">number</td><td class="py-2">Nesting level: 0 = root, 1 = child, 2 = grandchild …</td></tr>
-                          <tr><td class="py-2 pr-6 font-mono"><code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">index</code></td><td class="py-2 pr-6 font-mono text-xs text-slate-500">number</td><td class="py-2">Sort order within the parent. Lower values appear first.</td></tr>
-                          <tr><td class="py-2 pr-6 font-mono"><code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">children</code></td><td class="py-2 pr-6 font-mono text-xs text-slate-500">HelpItem[]</td><td class="py-2">Nested sub-items. Empty array for leaf nodes.</td></tr>
+                          <tr><td class="py-2 pr-6 font-mono"><code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">id</code></td><td class="py-2 pr-6 font-mono text-xs text-slate-500">string</td><td class="py-2">Unique identifier for the menu item.</td></tr>
+                          <tr><td class="py-2 pr-6 font-mono"><code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">name</code></td><td class="py-2 pr-6 font-mono text-xs text-slate-500">string</td><td class="py-2">Label shown in the drawer sidebar.</td></tr>
+                          <tr><td class="py-2 pr-6 font-mono"><code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">description</code></td><td class="py-2 pr-6 font-mono text-xs text-slate-500">string</td><td class="py-2">Optional subtitle shown below the name.</td></tr>
+                          <tr><td class="py-2 pr-6 font-mono"><code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">href</code></td><td class="py-2 pr-6 font-mono text-xs text-slate-500">string</td><td class="py-2">Slug of the Page Pilot page rendered when this item is clicked. Leave empty for category-only items.</td></tr>
+                          <tr><td class="py-2 pr-6 font-mono"><code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">menuImage</code></td><td class="py-2 pr-6 font-mono text-xs text-slate-500">string</td><td class="py-2">Optional image URL displayed alongside the item.</td></tr>
+                          <tr><td class="py-2 pr-6 font-mono"><code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">parentId</code></td><td class="py-2 pr-6 font-mono text-xs text-slate-500">string | null</td><td class="py-2">ID of the parent item, or null for root items.</td></tr>
+                          <tr><td class="py-2 pr-6 font-mono"><code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">depth</code></td><td class="py-2 pr-6 font-mono text-xs text-slate-500">number</td><td class="py-2">Nesting level: 0 = root, 1 = child, 2 = grandchild …</td></tr>
+                          <tr><td class="py-2 pr-6 font-mono"><code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">index</code></td><td class="py-2 pr-6 font-mono text-xs text-slate-500">number</td><td class="py-2">Sort order within the parent. Lower values appear first.</td></tr>
+                          <tr><td class="py-2 pr-6 font-mono"><code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">children</code></td><td class="py-2 pr-6 font-mono text-xs text-slate-500">HelpItem[]</td><td class="py-2">Nested sub-items. Empty array for leaf nodes.</td></tr>
                         </tbody>
                       </table>
                     </div>
                     <h3 class="mb-2 mt-6 font-semibold text-slate-800">Endpoint</h3>
                     <pre class="rounded-lg bg-slate-100 px-4 py-3 font-mono text-sm text-slate-700">GET /api/tenant/{WORKSPACE_ID}/menu-by-name/{MENU_NAME}</pre>
-                    <p class="mt-2"><code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">MENU_NAME</code> is the name you gave your menu in <a href="https://pagepilot.fabbuilder.com/menu" target="_blank" rel="noreferrer" class="font-medium text-brand underline underline-offset-2 hover:text-brand-dark">Page Pilot → Menus</a>. Returns a <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">MenuApiResponse</code> object; the drawer consumes <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">response.configuration</code> — the root array of <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">HelpItem</code> nodes.</p>
+                    <p class="mt-2"><code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">MENU_NAME</code> is the name you gave your menu in <a href="https://pagepilot.fabbuilder.com/menu" target="_blank" rel="noreferrer" class="font-medium text-brand underline underline-offset-2 hover:text-brand-dark">Page Pilot → Menus</a>. Returns a <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">MenuApiResponse</code> object; the drawer consumes <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">response.configuration</code> — the root array of <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">HelpItem</code> nodes.</p>
                     <p>No authentication is required for this endpoint. Responses are safe to cache at the session level (the default AHDjs TTL is 1 hour).</p>
                   </div>
                 </section>
 
                 <section id="ai-prompt" class="mb-12 scroll-mt-24">
-                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Integrate using AI</h2>
-                  <div class="space-y-3 leading-relaxed text-slate-600">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Integrate using AI</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
                     <p>Want your AI assistant to wire up the Context Help Menu drawer in your codebase? Copy the prompt below into Cursor, Claude, or GitHub Copilot and it will build the full drawer for you — menu fetch, localStorage caching, search, page content loading, and portal rendering.</p>
                     <div id="context-help-menu-ai-prompt" class="ai-prompt-block mb-6 overflow-hidden rounded-xl border border-brand/20 bg-gradient-to-b from-brand-tint/70 to-white shadow-card">
                       <div class="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
                         <div class="flex items-start gap-3">
                           <div class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-brand text-white"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.8L20 9.5l-5.8 1.9L12 17l-1.9-5.8L4 9.5l5.8-1.6L12 2z"/></svg></div>
-                          <div><p class="text-sm font-semibold text-ink">Integrate using AI</p><p class="mt-0.5 text-sm leading-relaxed text-slate-500">Copy this prompt into Cursor, Claude, or GitHub Copilot and let it wire PagePilot into your codebase, step by step.</p></div>
+                          <div><p class="text-sm font-semibold text-ink dark:text-slate-100">Integrate using AI</p><p class="mt-0.5 text-sm leading-relaxed text-slate-500">Copy this prompt into Cursor, Claude, or GitHub Copilot and let it wire PagePilot into your codebase, step by step.</p></div>
                         </div>
                         <button type="button" class="ai-prompt-copy flex shrink-0 items-center gap-1.5 self-start rounded-lg bg-brand px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-dark sm:self-center" data-prompt="You are helping me add a Context Help Menu drawer to my app using the Page Pilot API. Follow every instruction below.
 
@@ -630,33 +712,33 @@ Add short comments explaining each step.</pre>
         let bodyHtml = '';
         if (showContent) {
           bodyHtml = `
-            <div style="display:flex;flex-direction:column;height:100%">
-              <div style="position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #e5e7eb;padding:10px 48px 10px 12px;display:flex;align-items:center;gap:8px;min-height:46px">
-                <button type="button" class="chd-back" style="background:transparent;border:none;cursor:pointer;display:flex;align-items:center;padding:2px;flex-shrink:0">${iconSvg('chevronLeft')}</button>
-                <span style="font-size:16px;font-weight:600;color:#111827;word-break:break-word">${item ? item.name : ''}</span>
+            <div class="chd-view">
+              <div class="chd-content-header">
+                <button type="button" class="chd-back">${iconSvg('chevronLeft')}</button>
+                <span class="chd-content-title">${item ? item.name : ''}</span>
               </div>
-              <div style="flex:1;overflow-y:auto;background:#fff">
-                ${state.pageLoading ? `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 32px;gap:12px">${iconSvg('spinner')}</div>` : ''}
-                ${state.pageError ? `<div style="display:flex;flex-direction:column;align-items:center;padding:40px 32px;gap:12px;text-align:center">${iconSvg('alert')}<p style="font-size:14px;color:#dc2626;margin:0">Error loading content: ${state.pageError}</p><button type="button" class="chd-retry" style="padding:9px 22px;background:#5550ff;color:#fff;border:none;border-radius:6px;font-size:14px;font-weight:500;cursor:pointer">Retry</button></div>` : ''}
-                ${!state.pageLoading && !state.pageError && state.pageContent ? `<div style="font-size:15px;line-height:1.7;color:#374151;padding:20px;word-break:break-word">${(state.pageContent.sections || []).map((s) => s.content).join('')}</div>` : ''}
-                ${!state.pageLoading && !state.pageError && !state.pageContent ? `<div style="display:flex;flex-direction:column;align-items:center;padding:40px 32px;gap:12px;text-align:center">${iconSvg('fileX')}<p style="font-size:14px;color:#6b7280;margin:0">No content available for this topic.</p></div>` : ''}
+              <div class="chd-content-body">
+                ${state.pageLoading ? `<div class="chd-state-block">${iconSvg('spinner')}</div>` : ''}
+                ${state.pageError ? `<div class="chd-state-block chd-state-block-text"><span class="chd-error-icon">${iconSvg('alert')}</span><p class="chd-error-text">Error loading content: ${state.pageError}</p><button type="button" class="chd-retry">Retry</button></div>` : ''}
+                ${!state.pageLoading && !state.pageError && state.pageContent ? `<div class="chd-article">${(state.pageContent.sections || []).map((s) => s.content).join('')}</div>` : ''}
+                ${!state.pageLoading && !state.pageError && !state.pageContent ? `<div class="chd-state-block chd-state-block-text">${iconSvg('fileX')}<p class="chd-empty-text">No content available for this topic.</p></div>` : ''}
               </div>
             </div>
           `;
         } else {
           bodyHtml = `
-            <div style="display:flex;flex-direction:column;height:100%">
-              <div style="padding:16px 48px 8px 16px"><span style="font-size:16px;font-weight:600;color:#111827">Help &amp; Support</span></div>
-              <div style="border-bottom:1px solid #e5e7eb;background:#fff;position:sticky;top:0;z-index:20">
-                <div style="padding:10px 14px">
-                  <input type="text" class="chd-search" value="${state.query.replace(/"/g, '&quot;')}" placeholder="Search" style="width:100%;padding:8px 12px;border:1px solid #e5e7eb;border-radius:6px;font-size:14px;outline:none;color:#111827;box-sizing:border-box" />
+            <div class="chd-view">
+              <div class="chd-list-title"><span>Help &amp; Support</span></div>
+              <div class="chd-search-bar">
+                <div class="chd-search-inner">
+                  <input type="text" class="chd-search" value="${state.query.replace(/"/g, '&quot;')}" placeholder="Search" />
                 </div>
               </div>
-              <span style="padding:10px 0 7px 15px;border-bottom:1px solid #e5e7eb;color:#374151;display:block;font-size:13px;font-weight:500">${q ? `Search Results (${filtered.length})` : 'All Topics'}</span>
-              <div style="flex:1;overflow-y:auto;padding-bottom:24px">
-                ${state.menuLoading ? `<div style="display:flex;align-items:center;justify-content:center;gap:10px;padding:40px 20px;color:#9ca3af">${iconSvg('spinner')} Loading…</div>` : ''}
-                ${state.menuError ? `<div style="padding:40px 20px;text-align:center;color:#dc2626;font-size:14px">Failed to load: ${state.menuError}</div>` : ''}
-                ${!state.menuLoading && !state.menuError && filtered.length === 0 ? `<div style="padding:40px 20px;text-align:center;color:#6b7280"><p style="margin-bottom:16px;font-size:14px">No results</p></div>` : ''}
+              <span class="chd-list-label">${q ? `Search Results (${filtered.length})` : 'All Topics'}</span>
+              <div class="chd-list-body">
+                ${state.menuLoading ? `<div class="chd-state-block chd-state-block-row">${iconSvg('spinner')} Loading…</div>` : ''}
+                ${state.menuError ? `<div class="chd-state-block chd-error-text">Failed to load: ${state.menuError}</div>` : ''}
+                ${!state.menuLoading && !state.menuError && filtered.length === 0 ? `<div class="chd-state-block"><p class="chd-empty-text">No results</p></div>` : ''}
                 ${!state.menuLoading && !state.menuError && filtered.length > 0 ? (q ? filtered.map((it) => `<div class="chd-tree-item" data-select="${it.id}"><span>${it.name}</span></div>`).join('') : renderTreeHtml(filtered, 0)) : ''}
               </div>
             </div>
@@ -664,7 +746,7 @@ Add short comments explaining each step.</pre>
         }
 
         panel.innerHTML = `
-          <button type="button" class="chd-close" style="position:absolute;top:8px;right:12px;z-index:999;background:transparent;border:none;cursor:pointer;padding:4px">${iconSvg('x')}</button>
+          <button type="button" class="chd-close">${iconSvg('x')}</button>
           ${bodyHtml}
         `;
 
@@ -702,11 +784,10 @@ Add short comments explaining each step.</pre>
       function openDrawer() {
         if (overlayEl) return;
         overlayEl = document.createElement('div');
-        overlayEl.style.cssText = 'position:fixed;inset:0;z-index:1300;background:rgba(0,0,0,0.35);display:flex;justify-content:flex-end';
+        overlayEl.className = 'chd-overlay';
         overlayEl.addEventListener('click', (e) => { if (e.target === overlayEl) closeDrawer(); });
         const panel = document.createElement('div');
         panel.className = 'chd-panel';
-        panel.style.cssText = 'position:relative;width:min(45vw, 540px);min-width:360px;height:100%;background:#fff;display:flex;flex-direction:column;box-shadow:-4px 0 24px rgba(0,0,0,0.12)';
         overlayEl.appendChild(panel);
         document.body.appendChild(overlayEl);
         render();

@@ -85,7 +85,39 @@ const ICONS = {
   github: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>',
   externalLink: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',
   arrowRight: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>',
+  sun: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
+  moon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>',
+  menu: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>',
+  close: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
 };
+
+/* ------------------------------- Theme (light/dark) ------------------------------- */
+
+const THEME_STORAGE_KEY = 'pp-theme';
+
+function getTheme() {
+  return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+}
+
+function setTheme(theme) {
+  document.documentElement.classList.toggle('dark', theme === 'dark');
+  try { localStorage.setItem(THEME_STORAGE_KEY, theme); } catch { /* storage unavailable */ }
+  const toggleBtn = document.getElementById('site-theme-toggle');
+  if (toggleBtn) {
+    toggleBtn.innerHTML = ICONS[theme === 'dark' ? 'sun' : 'moon'].replace('<svg ', '<svg width="16" height="16" ');
+    toggleBtn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+  }
+  document.dispatchEvent(new CustomEvent('pp-theme-change', { detail: { theme } }));
+}
+window.getTheme = getTheme;
+window.setTheme = setTheme;
+
+function initThemeToggle() {
+  const toggleBtn = document.getElementById('site-theme-toggle');
+  if (!toggleBtn) return;
+  setTheme(getTheme());
+  toggleBtn.addEventListener('click', () => setTheme(getTheme() === 'dark' ? 'light' : 'dark'));
+}
 
 /* ------------------------------- Header ------------------------------- */
 
@@ -94,17 +126,19 @@ function renderHeader() {
   if (!mount) return;
   mount.innerHTML = `
     <div class="mx-auto flex h-14 max-w-[1700px] items-center gap-2 px-4 sm:px-6">
-      <a href="index.html" class="flex shrink-0 items-center gap-2 font-semibold text-ink" aria-label="PagePilot home">
+      <a href="index.html" class="flex shrink-0 items-center gap-2 font-semibold text-ink dark:text-slate-100" aria-label="PagePilot home">
         ${ICONS.pagePilot.replace('<svg ', '<svg class="h-10 w-auto" ')}
       </a>
-      <div class="ml-auto flex items-center gap-2">
-        <a href="https://pagepilot.fabbuilder.com/" target="_blank" rel="noreferrer" class="flex items-center gap-1.5 rounded-lg bg-brand px-3 py-1.5 text-[13px] font-semibold text-white shadow-sm transition-colors hover:bg-brand-dark">
-          Open Page Pilot
+      <div class="ml-auto flex items-center gap-1.5 sm:gap-2">
+        <button type="button" id="site-theme-toggle" aria-label="Switch to dark theme" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-ink dark:border-slate-700 dark:text-slate-300 dark:hover:border-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-100"></button>
+        <a href="https://pagepilot.fabbuilder.com/" target="_blank" rel="noreferrer" class="flex items-center gap-1.5 rounded-lg bg-brand px-2.5 py-1.5 text-[13px] font-semibold text-white shadow-sm transition-colors hover:bg-brand-dark sm:px-3">
+          <span class="hidden sm:inline">Open Page Pilot</span>
+          <span class="sm:hidden">Open</span>
           ${ICONS.externalLink.replace('<svg ', '<svg width="13" height="13" class="opacity-80" ')}
         </a>
-        <a href="https://github.com/ishaan-puniani/ahdjs" target="_blank" rel="noreferrer" class="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-[13px] font-semibold text-slate-600 transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-ink">
+        <a href="https://github.com/ishaan-puniani/ahdjs" target="_blank" rel="noreferrer" class="flex items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 text-[13px] font-semibold text-slate-600 transition-colors hover:border-slate-300 hover:bg-slate-50 hover:text-ink dark:border-slate-700 dark:text-slate-300 dark:hover:border-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-100 sm:px-3">
           ${ICONS.github.replace('<svg ', '<svg class="h-3.5 w-3.5" ')}
-          ahdjs
+          <span class="hidden sm:inline">ahdjs</span>
         </a>
       </div>
     </div>
@@ -120,8 +154,65 @@ function currentFilename() {
 
 function navLinkClasses(isActive) {
   return isActive
-    ? 'rounded-md px-3 py-1.5 text-sm transition-colors bg-brand-tint font-semibold text-brand'
-    : 'rounded-md px-3 py-1.5 text-sm transition-colors font-medium text-slate-600 hover:bg-slate-100 hover:text-ink';
+    ? 'rounded-md px-3 py-1.5 text-sm transition-colors bg-brand-tint font-semibold text-brand dark:bg-brand/20 dark:text-indigo-300'
+    : 'rounded-md px-3 py-1.5 text-sm transition-colors font-medium text-slate-600 hover:bg-slate-100 hover:text-ink dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100';
+}
+
+function buildLeftRailContent(config, current, opts) {
+  opts = opts || {};
+  const subModulesHtml = config.subModules && config.subModules.length
+    ? `
+      <span class="mb-2 block px-3 text-xs font-semibold uppercase tracking-[0.08em] text-muted/70 dark:text-slate-500">${config.subModulesLabel || config.title}</span>
+      <nav class="mb-6 flex flex-col gap-0.5">
+        ${config.subModules.map((sm) => `<a href="${sm.to}" class="${navLinkClasses(sm.to === current)}">${sm.label}</a>`).join('')}
+      </nav>
+    `
+    : '';
+
+  const sectionsHtml = config.sections.map((s) => `
+    <a href="#${s.id}" data-section-link="${s.id}" class="section-nav-link cursor-pointer border-l-2 border-slate-200 py-1.5 pl-4 pr-2 text-sm text-muted transition-colors hover:border-slate-300 hover:text-ink dark:border-slate-700 dark:hover:border-slate-500 dark:hover:text-slate-100">${s.label}</a>
+  `).join('');
+
+  const componentsHtml = opts.includeComponents ? `
+    <span class="mb-2 mt-6 block border-t border-slate-200/80 px-3 pt-5 text-xs font-semibold uppercase tracking-[0.08em] text-muted/70 dark:border-slate-700/80 dark:text-slate-500 xl:hidden">Components</span>
+    <nav class="flex flex-col gap-0.5 xl:hidden">
+      ${NAV_ITEMS.map((item) => `
+        <a href="${item.to}" class="flex items-center gap-2.5 ${navLinkClasses(item.to === current)}">
+          ${ICONS[item.icon].replace('<svg ', '<svg class="h-4 w-4 shrink-0" ')}
+          ${item.label}
+        </a>
+      `).join('')}
+    </nav>
+  ` : '';
+
+  return `
+    ${subModulesHtml}
+    <span class="mb-2 block px-3 text-xs font-semibold uppercase tracking-[0.08em] text-muted/70 dark:text-slate-500 ${subModulesHtml ? 'border-t border-slate-200/80 pt-5 dark:border-slate-700/80' : ''}">${config.title}</span>
+    <nav class="doc-section-nav flex flex-col">${sectionsHtml}</nav>
+    ${componentsHtml}
+  `;
+}
+
+function closeMobileNav() {
+  const overlay = document.getElementById('doc-nav-overlay');
+  const backdrop = document.getElementById('doc-nav-backdrop');
+  const panel = document.getElementById('doc-nav-panel');
+  if (!overlay) return;
+  if (backdrop) backdrop.classList.add('opacity-0');
+  if (panel) panel.classList.add('-translate-x-full');
+  setTimeout(() => overlay.classList.add('hidden'), 200);
+}
+
+function openMobileNav() {
+  const overlay = document.getElementById('doc-nav-overlay');
+  const backdrop = document.getElementById('doc-nav-backdrop');
+  const panel = document.getElementById('doc-nav-panel');
+  if (!overlay) return;
+  overlay.classList.remove('hidden');
+  requestAnimationFrame(() => {
+    if (backdrop) backdrop.classList.remove('opacity-0');
+    if (panel) panel.classList.remove('-translate-x-full');
+  });
 }
 
 function renderDocShell() {
@@ -133,32 +224,37 @@ function renderDocShell() {
   const current = currentFilename();
 
   if (leftRail) {
-    const subModulesHtml = config.subModules && config.subModules.length
-      ? `
-        <span class="mb-2 block px-3 text-xs font-semibold uppercase tracking-[0.08em] text-muted/70">${config.subModulesLabel || config.title}</span>
-        <nav id="doc-submodule-nav" class="mb-6 flex flex-col gap-0.5">
-          ${config.subModules.map((sm) => `<a href="${sm.to}" class="${navLinkClasses(sm.to === current)}">${sm.label}</a>`).join('')}
-        </nav>
-      `
-      : '';
+    leftRail.innerHTML = `<div id="doc-left-rail-inner" class="w-56 xl:w-64">${buildLeftRailContent(config, current, { includeComponents: false })}</div>`;
 
-    const sectionsHtml = config.sections.map((s) => `
-      <a href="#${s.id}" data-section-link="${s.id}" class="section-nav-link cursor-pointer border-l-2 border-slate-200 py-1.5 pl-4 pr-2 text-sm text-muted transition-colors hover:border-slate-300 hover:text-ink">${s.label}</a>
-    `).join('');
-
-    leftRail.innerHTML = `
-      <div id="doc-left-rail-inner" class="w-56 xl:w-64">
-        ${subModulesHtml}
-        <span class="mb-2 block px-3 text-xs font-semibold uppercase tracking-[0.08em] text-muted/70 ${subModulesHtml ? 'border-t border-slate-200/80 pt-5' : ''}">${config.title}</span>
-        <nav id="doc-section-nav" class="flex flex-col">${sectionsHtml}</nav>
+    const mobileNavHtml = `
+      <button type="button" id="doc-nav-toggle" aria-label="Open page navigation" class="sticky top-0 z-20 -mx-4 mb-4 flex w-[calc(100%+2rem)] items-center gap-2 border-b border-slate-200/80 bg-white/95 px-4 py-3 text-sm font-medium text-slate-600 backdrop-blur-md dark:border-slate-700/80 dark:bg-slate-900/95 dark:text-slate-300 sm:-mx-6 sm:w-[calc(100%+3rem)] sm:px-6 lg:hidden">
+        ${ICONS.menu.replace('<svg ', '<svg class="h-4 w-4 shrink-0" ')}
+        <span class="truncate">${config.title}</span>
+      </button>
+      <div id="doc-nav-overlay" class="fixed inset-0 z-30 hidden lg:hidden">
+        <div id="doc-nav-backdrop" class="absolute inset-0 bg-black/40 opacity-0 transition-opacity duration-200 ease-out"></div>
+        <div id="doc-nav-panel" class="scroll-slim absolute inset-y-0 left-0 w-72 max-w-[85vw] -translate-x-full overflow-y-auto bg-white p-4 pb-10 shadow-xl transition-transform duration-200 ease-out dark:bg-slate-900">
+          <div class="mb-4 flex items-center justify-between">
+            <span class="text-sm font-semibold text-ink dark:text-slate-100">Navigation</span>
+            <button type="button" id="doc-nav-close" aria-label="Close page navigation" class="rounded-md p-1 text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800">
+              ${ICONS.close.replace('<svg ', '<svg class="h-5 w-5" ')}
+            </button>
+          </div>
+          ${buildLeftRailContent(config, current, { includeComponents: true })}
+        </div>
       </div>
     `;
+    leftRail.insertAdjacentHTML('beforebegin', mobileNavHtml);
+
+    document.getElementById('doc-nav-toggle').addEventListener('click', openMobileNav);
+    document.getElementById('doc-nav-close').addEventListener('click', closeMobileNav);
+    document.getElementById('doc-nav-backdrop').addEventListener('click', closeMobileNav);
   }
 
   if (rightRail) {
     rightRail.innerHTML = `
       <div class="sticky top-6 pt-6">
-        <span class="mb-2 block px-3 text-xs font-semibold uppercase tracking-[0.08em] text-muted/70">Components</span>
+        <span class="mb-2 block px-3 text-xs font-semibold uppercase tracking-[0.08em] text-muted/70 dark:text-slate-500">Components</span>
         <nav id="doc-components-nav" class="flex flex-col gap-0.5">
           ${NAV_ITEMS.map((item) => `
             <a href="${item.to}" class="flex items-center gap-2.5 ${navLinkClasses(item.to === current)}">
@@ -185,8 +281,8 @@ function initScrollSpy(sections) {
     document.querySelectorAll('.section-nav-link').forEach((link) => {
       const isActive = link.getAttribute('data-section-link') === id;
       link.className = isActive
-        ? 'section-nav-link cursor-pointer border-l-2 py-1.5 pl-4 pr-2 text-sm transition-colors border-brand font-semibold text-brand'
-        : 'section-nav-link cursor-pointer border-l-2 py-1.5 pl-4 pr-2 text-sm transition-colors border-slate-200 text-muted hover:border-slate-300 hover:text-ink';
+        ? 'section-nav-link cursor-pointer border-l-2 py-1.5 pl-4 pr-2 text-sm transition-colors border-brand font-semibold text-brand dark:text-indigo-300'
+        : 'section-nav-link cursor-pointer border-l-2 py-1.5 pl-4 pr-2 text-sm transition-colors border-slate-200 text-muted hover:border-slate-300 hover:text-ink dark:border-slate-700 dark:hover:border-slate-500 dark:hover:text-slate-100';
     });
   }
 
@@ -227,7 +323,12 @@ function initScrollSpy(sections) {
         setActive(id);
         window.history.replaceState(null, '', `#${id}`);
       }
+      closeMobileNav();
     });
+  });
+
+  document.querySelectorAll('#doc-nav-panel a:not(.section-nav-link)').forEach((link) => {
+    link.addEventListener('click', () => closeMobileNav());
   });
 
   const hash = window.location.hash ? window.location.hash.slice(1) : null;
@@ -436,6 +537,7 @@ function initFloatingTranslator() {
 
 document.addEventListener('DOMContentLoaded', () => {
   renderHeader();
+  initThemeToggle();
   renderDocShell();
   initDemoBlocks();
   initCodeSnippets();

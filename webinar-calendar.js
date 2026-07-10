@@ -88,11 +88,11 @@
       this.root.innerHTML = `
         <div class="pp-cal-header flex items-center justify-between mb-4">
           <div class="flex items-center gap-2">
-            <button type="button" class="pp-cal-prev rounded-md border border-slate-200 px-2.5 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-50">Back</button>
-            <button type="button" class="pp-cal-today rounded-md border border-slate-200 px-2.5 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-50">Today</button>
-            <button type="button" class="pp-cal-next rounded-md border border-slate-200 px-2.5 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-50">Next</button>
+            <button type="button" class="pp-cal-prev rounded-md border border-slate-200 px-2.5 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-700">Back</button>
+            <button type="button" class="pp-cal-today rounded-md border border-slate-200 px-2.5 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-700">Today</button>
+            <button type="button" class="pp-cal-next rounded-md border border-slate-200 px-2.5 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-700">Next</button>
           </div>
-          <span class="pp-cal-label text-base font-bold text-ink"></span>
+          <span class="pp-cal-label text-base font-bold text-ink dark:text-slate-100"></span>
         </div>
         <div class="pp-cal-grid-wrap relative">
           <div class="pp-cal-grid"></div>
@@ -199,26 +199,26 @@
       if (dayKey) {
         const [y, m, d] = dayKey.split('-').map(Number);
         const dt = new Date(y, m - 1, d);
-        heading = `<div class="px-6 pt-2"><p class="text-base font-bold text-slate-800">${fmtDayHeading(dt)}</p><p class="text-sm text-slate-400">${events.length} webinar${events.length !== 1 ? 's' : ''}</p></div>`;
+        heading = `<div class="px-6 pt-2"><p class="text-base font-bold text-slate-800 dark:text-slate-100">${fmtDayHeading(dt)}</p><p class="text-sm text-slate-400">${events.length} webinar${events.length !== 1 ? 's' : ''}</p></div>`;
       }
 
       dialog.innerHTML = `
         <div class="flex justify-end p-3">
-          <button type="button" class="pp-cal-dialog-close flex h-8 w-8 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100" aria-label="Close">
+          <button type="button" class="pp-cal-dialog-close flex h-8 w-8 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-700" aria-label="Close">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
           </button>
         </div>
         <div class="flex justify-center pb-6">
-          <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-50 shadow">
+          <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-50 shadow dark:bg-slate-700">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#5550ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"/></svg>
           </div>
         </div>
         ${heading}
         <div class="px-6 pb-6 space-y-5">
           ${events.map((ev, i) => `
-            <div class="${i > 0 ? 'border-t border-slate-100 pt-5' : ''}">
-              <p class="text-base font-bold text-slate-800">${ev.title}</p>
-              <p class="mt-1 text-sm text-slate-500">${fmtRange(ev.start, ev.end)}</p>
+            <div class="${i > 0 ? 'border-t border-slate-100 dark:border-slate-700 pt-5' : ''}">
+              <p class="text-base font-bold text-slate-800 dark:text-slate-100">${ev.title}</p>
+              <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">${fmtRange(ev.start, ev.end)}</p>
               <div class="mt-3 flex items-center gap-2 overflow-hidden">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5550ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><path d="M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m13.35-.622 1.757-1.757a4.5 4.5 0 0 0-6.364-6.364l-4.5 4.5a4.5 4.5 0 0 0 1.242 7.244"/></svg>
                 <a href="${ev.url}" target="_blank" rel="noreferrer" class="truncate text-sm text-brand underline underline-offset-2 hover:text-brand-dark">${ev.url}</a>
