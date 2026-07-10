@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tooltips — PagePilot Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { DEFAULT: '#5550ff', dark: '#4338ca', tint: '#eef2ff' },
+            canvas: '#fafafa',
+            ink: '#0f172a',
+            muted: '#64748b',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+            mono: ['SFMono-Regular', 'Consolas', 'Menlo', 'monospace'],
+          },
+          boxShadow: {
+            card: '0 1px 2px 0 rgba(15, 23, 42, 0.04), 0 1px 3px 0 rgba(15, 23, 42, 0.06)',
+            soft: '0 4px 16px -4px rgba(15, 23, 42, 0.08)',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="site.css" />
+  <link rel="stylesheet" href="https://unpkg.com/ahdjs/build/css/index.css" />
+</head>
+<body class="font-sans">
+  <div class="flex h-screen flex-col overflow-hidden">
+    <header id="site-header" class="z-20 shrink-0 border-b border-slate-200/80 bg-white/80 backdrop-blur-md"></header>
+
+    <div class="flex flex-1 overflow-hidden">
+      <main class="scroll-slim flex-1 overflow-y-auto">
+        <div class="mx-auto max-w-[1700px] px-4 pb-16 pt-8 sm:px-6">
+          <div class="flex gap-6 lg:gap-10">
+            <aside id="doc-left-rail" class="hidden w-56 shrink-0 lg:block xl:w-64"></aside>
+
+            <div class="min-w-0 w-0 flex-1 overflow-x-hidden">
+              <article id="tooltips-article">
+                <header id="tooltips-header" class="mb-8 border-b border-slate-200 pb-6">
+                  <h1 id="tooltips-title" class="mt-1 text-3xl font-bold" style="width:fit-content">Tooltips</h1>
+                  <p id="tooltips-intro" class="mt-3 text-lg leading-relaxed text-slate-600">
+                    A tooltip is a contextual hint anchored to a single element in your UI. It can be
+                    triggered by a hover, a click, or an icon beacon — giving users just-in-time guidance
+                    without interrupting their flow.
+                  </p>
+                </header>
+
+                <section id="overview" class="mb-12 scroll-mt-24">
+                  <h2 id="overview-heading" class="mb-4 w-fit border-b border-slate-200 pb-2 text-xl font-bold">Overview</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600">
+                    <p id="overview-text">
+                      Unlike a tour (which walks users through multiple steps), a tooltip is
+                      <strong id="overview-single">single-step</strong> and always attached to one DOM
+                      element. You configure its <strong id="overview-trigger">trigger behaviour</strong>
+                      (what makes it appear), its <strong id="overview-placement">placement</strong>
+                      relative to the element, and its <strong id="overview-style">visual style</strong>.
+                      PagePilot resolves which tooltips to show based on the current page slug.
+                    </p>
+                  </div>
+                </section>
+
+                <section id="live-demo" class="mb-12 scroll-mt-24">
+                  <h2 id="live-demo-heading" class="mb-4 w-fit border-b border-slate-200 pb-2 text-xl font-bold">Live demo</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600">
+                    <p id="live-demo-text" style="width:fit-content">
+                      The tooltips published against the <code id="live-demo-slug" class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">/tooltips</code>
+                      slug load <strong id="live-demo-cta-text">automatically</strong> as soon as you open this
+                      page — exactly as they would on a real route. Hover or click the sample buttons below to
+                      see them in action.
+                    </p>
+
+                    <div class="demo-block mb-6 overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-card">
+                      <div class="px-6 py-6">
+                        <div id="tooltips-live-demo" class="flex flex-col gap-4">
+                          <div id="tooltips-live-controls" class="flex items-center gap-3">
+                            <span id="tooltips-status-loading" class="flex items-center gap-1.5 text-sm font-semibold text-slate-500">
+                              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5.6.6 1.13 1.28 1.41 2.5"/></svg>
+                              Loading tooltips…
+                            </span>
+                            <span id="tooltips-status-error" class="hidden items-center gap-1.5 text-sm font-semibold text-rose-600">
+                              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                              <span id="tooltips-status-error-text"></span>
+                            </span>
+                          </div>
+
+                          <div id="tooltips-demo-stage" class="flex flex-wrap items-center gap-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-6">
+                            <button id="tooltip-new-project" type="button" class="rounded-lg bg-brand px-3.5 py-2 text-sm text-white">+ New project</button>
+                            <button id="tooltip-invite" type="button" class="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm">Invite members</button>
+                            <button id="tooltip-settings" type="button" class="rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-sm">Settings</button>
+                            <div id="tooltip-help" title="Help" class="ml-auto grid h-9 w-9 place-items-center rounded-full border border-slate-200 bg-white text-sm font-semibold text-slate-600">?</div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="border-t border-dashed border-slate-200 px-6 pb-4 pt-4">
+                        <div class="flex items-start justify-between gap-3">
+                          <div>
+                            <span class="text-sm font-semibold text-ink">Show tooltips</span>
+                            <p class="mt-1 text-sm leading-relaxed text-slate-500">
+                              Calls <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">showHighlights("/tooltips", true)</code> after initializing the client.
+                            </p>
+                          </div>
+                          <button type="button" class="demo-block-toggle flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-brand" aria-expanded="true" title="Hide code">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>Hide code
+                          </button>
+                        </div>
+                      </div>
+                      <div class="demo-block-code bg-slate-50 px-6 pb-6 pt-4">
+                        <div class="code-snippet overflow-hidden rounded-xl border border-slate-800 shadow-sm">
+                          <div class="flex items-center justify-between border-b border-white/5 bg-[#1e1e2e] px-4 py-2">
+                            <div class="flex items-center gap-1.5">
+                              <span class="h-2.5 w-2.5 rounded-full bg-[#ff5f56]"></span>
+                              <span class="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]"></span>
+                              <span class="h-2.5 w-2.5 rounded-full bg-[#27c93f]"></span>
+                              <span class="ml-2 font-mono text-xs text-slate-400">javascript</span>
+                            </div>
+                            <button type="button" class="code-snippet-copy flex items-center gap-1.5 rounded-md border border-white/10 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:bg-white/10">
+                              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy
+                            </button>
+                          </div>
+                          <pre class="scroll-slim overflow-x-auto bg-[#181825] py-3"><code class="block font-mono text-[13px] leading-relaxed text-slate-200" data-code="// Tooltips load automatically when the page loads — no button needed.
+const AHDjs = window.AHDjs.default;
+let ahdJs;
+
+document.addEventListener('DOMContentLoaded', async () => {
+  ahdJs = AHDjs(undefined, {
+    applicationId: 'YOUR_WORKSPACE_ID',
+    apiHost: 'https://pagepilot.fabbuilder.com',
+    visitorId: 'visitor-id',
+  });
+
+  await ahdJs.initializeSiteMap(false);
+  await ahdJs.showHighlights('/tooltips', true);
+});"><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">1</span><span class="whitespace-pre pr-4">// Tooltips load automatically when the page loads — no button needed.</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">2</span><span class="whitespace-pre pr-4">const AHDjs = window.AHDjs.default;</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">3</span><span class="whitespace-pre pr-4">let ahdJs;</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">4</span><span class="whitespace-pre pr-4"></span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">5</span><span class="whitespace-pre pr-4">document.addEventListener('DOMContentLoaded', async () => {</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">6</span><span class="whitespace-pre pr-4">  ahdJs = AHDjs(undefined, {</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">7</span><span class="whitespace-pre pr-4">    applicationId: 'YOUR_WORKSPACE_ID',</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">8</span><span class="whitespace-pre pr-4">    apiHost: 'https://pagepilot.fabbuilder.com',</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">9</span><span class="whitespace-pre pr-4">    visitorId: 'visitor-id',</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">10</span><span class="whitespace-pre pr-4">  });</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">11</span><span class="whitespace-pre pr-4"></span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">12</span><span class="whitespace-pre pr-4">  await ahdJs.initializeSiteMap(false);</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">13</span><span class="whitespace-pre pr-4">  await ahdJs.showHighlights('/tooltips', true);</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">14</span><span class="whitespace-pre pr-4">});</span></span></code></pre>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section id="integration" class="mb-12 scroll-mt-24">
+                  <h2 id="integration-heading" class="mb-4 w-fit border-b border-slate-200 pb-2 text-xl font-bold">Integration</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600">
+                    <p id="integration-text">
+                      Tooltips use the exact same SDK call as tours —
+                      <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">showHighlights(slug, true)</code>.
+                      PagePilot looks up everything published for that slug (tooltips and tours) and renders it. So if you've
+                      already wired PagePilot for tours, tooltips work with no extra code.
+                    </p>
+
+                    <ol id="integration-steps" class="my-4 space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-600">
+                      <li><strong class="text-ink">1. Install</strong> — add the <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">ahdjs</code> script tag (or npm install ahdjs) to your page.</li>
+                      <li><strong class="text-ink">2. Configure</strong> — create the client with your <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">applicationId</code> and pass the logged-in user's id as <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">visitorId</code> (used for "show only once" tracking).</li>
+                      <li><strong class="text-ink">3. Run on load</strong> — call <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">initializeSiteMap()</code> then <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">showHighlights("/tooltips", true)</code> once the target elements exist on the page.</li>
+                    </ol>
+
+                    <h3 id="integration-vanilla-heading" class="mt-6 text-base font-semibold text-ink">Vanilla JS (script tag)</h3>
+                    <p id="integration-vanilla-text" class="text-sm text-slate-600">
+                      Call <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">showHighlights("/tooltips", true)</code>
+                      after the page loads to register every tooltip published for that slug.
+                    </p>
+
+                    <div class="demo-block mb-6 overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-card">
+                      <div class="border-t border-dashed border-slate-200 px-6 pb-4 pt-4">
+                        <div class="flex items-start justify-between gap-3">
+                          <div>
+                            <span class="text-sm font-semibold text-ink">Initialize and load tooltips</span>
+                            <p class="mt-1 text-sm leading-relaxed text-slate-500">Runs once when the page loads.</p>
+                          </div>
+                          <button type="button" class="demo-block-toggle flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-brand" aria-expanded="true" title="Hide code">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>Hide code
+                          </button>
+                        </div>
+                      </div>
+                      <div class="demo-block-code bg-slate-50 px-6 pb-6 pt-4">
+                        <div class="code-snippet overflow-hidden rounded-xl border border-slate-800 shadow-sm">
+                          <div class="flex items-center justify-between border-b border-white/5 bg-[#1e1e2e] px-4 py-2">
+                            <div class="flex items-center gap-1.5">
+                              <span class="h-2.5 w-2.5 rounded-full bg-[#ff5f56]"></span>
+                              <span class="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]"></span>
+                              <span class="h-2.5 w-2.5 rounded-full bg-[#27c93f]"></span>
+                              <span class="ml-2 font-mono text-xs text-slate-400">html</span>
+                            </div>
+                            <button type="button" class="code-snippet-copy flex items-center gap-1.5 rounded-md border border-white/10 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:bg-white/10">
+                              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy
+                            </button>
+                          </div>
+                          <pre class="scroll-slim overflow-x-auto bg-[#181825] py-3"><code class="block font-mono text-[13px] leading-relaxed text-slate-200" data-code="&lt;link rel=&quot;stylesheet&quot; href=&quot;https://unpkg.com/ahdjs/build/css/index.css&quot; /&gt;
+&lt;script src=&quot;https://unpkg.com/ahdjs/build/index.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+  const AHDjs = window.AHDjs.default;
+
+  const ahdJs = AHDjs(undefined, {
+    applicationId: 'YOUR_WORKSPACE_ID',
+    apiHost: 'https://pagepilot.fabbuilder.com',
+    // Pass the logged-in user's id from your auth system so PagePilot
+    // can track &quot;show only once&quot; per user.
+    visitorId: currentUser.id,
+  });
+
+  ahdJs.initializeSiteMap(false).then(() =&gt; {
+    ahdJs.showHighlights('/tooltips', true);
+  });
+&lt;/script&gt;"><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">1</span><span class="whitespace-pre pr-4">&lt;link rel="stylesheet" href="https://unpkg.com/ahdjs/build/css/index.css" /&gt;</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">2</span><span class="whitespace-pre pr-4">&lt;script src="https://unpkg.com/ahdjs/build/index.js"&gt;&lt;/script&gt;</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">3</span><span class="whitespace-pre pr-4">&lt;script&gt;</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">4</span><span class="whitespace-pre pr-4">  const AHDjs = window.AHDjs.default;</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">5</span><span class="whitespace-pre pr-4"></span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">6</span><span class="whitespace-pre pr-4">  const ahdJs = AHDjs(undefined, {</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">7</span><span class="whitespace-pre pr-4">    applicationId: 'YOUR_WORKSPACE_ID',</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">8</span><span class="whitespace-pre pr-4">    apiHost: 'https://pagepilot.fabbuilder.com',</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">9</span><span class="whitespace-pre pr-4">    // Pass the logged-in user's id from your auth system so PagePilot</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">10</span><span class="whitespace-pre pr-4">    // can track "show only once" per user.</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">11</span><span class="whitespace-pre pr-4">    visitorId: currentUser.id,</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">12</span><span class="whitespace-pre pr-4">  });</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">13</span><span class="whitespace-pre pr-4"></span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">14</span><span class="whitespace-pre pr-4">  ahdJs.initializeSiteMap(false).then(() =&gt; {</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">15</span><span class="whitespace-pre pr-4">    ahdJs.showHighlights('/tooltips', true);</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">16</span><span class="whitespace-pre pr-4">  });</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">17</span><span class="whitespace-pre pr-4">&lt;/script&gt;</span></span></code></pre>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section id="ai-prompt" class="mb-12 scroll-mt-24">
+                  <h2 id="ai-prompt-heading" class="mb-4 w-fit border-b border-slate-200 pb-2 text-xl font-bold">Integrate using AI</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600">
+                    <p id="ai-prompt-text" class="text-sm text-slate-600">
+                      Don't want to wire it by hand? Hand this prompt to Cursor, Claude, or GitHub Copilot —
+                      it covers install, config, and the <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">showHighlights</code> call so tooltips load on the right page.
+                    </p>
+                    <div id="tooltips-ai-prompt" class="ai-prompt-block mb-6 overflow-hidden rounded-xl border border-brand/20 bg-gradient-to-b from-brand-tint/70 to-white shadow-card">
+                      <div class="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+                        <div class="flex items-start gap-3">
+                          <div class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-brand text-white">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.8L20 9.5l-5.8 1.9L12 17l-1.9-5.8L4 9.5l5.8-1.6L12 2z"/></svg>
+                          </div>
+                          <div>
+                            <p class="text-sm font-semibold text-ink">Integrate using AI</p>
+                            <p class="mt-0.5 text-sm leading-relaxed text-slate-500">Copy this prompt into Cursor, Claude, or GitHub Copilot and let it wire PagePilot into your codebase, step by step.</p>
+                          </div>
+                        </div>
+                        <button type="button" class="ai-prompt-copy flex shrink-0 items-center gap-1.5 self-start rounded-lg bg-brand px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-dark sm:self-center" data-prompt="Do the following steps automatically:
+
+Add the ahdjs script tag and its CSS to the page &lt;head&gt;:
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://unpkg.com/ahdjs/build/css/index.css&quot; /&gt;
+&lt;script src=&quot;https://unpkg.com/ahdjs/build/index.js&quot;&gt;&lt;/script&gt;
+
+Initialize AHDjs with the following configuration:
+
+applicationId: &quot;YOUR_WORKSPACE_ID&quot;
+
+apiHost: &quot;https://pagepilot.fabbuilder.com&quot;
+
+visitorId: &quot;visitor-id&quot;
+
+showProgressbar: false
+
+Call:
+
+initializeSiteMap()
+
+showHighlights(&quot;target-page&quot;, true) //  Replace 'target-page' with the actual Target Page where you want to show tooltips.
+
+Ensure the initialization runs only once, inside a DOMContentLoaded listener.
+
+Add brief comments explaining what each step does.">
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy AI prompt
+                        </button>
+                      </div>
+                      <button type="button" class="ai-prompt-toggle flex w-full items-center gap-1.5 border-t border-brand/15 px-5 py-2.5 text-xs font-medium text-brand transition-colors hover:bg-brand-tint" aria-expanded="false">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>Preview prompt
+                      </button>
+                      <pre class="ai-prompt-preview hidden border-t border-brand/15 bg-slate-900 px-5 py-4 font-mono text-[12.5px] leading-relaxed text-slate-100">Do the following steps automatically:
+
+Add the ahdjs script tag and its CSS to the page &lt;head&gt;:
+&lt;link rel="stylesheet" href="https://unpkg.com/ahdjs/build/css/index.css" /&gt;
+&lt;script src="https://unpkg.com/ahdjs/build/index.js"&gt;&lt;/script&gt;
+
+Initialize AHDjs with the following configuration:
+
+applicationId: "YOUR_WORKSPACE_ID"
+
+apiHost: "https://pagepilot.fabbuilder.com"
+
+visitorId: "visitor-id"
+
+showProgressbar: false
+
+Call:
+
+initializeSiteMap()
+
+showHighlights("target-page", true) //  Replace 'target-page' with the actual Target Page where you want to show tooltips.
+
+Ensure the initialization runs only once, inside a DOMContentLoaded listener.
+
+Add brief comments explaining what each step does.</pre>
+                    </div>
+                  </div>
+                </section>
+
+                <section id="target-page" class="mb-12 scroll-mt-24">
+                  <h2 id="target-page-heading" class="mb-4 w-fit border-b border-slate-200 pb-2 text-xl font-bold">Target Page</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600">
+                    <p id="target-page-text">
+                      The page slug where the tooltip is active. PagePilot matches the visitor's URL path
+                      against this value; when it matches, the tooltip is registered on the page. It must
+                      start with a <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">/</code>.
+                    </p>
+                    <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                      <div class="mb-2 flex flex-wrap items-center gap-2 text-xs">
+                        <span class="rounded-md bg-emerald-50 px-2 py-0.5 font-mono text-emerald-700">string</span>
+                        <span class="rounded-md bg-rose-50 px-2 py-0.5 font-medium text-rose-600">required</span>
+                        <span class="text-slate-500">default: <code class="font-mono text-slate-700">'/'</code></span>
+                      </div>
+                      <div class="text-sm leading-relaxed text-slate-600">
+                        <span id="target-page-prop">
+                          URL path the tooltip is bound to, e.g. <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">/dashboard</code> or
+                          <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">/settings</code>. Passed as the first argument to
+                          <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">showHighlights(slug, refetch)</code>.
+                        </span>
+                      </div>
+                    </div>
+                    <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                      <div class="mb-2 flex flex-wrap items-center gap-2 text-xs">
+                        <span class="rounded-md bg-emerald-50 px-2 py-0.5 font-mono text-emerald-700">string[]</span>
+                        <span class="rounded-md bg-slate-200 px-2 py-0.5 font-medium text-slate-600">optional</span>
+                        <span class="text-slate-500">default: <code class="font-mono text-slate-700">[]</code></span>
+                      </div>
+                      <div class="text-sm leading-relaxed text-slate-600">
+                        <span id="alt-slugs-prop"><strong>Alternative slugs</strong> — additional paths the same tooltip should appear on. Useful when the same screen is accessible via multiple routes.</span>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section id="selector" class="mb-12 scroll-mt-24">
+                  <h2 id="selector-heading" class="mb-4 w-fit border-b border-slate-200 pb-2 text-xl font-bold">Element / Selector</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600">
+                    <p id="selector-text">
+                      The CSS selector for the element the tooltip is anchored to. The tooltip card and any
+                      optional trigger icon are positioned relative to this element.
+                    </p>
+                    <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                      <div class="mb-2 flex flex-wrap items-center gap-2 text-xs">
+                        <span class="rounded-md bg-emerald-50 px-2 py-0.5 font-mono text-emerald-700">string</span>
+                        <span class="rounded-md bg-rose-50 px-2 py-0.5 font-medium text-rose-600">required</span>
+                      </div>
+                      <div class="text-sm leading-relaxed text-slate-600">
+                        <span id="selector-prop">
+                          Any valid CSS selector, e.g. <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">#tooltip-help</code> or
+                          <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">.invite-button</code>. If the element is absent when the page
+                          loads, the tooltip is silently skipped.
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section id="trigger" class="mb-12 scroll-mt-24">
+                  <h2 id="trigger-heading" class="mb-4 w-fit border-b border-slate-200 pb-2 text-xl font-bold">Trigger behaviour</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600">
+                    <p id="trigger-text">
+                      Two settings work together: <strong>Trigger Behaviour</strong> decides <em>which interaction</em>
+                      opens the tooltip card, and <strong>Trigger Label and Icons</strong> decides <em>what the visitor sees</em>
+                      on the element beforehand to discover it.
+                    </p>
+                    <div class="scroll-slim overflow-x-auto rounded-xl border border-slate-200">
+                      <table class="w-full border-collapse text-sm">
+                        <thead>
+                          <tr class="bg-slate-50 text-left text-slate-500">
+                            <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold">Property</th>
+                            <th class="border-b border-slate-200 px-4 py-2.5 font-semibold">Description</th>
+                            <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold">Type</th>
+                            <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold">Default</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr class="align-top">
+                            <td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">triggerBehaviour</code></td>
+                            <td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Interaction that opens the tooltip card. "onPageLoad" is only available for tooltips.</td>
+                            <td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">'onClick' | 'onHover' | 'onMouseEnter' | 'onMouseLeave' | 'onPageLoad'</code></td>
+                            <td class="border-b border-slate-200 px-4 py-2.5"><code class="font-mono text-[13px] text-slate-700">'onClick'</code></td>
+                          </tr>
+                          <tr class="align-top">
+                            <td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">triggerMode</code></td>
+                            <td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">How users discover the tooltip. "icon" shows an icon/beacon; "label" shows a text label; "noIcon" attaches the trigger to the element itself with no marker.</td>
+                            <td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">'icon' | 'noIcon' | 'label'</code></td>
+                            <td class="border-b border-slate-200 px-4 py-2.5"><code class="font-mono text-[13px] text-slate-700">'noIcon'</code></td>
+                          </tr>
+                          <tr class="align-top">
+                            <td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">triggerIcon.type</code></td>
+                            <td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Icon variant shown when triggerMode is "icon" (see styles below).</td>
+                            <td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">'warning' | 'helpIcon' | 'beacon' | 'info'</code></td>
+                            <td class="border-b border-slate-200 px-4 py-2.5"><code class="font-mono text-[13px] text-slate-700">'helpIcon'</code></td>
+                          </tr>
+                          <tr class="align-top">
+                            <td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">triggerIcon.color</code></td>
+                            <td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Icon / beacon color.</td>
+                            <td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string (hex)</code></td>
+                            <td class="border-b border-slate-200 px-4 py-2.5"><code class="font-mono text-[13px] text-slate-700">'#6366F1'</code></td>
+                          </tr>
+                          <tr class="align-top">
+                            <td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">triggerIcon.isAnimated</code></td>
+                            <td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Pulse animation — only applies to the "beacon" icon type.</td>
+                            <td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">boolean</code></td>
+                            <td class="border-b border-slate-200 px-4 py-2.5"><code class="font-mono text-[13px] text-slate-700">false</code></td>
+                          </tr>
+                          <tr class="align-top">
+                            <td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">triggerLabel.text</code></td>
+                            <td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Text shown when triggerMode is "label".</td>
+                            <td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string</code></td>
+                            <td class="border-b border-slate-200 px-4 py-2.5"><span class="text-slate-400">—</span></td>
+                          </tr>
+                          <tr class="align-top">
+                            <td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">triggerLabel.color</code></td>
+                            <td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Text color of the label trigger.</td>
+                            <td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string (hex)</code></td>
+                            <td class="border-b border-slate-200 px-4 py-2.5"><code class="font-mono text-[13px] text-slate-700">'#FFFFFF'</code></td>
+                          </tr>
+                          <tr class="align-top">
+                            <td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">triggerLabel.background</code></td>
+                            <td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Background color of the label trigger.</td>
+                            <td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string (hex)</code></td>
+                            <td class="border-b border-slate-200 px-4 py-2.5"><code class="font-mono text-[13px] text-slate-700">'#000000'</code></td>
+                          </tr>
+                          <tr class="align-top last:[&>td]:border-b-0">
+                            <td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">delay</code></td>
+                            <td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Milliseconds to wait before showing the card.</td>
+                            <td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">number</code></td>
+                            <td class="border-b border-slate-200 px-4 py-2.5"><code class="font-mono text-[13px] text-slate-700">300</code></td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <h3 id="trigger-icon-styles-heading" class="mb-3 mt-6 text-base font-semibold text-ink">Icon styles</h3>
+                    <p id="trigger-icon-styles-text" class="mb-3">
+                      When <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">triggerMode</code> is
+                      <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">'icon'</code>, pick one of four beacon styles. The
+                      <strong>Animated Beacon</strong> toggle is only shown for the
+                      <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">beacon</code> style.
+                    </p>
+                    <div id="trigger-icon-grid" class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                      <div id="trigger-icon-option-warning" class="flex flex-col items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-4 text-center">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-brand"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                        <span class="text-sm font-medium text-slate-700">Warning</span>
+                        <code class="font-mono text-[11px] text-slate-400">warning</code>
+                      </div>
+                      <div id="trigger-icon-option-helpIcon" class="flex flex-col items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-4 text-center">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-brand"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                        <span class="text-sm font-medium text-slate-700">Help</span>
+                        <code class="font-mono text-[11px] text-slate-400">helpIcon</code>
+                      </div>
+                      <div id="trigger-icon-option-beacon" class="flex flex-col items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-4 text-center">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-brand"><circle cx="12" cy="12" r="10"/></svg>
+                        <span class="text-sm font-medium text-slate-700">Beacon</span>
+                        <code class="font-mono text-[11px] text-slate-400">beacon</code>
+                      </div>
+                      <div id="trigger-icon-option-info" class="flex flex-col items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-4 text-center">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-brand"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                        <span class="text-sm font-medium text-slate-700">Info</span>
+                        <code class="font-mono text-[11px] text-slate-400">info</code>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section id="position" class="mb-12 scroll-mt-24">
+                  <h2 id="position-heading" class="mb-4 w-fit border-b border-slate-200 pb-2 text-xl font-bold">Position</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600">
+                    <p id="position-text">Where the tooltip card is placed relative to its target element.</p>
+                    <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                      <div class="mb-2 flex flex-wrap items-center gap-2 text-xs">
+                        <span class="rounded-md bg-emerald-50 px-2 py-0.5 font-mono text-emerald-700">'top' | 'top-left' | 'top-right' | 'bottom' | 'bottom-left' | 'bottom-right' | 'left' | 'right' | 'center'</span>
+                        <span class="rounded-md bg-slate-200 px-2 py-0.5 font-medium text-slate-600">optional</span>
+                        <span class="text-slate-500">default: <code class="font-mono text-slate-700">'right'</code></span>
+                      </div>
+                      <div class="text-sm leading-relaxed text-slate-600">
+                        <span id="position-prop">
+                          Stored as <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">preferredPosition</code>. PagePilot uses it as
+                          the <em>preferred</em> placement — if there is not enough viewport space the card
+                          automatically flips to the opposite side. Available placements depend on the anchor
+                          element's room on screen.
+                        </span>
+                      </div>
+                    </div>
+                    <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                      <div class="mb-2 flex flex-wrap items-center gap-2 text-xs">
+                        <span class="rounded-md bg-emerald-50 px-2 py-0.5 font-mono text-emerald-700">boolean</span>
+                        <span class="rounded-md bg-slate-200 px-2 py-0.5 font-medium text-slate-600">optional</span>
+                        <span class="text-slate-500">default: <code class="font-mono text-slate-700">false</code></span>
+                      </div>
+                      <div class="text-sm leading-relaxed text-slate-600">
+                        <span id="caret-prop"><strong>Caret (isCaret)</strong> — show a small pointer arrow between the card and the element.</span>
+                      </div>
+                    </div>
+                    <div id="position-grid" class="mt-4 grid grid-cols-3 gap-2">
+                      <div id="position-option-top-left" class="rounded-lg border border-slate-200 bg-white px-3 py-4 text-center text-sm font-medium text-slate-700">top-left</div>
+                      <div id="position-option-top" class="rounded-lg border border-slate-200 bg-white px-3 py-4 text-center text-sm font-medium text-slate-700">top</div>
+                      <div id="position-option-top-right" class="rounded-lg border border-slate-200 bg-white px-3 py-4 text-center text-sm font-medium text-slate-700">top-right</div>
+                      <div id="position-option-left" class="rounded-lg border border-slate-200 bg-white px-3 py-4 text-center text-sm font-medium text-slate-700">left</div>
+                      <div id="position-option-center" class="rounded-lg border border-slate-200 bg-white px-3 py-4 text-center text-sm font-medium text-slate-700">center</div>
+                      <div id="position-option-right" class="rounded-lg border border-slate-200 bg-white px-3 py-4 text-center text-sm font-medium text-slate-700">right</div>
+                      <div id="position-option-bottom-left" class="rounded-lg border border-slate-200 bg-white px-3 py-4 text-center text-sm font-medium text-slate-700">bottom-left</div>
+                      <div id="position-option-bottom" class="rounded-lg border border-slate-200 bg-white px-3 py-4 text-center text-sm font-medium text-slate-700">bottom</div>
+                      <div id="position-option-bottom-right" class="rounded-lg border border-slate-200 bg-white px-3 py-4 text-center text-sm font-medium text-slate-700">bottom-right</div>
+                    </div>
+                  </div>
+                </section>
+
+                <section id="backdrop" class="mb-12 scroll-mt-24">
+                  <h2 id="backdrop-heading" class="mb-4 w-fit border-b border-slate-200 pb-2 text-xl font-bold">Backdrop</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600">
+                    <p id="backdrop-text">
+                      An optional dimmed overlay behind the target element. Enabling the backdrop focuses the
+                      visitor's attention on the highlighted element just like a tour step.
+                    </p>
+                    <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                      <div class="mb-2 flex flex-wrap items-center gap-2 text-xs">
+                        <span class="rounded-md bg-emerald-50 px-2 py-0.5 font-mono text-emerald-700">boolean</span>
+                        <span class="rounded-md bg-slate-200 px-2 py-0.5 font-medium text-slate-600">optional</span>
+                        <span class="text-slate-500">default: <code class="font-mono text-slate-700">false</code></span>
+                      </div>
+                      <div class="text-sm leading-relaxed text-slate-600">
+                        <span id="backdrop-enabled-prop"><strong>isBackdrop</strong> — render the overlay. The target element is cut out and remains fully visible.</span>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section id="device-language" class="mb-12 scroll-mt-24">
+                  <h2 id="device-language-heading" class="mb-4 w-fit border-b border-slate-200 pb-2 text-xl font-bold">Device &amp; Language</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600">
+                    <p id="device-language-text">Limit which devices see the tooltip and which localized copy is served.</p>
+                    <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                      <div class="mb-2 flex flex-wrap items-center gap-2 text-xs">
+                        <span class="rounded-md bg-emerald-50 px-2 py-0.5 font-mono text-emerald-700">'desktop' | 'tablet' | 'mobile'</span>
+                        <span class="rounded-md bg-slate-200 px-2 py-0.5 font-medium text-slate-600">optional</span>
+                        <span class="text-slate-500">default: <code class="font-mono text-slate-700">'desktop'</code></span>
+                      </div>
+                      <div class="text-sm leading-relaxed text-slate-600"><span id="device-prop">Target device for this tooltip.</span></div>
+                    </div>
+                    <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                      <div class="mb-2 flex flex-wrap items-center gap-2 text-xs">
+                        <span class="rounded-md bg-emerald-50 px-2 py-0.5 font-mono text-emerald-700">'en' | 'hi'</span>
+                        <span class="rounded-md bg-slate-200 px-2 py-0.5 font-medium text-slate-600">optional</span>
+                        <span class="text-slate-500">default: <code class="font-mono text-slate-700">'en'</code></span>
+                      </div>
+                      <div class="text-sm leading-relaxed text-slate-600"><span id="language-prop">Language of the tooltip content.</span></div>
+                    </div>
+                  </div>
+                </section>
+
+                <section id="scheduling" class="mb-12 scroll-mt-24">
+                  <h2 id="scheduling-heading" class="mb-4 w-fit border-b border-slate-200 pb-2 text-xl font-bold">Scheduling</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600">
+                    <p id="scheduling-text">Control the window during which the tooltip is served. Outside this window PagePilot does not return the tooltip.</p>
+                    <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                      <div class="mb-2 flex flex-wrap items-center gap-2 text-xs">
+                        <span class="rounded-md bg-emerald-50 px-2 py-0.5 font-mono text-emerald-700">Date</span>
+                        <span class="rounded-md bg-slate-200 px-2 py-0.5 font-medium text-slate-600">optional</span>
+                        <span class="text-slate-500">default: <code class="font-mono text-slate-700">now</code></span>
+                      </div>
+                      <div class="text-sm leading-relaxed text-slate-600"><span id="scheduling-start-prop"><strong>Start date</strong> — when the tooltip goes live.</span></div>
+                    </div>
+                    <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                      <div class="mb-2 flex flex-wrap items-center gap-2 text-xs">
+                        <span class="rounded-md bg-emerald-50 px-2 py-0.5 font-mono text-emerald-700">Date | null</span>
+                        <span class="rounded-md bg-slate-200 px-2 py-0.5 font-medium text-slate-600">optional</span>
+                        <span class="text-slate-500">default: <code class="font-mono text-slate-700">null</code></span>
+                      </div>
+                      <div class="text-sm leading-relaxed text-slate-600"><span id="scheduling-end-prop"><strong>End date</strong> — when it stops. Leave as <code>null</code> to run forever.</span></div>
+                    </div>
+                  </div>
+                </section>
+
+                <section id="show-once" class="mb-12 scroll-mt-24">
+                  <h2 id="show-once-heading" class="mb-4 w-fit border-b border-slate-200 pb-2 text-xl font-bold">Show only once</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600">
+                    <p id="show-once-text">
+                      When enabled a visitor sees the tooltip once; on subsequent page loads it is suppressed
+                      (tracked per <code class="inline-block rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">visitorId</code>).
+                    </p>
+                    <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                      <div class="mb-2 flex flex-wrap items-center gap-2 text-xs">
+                        <span class="rounded-md bg-emerald-50 px-2 py-0.5 font-mono text-emerald-700">boolean</span>
+                        <span class="rounded-md bg-slate-200 px-2 py-0.5 font-medium text-slate-600">optional</span>
+                        <span class="text-slate-500">default: <code class="font-mono text-slate-700">false</code></span>
+                      </div>
+                      <div class="text-sm leading-relaxed text-slate-600"><span id="show-once-prop">Show the tooltip only once per visitor.</span></div>
+                    </div>
+                  </div>
+                </section>
+
+                <section id="styling" class="mb-12 scroll-mt-24">
+                  <h2 id="styling-heading" class="mb-4 w-fit border-b border-slate-200 pb-2 text-xl font-bold">Styling</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600">
+                    <p id="styling-text">The tooltip card can be styled independently of your app's CSS.</p>
+                    <div class="scroll-slim overflow-x-auto rounded-xl border border-slate-200">
+                      <table class="w-full border-collapse text-sm">
+                        <thead>
+                          <tr class="bg-slate-50 text-left text-slate-500">
+                            <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold">Property</th>
+                            <th class="border-b border-slate-200 px-4 py-2.5 font-semibold">Description</th>
+                            <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold">Type</th>
+                            <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold">Default</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">canvasColor</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Background color of the tooltip card.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string (hex)</code></td><td class="border-b border-slate-200 px-4 py-2.5"><code class="font-mono text-[13px] text-slate-700">'#FFFFFF'</code></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">textColor</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Text color inside the card.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string (hex)</code></td><td class="border-b border-slate-200 px-4 py-2.5"><code class="font-mono text-[13px] text-slate-700">'#262626'</code></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">fontFamily</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Font family for the card content.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string</code></td><td class="border-b border-slate-200 px-4 py-2.5"><code class="font-mono text-[13px] text-slate-700">'MODERN_SANS'</code></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">borderRadius</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Card corner radius in pixels.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">number</code></td><td class="border-b border-slate-200 px-4 py-2.5"><code class="font-mono text-[13px] text-slate-700">8</code></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">borderColor</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Card border color.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string (hex)</code></td><td class="border-b border-slate-200 px-4 py-2.5"><span class="text-slate-400">—</span></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">borderWidth</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Card border width in pixels.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">number</code></td><td class="border-b border-slate-200 px-4 py-2.5"><code class="font-mono text-[13px] text-slate-700">0</code></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">width / height</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Manual size overrides for the card.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">number (px)</code></td><td class="border-b border-slate-200 px-4 py-2.5"><span class="text-slate-400">—</span></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">iconCloseColor</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Color of the close (×) icon.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string (hex)</code></td><td class="border-b border-slate-200 px-4 py-2.5"><code class="font-mono text-[13px] text-slate-700">'#64748B'</code></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">showCloseIcon</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Whether the close icon is visible.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">boolean</code></td><td class="border-b border-slate-200 px-4 py-2.5"><code class="font-mono text-[13px] text-slate-700">true</code></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">closeIconPosition</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Where the close icon sits on the card.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">'left' | 'center' | 'right'</code></td><td class="border-b border-slate-200 px-4 py-2.5"><code class="font-mono text-[13px] text-slate-700">'right'</code></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">animationType</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">How the card enters the screen. "slide" supports a direction (slideDown / slideLeft / slideRight).</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">'instant' | 'fadeIn' | 'slide' | 'slideDown' | 'slideLeft' | 'slideRight'</code></td><td class="border-b border-slate-200 px-4 py-2.5"><code class="font-mono text-[13px] text-slate-700">'fadeIn'</code></td></tr>
+                          <tr class="align-top last:[&>td]:border-b-0"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">dismissSettings</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">How the visitor is allowed to close the tooltip card.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">'onOutSideClick' | 'dismissButtonClickOnly' | 'buttonClickOnly'</code></td><td class="border-b border-slate-200 px-4 py-2.5"><code class="font-mono text-[13px] text-slate-700">'onOutSideClick'</code></td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </section>
+
+                <section id="api" class="mb-12 scroll-mt-24">
+                  <h2 id="api-heading" class="mb-4 w-fit border-b border-slate-200 pb-2 text-xl font-bold">API reference</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600">
+                    <h3 id="api-constructor-heading" class="mb-2 mt-2 text-base font-semibold text-ink">Constructor options</h3>
+                    <div class="scroll-slim overflow-x-auto rounded-xl border border-slate-200">
+                      <table class="w-full border-collapse text-sm">
+                        <thead>
+                          <tr class="bg-slate-50 text-left text-slate-500">
+                            <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold">Property</th>
+                            <th class="border-b border-slate-200 px-4 py-2.5 font-semibold">Description</th>
+                            <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold">Type</th>
+                            <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold">Default</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">applicationId</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Your PagePilot workspace ID.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string</code></td><td class="border-b border-slate-200 px-4 py-2.5"><span class="text-slate-400">—</span></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">apiHost</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">PagePilot API host.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string</code></td><td class="border-b border-slate-200 px-4 py-2.5"><code class="font-mono text-[13px] text-slate-700">'https://pagepilot.fabbuilder.com'</code></td></tr>
+                          <tr class="align-top last:[&>td]:border-b-0"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">visitorId</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Per-visitor identifier used for "show once" tracking.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string</code></td><td class="border-b border-slate-200 px-4 py-2.5"><span class="text-slate-400">—</span></td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <h3 id="api-methods-heading" class="mb-2 mt-6 text-base font-semibold text-ink">Methods</h3>
+                    <div class="scroll-slim overflow-x-auto rounded-xl border border-slate-200">
+                      <table class="w-full border-collapse text-sm">
+                        <thead>
+                          <tr class="bg-slate-50 text-left text-slate-500">
+                            <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold">Property</th>
+                            <th class="border-b border-slate-200 px-4 py-2.5 font-semibold">Description</th>
+                            <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold">Type</th>
+                            <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold">Default</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">initializeSiteMap(refetch)</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Fetches the sitemap before rendering any experience.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">(refetch: boolean) =&gt; Promise&lt;void&gt;</code></td><td class="border-b border-slate-200 px-4 py-2.5"><span class="text-slate-400">—</span></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">showHighlights(slug, refetch)</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Registers and renders all tooltips (and tours) published for the given slug.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">(slug: string, refetch: boolean) =&gt; Promise&lt;void&gt;</code></td><td class="border-b border-slate-200 px-4 py-2.5"><span class="text-slate-400">—</span></td></tr>
+                          <tr class="align-top last:[&>td]:border-b-0"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">stop()</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Removes all active tooltips from the page.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">() =&gt; void</code></td><td class="border-b border-slate-200 px-4 py-2.5"><span class="text-slate-400">—</span></td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </section>
+              </article>
+            </div>
+
+            <aside id="doc-right-rail" class="hidden w-56 shrink-0 xl:block"></aside>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    window.PAGE_DOC_CONFIG = {
+      title: 'Tooltips',
+      sections: [
+        { id: 'overview', label: 'Overview' },
+        { id: 'live-demo', label: 'Live demo' },
+        { id: 'integration', label: 'Integration' },
+        { id: 'ai-prompt', label: 'Integrate using AI' },
+        { id: 'target-page', label: 'Target Page' },
+        { id: 'selector', label: 'Element / Selector' },
+        { id: 'trigger', label: 'Trigger behaviour' },
+        { id: 'position', label: 'Position' },
+        { id: 'backdrop', label: 'Backdrop' },
+        { id: 'device-language', label: 'Device & Language' },
+        { id: 'scheduling', label: 'Scheduling' },
+        { id: 'show-once', label: 'Show only once' },
+        { id: 'styling', label: 'Styling' },
+        { id: 'api', label: 'API reference' },
+      ],
+    };
+  </script>
+  <script src="site.js" defer></script>
+  <script src="https://unpkg.com/ahdjs/build/index.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const statusLoading = document.getElementById('tooltips-status-loading');
+      const statusError = document.getElementById('tooltips-status-error');
+      const statusErrorText = document.getElementById('tooltips-status-error-text');
+      let ahdJs;
+      try {
+        ahdJs = createAhd({ applicationId: DEMO_WORKSPACE_ID });
+        await ahdJs.initializeSiteMap(false);
+        await ahdJs.showHighlights('/tooltips', true);
+        statusLoading.classList.add('hidden');
+      } catch (err) {
+        statusLoading.classList.add('hidden');
+        statusError.classList.remove('hidden');
+        statusError.classList.add('flex');
+        statusErrorText.textContent = (err && err.message) || 'Failed to load tooltips.';
+      }
+    });
+  </script>
+</body>
+</html>

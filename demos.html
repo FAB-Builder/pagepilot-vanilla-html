@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demos — PagePilot Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { DEFAULT: '#5550ff', dark: '#4338ca', tint: '#eef2ff' },
+            canvas: '#fafafa',
+            ink: '#0f172a',
+            muted: '#64748b',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+            mono: ['SFMono-Regular', 'Consolas', 'Menlo', 'monospace'],
+          },
+          boxShadow: {
+            card: '0 1px 2px 0 rgba(15, 23, 42, 0.04), 0 1px 3px 0 rgba(15, 23, 42, 0.06)',
+            soft: '0 4px 16px -4px rgba(15, 23, 42, 0.08)',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="site.css" />
+</head>
+<body class="font-sans">
+  <div class="flex h-screen flex-col overflow-hidden">
+    <header id="site-header" class="z-20 shrink-0 border-b border-slate-200/80 bg-white/80 backdrop-blur-md"></header>
+
+    <div class="flex flex-1 overflow-hidden">
+      <main class="scroll-slim flex-1 overflow-y-auto">
+        <div class="mx-auto max-w-[1700px] px-4 pb-16 pt-8 sm:px-6">
+          <div class="flex gap-6 lg:gap-10">
+            <aside id="doc-left-rail" class="hidden w-56 shrink-0 lg:block xl:w-64"></aside>
+
+            <div class="min-w-0 w-0 flex-1 overflow-x-hidden">
+              <article>
+                <header class="mb-8 border-b border-slate-200 pb-6">
+                  <h1 class="mt-1 text-3xl font-bold">Demos</h1>
+                  <p class="mt-3 text-lg leading-relaxed text-slate-600">
+                    A demo is a multi-step interactive presentation that showcases product features in
+                    sequence. Demo steps are <strong>not bound to page elements</strong> — they float freely
+                    as a story-like slideshow. Once published, share it via a <strong>link</strong> or embed
+                    it anywhere as an <strong>iframe</strong> — no SDK integration required.
+                  </p>
+                </header>
+
+                <section id="overview" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Overview</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600">
+                    <p>A demo has <strong>demo-level settings</strong> (device, language, scheduling) and a list of <strong>steps</strong>. Each step is a canvas card with its own content, background image, and dimensions. The sections below document every property you configure in the PagePilot admin.</p>
+                    <p><strong>Demo vs. Tour</strong> — use a <em>tour</em> to walk users through a real task in your app using element selectors. Use a <em>demo</em> for a controlled, self-contained presentation that works independently of the page DOM.</p>
+                  </div>
+                </section>
+
+                <section id="live-demo" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Live demo</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600">
+                    <p>The demo below is embedded live — the same iframe your users see after you publish and share. Click through it to experience the step-by-step flow.</p>
+                    <div class="mb-3 flex justify-end">
+                      <a href="https://pagepilot-demo-viewer-prod.web.app//?tid=64d2b934c6cfdc96aa3734c5&did=6a22c1d7b237c3d4ae94bf2f&type=demo&status=live" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-600 transition-colors hover:border-brand hover:text-brand">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                        Show on full page
+                      </a>
+                    </div>
+                    <div class="embed-frame-wrap">
+                      <iframe loading="lazy" src="https://pagepilot-demo-viewer-prod.web.app//?tid=64d2b934c6cfdc96aa3734c5&did=6a22c1d7b237c3d4ae94bf2f&type=demo&status=live" allow="fullscreen" style="border:1px solid rgba(63,95,172,0.35);box-shadow:0px 0px 18px rgba(26,19,72,0.15);border-radius:10px;box-sizing:border-box;"></iframe>
+                    </div>
+                  </div>
+                </section>
+
+                <section id="integration" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Integration</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600">
+                    <p>After publishing, PagePilot shows an integration dialog with two options. No SDK or build step is required.</p>
+
+                    <h3 class="mt-6 text-base font-semibold text-ink">Share link</h3>
+                    <p class="text-sm">A direct URL that opens the demo in the PagePilot viewer. Share it in emails, Slack, or anywhere.</p>
+
+                    <div class="demo-block mb-6 overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-card">
+                      <div class="border-t border-dashed border-slate-200 px-6 pb-4 pt-4">
+                        <div class="flex items-start justify-between gap-3">
+                          <div>
+                            <span class="text-sm font-semibold text-ink">Share link</span>
+                            <p class="mt-1 text-sm leading-relaxed text-slate-500">Copy from the Share Link tab in the integration dialog after publishing.</p>
+                          </div>
+                          <button type="button" class="demo-block-toggle flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-brand" aria-expanded="true" title="Hide code">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>Hide code
+                          </button>
+                        </div>
+                      </div>
+                      <div class="demo-block-code bg-slate-50 px-6 pb-6 pt-4">
+                        <div class="code-snippet overflow-hidden rounded-xl border border-slate-800 shadow-sm">
+                          <div class="flex items-center justify-between border-b border-white/5 bg-[#1e1e2e] px-4 py-2">
+                            <div class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-[#ff5f56]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#27c93f]"></span><span class="ml-2 font-mono text-xs text-slate-400">text</span></div>
+                            <button type="button" class="code-snippet-copy flex items-center gap-1.5 rounded-md border border-white/10 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:bg-white/10"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+                          </div>
+                          <pre class="scroll-slim overflow-x-auto bg-[#181825] py-3"><code class="block font-mono text-[13px] leading-relaxed text-slate-200" data-code="https://pagepilot-demo-viewer-prod.web.app/?tid=YOUR_WORKSPACE_ID&did=YOUR_DEMO_ID&type=demo&status=live"><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">1</span><span class="whitespace-pre pr-4">https://pagepilot-demo-viewer-prod.web.app/?tid=YOUR_WORKSPACE_ID&did=YOUR_DEMO_ID&type=demo&status=live</span></span></code></pre>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="scroll-slim overflow-x-auto rounded-xl border border-slate-200">
+                      <table class="w-full border-collapse text-sm">
+                        <thead><tr class="bg-slate-50 text-left text-slate-500"><th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold">Property</th><th class="border-b border-slate-200 px-4 py-2.5 font-semibold">Description</th><th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold">Type</th><th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold">Default</th></tr></thead>
+                        <tbody>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">tid</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Your PagePilot workspace ID.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string</code></td><td class="border-b border-slate-200 px-4 py-2.5"><span class="text-slate-400">—</span></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">did</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">The demo record ID.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string</code></td><td class="border-b border-slate-200 px-4 py-2.5"><span class="text-slate-400">—</span></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">type</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Always "demo".</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">'demo'</code></td><td class="border-b border-slate-200 px-4 py-2.5"><span class="text-slate-400">—</span></td></tr>
+                          <tr class="align-top last:[&>td]:border-b-0"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">status</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Always "live".</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">'live'</code></td><td class="border-b border-slate-200 px-4 py-2.5"><span class="text-slate-400">—</span></td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <h3 class="mt-6 text-base font-semibold text-ink">Embed (iframe)</h3>
+                    <p class="text-sm">Drop this snippet into your app to render the demo inline. Copy the values from the <strong>Embed Demo</strong> tab in the integration dialog.</p>
+
+                    <div class="demo-block mb-6 overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-card">
+                      <div class="border-t border-dashed border-slate-200 px-6 pb-4 pt-4">
+                        <div class="flex items-start justify-between gap-3">
+                          <div>
+                            <span class="text-sm font-semibold text-ink">Embed snippet</span>
+                            <p class="mt-1 text-sm leading-relaxed text-slate-500">Drop this HTML anywhere on your page — no SDK needed.</p>
+                          </div>
+                          <button type="button" class="demo-block-toggle flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-brand" aria-expanded="true" title="Hide code">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>Hide code
+                          </button>
+                        </div>
+                      </div>
+                      <div class="demo-block-code bg-slate-50 px-6 pb-6 pt-4">
+                        <div class="code-snippet overflow-hidden rounded-xl border border-slate-800 shadow-sm">
+                          <div class="flex items-center justify-between border-b border-white/5 bg-[#1e1e2e] px-4 py-2">
+                            <div class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-[#ff5f56]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#27c93f]"></span><span class="ml-2 font-mono text-xs text-slate-400">html</span></div>
+                            <button type="button" class="code-snippet-copy flex items-center gap-1.5 rounded-md border border-white/10 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:bg-white/10"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+                          </div>
+                          <pre class="scroll-slim overflow-x-auto bg-[#181825] py-3"><code class="block font-mono text-[13px] leading-relaxed text-slate-200" data-code="&lt;div style=&quot;position:relative;padding-bottom:calc(54.75% + 25px);width:100%;height:0;&quot;&gt;
+  &lt;iframe
+    loading=&quot;lazy&quot;
+    src=&quot;https://pagepilot-demo-viewer-prod.web.app/?tid=YOUR_WORKSPACE_ID&amp;did=YOUR_DEMO_ID&amp;type=demo&amp;status=live&quot;
+    style=&quot;position:absolute;top:0;left:0;width:100%;height:100%;&quot;
+    frameborder=&quot;0&quot;
+    allowfullscreen
+  &gt;&lt;/iframe&gt;
+&lt;/div&gt;"><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">1</span><span class="whitespace-pre pr-4">&lt;div style="position:relative;padding-bottom:calc(54.75% + 25px);width:100%;height:0;"&gt;</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">2</span><span class="whitespace-pre pr-4">  &lt;iframe</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">3</span><span class="whitespace-pre pr-4">    loading="lazy"</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">4</span><span class="whitespace-pre pr-4">    src="https://pagepilot-demo-viewer-prod.web.app/?tid=YOUR_WORKSPACE_ID&did=YOUR_DEMO_ID&type=demo&status=live"</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">5</span><span class="whitespace-pre pr-4">    style="position:absolute;top:0;left:0;width:100%;height:100%;"</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">6</span><span class="whitespace-pre pr-4">    frameborder="0"</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">7</span><span class="whitespace-pre pr-4">    allowfullscreen</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">8</span><span class="whitespace-pre pr-4">  &gt;&lt;/iframe&gt;</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">9</span><span class="whitespace-pre pr-4">&lt;/div&gt;</span></span></code></pre>
+                        </div>
+                      </div>
+                    </div>
+                    <p class="text-sm text-slate-600">Replace <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">YOUR_WORKSPACE_ID</code> and <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">YOUR_DEMO_ID</code> with the values shown in the PagePilot admin after publishing.</p>
+                  </div>
+                </section>
+
+                <section id="embed-visibility" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Conditional visibility</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600">
+                    <p>By default the embed is always visible — even while the iframe is loading or if the demo is in <strong>draft</strong>. Use the <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">postMessage</code> event from the viewer to keep the wrapper hidden until the demo is confirmed live, avoiding a flash of a loading or draft state.</p>
+
+                    <h3 class="mt-6 text-base font-semibold text-ink">How it works</h3>
+                    <ol class="mt-2 list-decimal space-y-1 pl-5 text-sm text-slate-600">
+                      <li>The wrapper starts with <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">visibility: hidden</code> — the iframe loads in the background, invisible to the user.</li>
+                      <li>The iframe posts a <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">DEMO_STATUS</code> message once it knows its publish state.</li>
+                      <li>If <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">status === 'live'</code> the wrapper becomes visible. Otherwise it is removed from layout with <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">display: none</code>.</li>
+                    </ol>
+
+                    <p class="mt-3 rounded-lg border border-amber-100 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+                      Use <strong>visibility: hidden</strong>, not <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">display: none</code>, on the wrapper.
+                      <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">display: none</code> prevents the browser from loading the iframe at all, so
+                      <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">DEMO_STATUS</code> never fires and the demo stays hidden forever.
+                    </p>
+
+                    <div class="demo-block mb-6 overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-card">
+                      <div class="border-t border-dashed border-slate-200 px-6 pb-4 pt-4">
+                        <div class="flex items-start justify-between gap-3">
+                          <div>
+                            <span class="text-sm font-semibold text-ink">Embed with conditional visibility</span>
+                            <p class="mt-1 text-sm leading-relaxed text-slate-500">The wrapper is hidden until the viewer confirms the demo is live.</p>
+                          </div>
+                          <button type="button" class="demo-block-toggle flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-brand" aria-expanded="true" title="Hide code">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>Hide code
+                          </button>
+                        </div>
+                      </div>
+                      <div class="demo-block-code bg-slate-50 px-6 pb-6 pt-4">
+                        <div class="code-snippet overflow-hidden rounded-xl border border-slate-800 shadow-sm">
+                          <div class="flex items-center justify-between border-b border-white/5 bg-[#1e1e2e] px-4 py-2">
+                            <div class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-[#ff5f56]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#27c93f]"></span><span class="ml-2 font-mono text-xs text-slate-400">javascript</span></div>
+                            <button type="button" class="code-snippet-copy flex items-center gap-1.5 rounded-md border border-white/10 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:bg-white/10"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+                          </div>
+                          <pre class="scroll-slim overflow-x-auto bg-[#181825] py-3"><code class="block font-mono text-[13px] leading-relaxed text-slate-200" data-code="const wrapper = document.getElementById('pagepilot-demo-wrapper');
+const iframe = document.getElementById('pagepilot-demo-iframe');
+
+window.addEventListener('message', (event) =&gt; {
+  const msg = event.data;
+  if (!msg || msg.source !== 'pagepilot-demo-viewer') return;
+
+  if (msg.type === 'DEMO_STATUS') {
+    if (msg.status === 'live') {
+      wrapper.style.visibility = 'visible';
+    } else {
+      wrapper.style.display = 'none';
+    }
+  }
+});"><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">1</span><span class="whitespace-pre pr-4">const wrapper = document.getElementById('pagepilot-demo-wrapper');</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">2</span><span class="whitespace-pre pr-4">const iframe = document.getElementById('pagepilot-demo-iframe');</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">3</span><span class="whitespace-pre pr-4"></span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">4</span><span class="whitespace-pre pr-4">window.addEventListener('message', (event) =&gt; {</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">5</span><span class="whitespace-pre pr-4">  const msg = event.data;</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">6</span><span class="whitespace-pre pr-4">  if (!msg || msg.source !== 'pagepilot-demo-viewer') return;</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">7</span><span class="whitespace-pre pr-4"></span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">8</span><span class="whitespace-pre pr-4">  if (msg.type === 'DEMO_STATUS') {</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">9</span><span class="whitespace-pre pr-4">    if (msg.status === 'live') {</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">10</span><span class="whitespace-pre pr-4">      wrapper.style.visibility = 'visible';</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">11</span><span class="whitespace-pre pr-4">    } else {</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">12</span><span class="whitespace-pre pr-4">      wrapper.style.display = 'none';</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">13</span><span class="whitespace-pre pr-4">    }</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">14</span><span class="whitespace-pre pr-4">  }</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">15</span><span class="whitespace-pre pr-4">});</span></span></code></pre>
+                        </div>
+                      </div>
+                    </div>
+
+                    <h3 class="mt-6 text-base font-semibold text-ink">postMessage event reference</h3>
+                    <p class="text-sm text-slate-600">All messages posted by the demo viewer share this shape:</p>
+
+                    <div class="demo-block mb-6 overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-card">
+                      <div class="border-t border-dashed border-slate-200 px-6 pb-4 pt-4">
+                        <div class="flex items-start justify-between gap-3">
+                          <div><span class="text-sm font-semibold text-ink">Message shape</span></div>
+                          <button type="button" class="demo-block-toggle flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-brand" aria-expanded="true" title="Hide code">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>Hide code
+                          </button>
+                        </div>
+                      </div>
+                      <div class="demo-block-code bg-slate-50 px-6 pb-6 pt-4">
+                        <div class="code-snippet overflow-hidden rounded-xl border border-slate-800 shadow-sm">
+                          <div class="flex items-center justify-between border-b border-white/5 bg-[#1e1e2e] px-4 py-2">
+                            <div class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-[#ff5f56]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#27c93f]"></span><span class="ml-2 font-mono text-xs text-slate-400">javascript</span></div>
+                            <button type="button" class="code-snippet-copy flex items-center gap-1.5 rounded-md border border-white/10 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:bg-white/10"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+                          </div>
+                          <pre class="scroll-slim overflow-x-auto bg-[#181825] py-3"><code class="block font-mono text-[13px] leading-relaxed text-slate-200" data-code="{
+  source: 'pagepilot-demo-viewer',
+  type: string,
+  // additional fields depending on type
+}"><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">1</span><span class="whitespace-pre pr-4">{</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">2</span><span class="whitespace-pre pr-4">  source: 'pagepilot-demo-viewer',</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">3</span><span class="whitespace-pre pr-4">  type: string,</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">4</span><span class="whitespace-pre pr-4">  // additional fields depending on type</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">5</span><span class="whitespace-pre pr-4">}</span></span></code></pre>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="scroll-slim overflow-x-auto rounded-xl border border-slate-200">
+                      <table class="w-full border-collapse text-sm">
+                        <thead><tr class="bg-slate-50 text-left text-slate-500"><th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold">Property</th><th class="border-b border-slate-200 px-4 py-2.5 font-semibold">Description</th><th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold">Type</th><th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold">Default</th></tr></thead>
+                        <tbody>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">DEMO_LOAD_STARTED</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Iframe has mounted, before any API call.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">type</code></td><td class="border-b border-slate-200 px-4 py-2.5"><span class="text-slate-400">—</span></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">DEMO_LOADING</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">API call is in-flight.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">type</code></td><td class="border-b border-slate-200 px-4 py-2.5"><span class="text-slate-400">—</span></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">DEMO_STATUS</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Publish state resolved. Extra field: status: 'live' | 'draft'</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">type</code></td><td class="border-b border-slate-200 px-4 py-2.5"><span class="text-slate-400">—</span></td></tr>
+                          <tr class="align-top last:[&>td]:border-b-0"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">DEMO_LOADED</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Demo content is fully rendered inside the iframe.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">type</code></td><td class="border-b border-slate-200 px-4 py-2.5"><span class="text-slate-400">—</span></td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+
+                    <h3 class="mt-6 text-base font-semibold text-ink">Filtering messages safely</h3>
+                    <p class="text-sm text-slate-600">Always guard against messages from other sources (analytics, extensions, other iframes):</p>
+
+                    <div class="demo-block mb-6 overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-card">
+                      <div class="border-t border-dashed border-slate-200 px-6 pb-4 pt-4">
+                        <div class="flex items-start justify-between gap-3">
+                          <div><span class="text-sm font-semibold text-ink">Safe message guard</span></div>
+                          <button type="button" class="demo-block-toggle flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-brand" aria-expanded="true" title="Hide code">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>Hide code
+                          </button>
+                        </div>
+                      </div>
+                      <div class="demo-block-code bg-slate-50 px-6 pb-6 pt-4">
+                        <div class="code-snippet overflow-hidden rounded-xl border border-slate-800 shadow-sm">
+                          <div class="flex items-center justify-between border-b border-white/5 bg-[#1e1e2e] px-4 py-2">
+                            <div class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-[#ff5f56]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#27c93f]"></span><span class="ml-2 font-mono text-xs text-slate-400">javascript</span></div>
+                            <button type="button" class="code-snippet-copy flex items-center gap-1.5 rounded-md border border-white/10 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:bg-white/10"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+                          </div>
+                          <pre class="scroll-slim overflow-x-auto bg-[#181825] py-3"><code class="block font-mono text-[13px] leading-relaxed text-slate-200" data-code="if (!msg || msg.source !== 'pagepilot-demo-viewer') return;"><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">1</span><span class="whitespace-pre pr-4">if (!msg || msg.source !== 'pagepilot-demo-viewer') return;</span></span></code></pre>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section id="ai-prompt" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Integrate using AI</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600">
+                    <p class="text-sm text-slate-600">Want the embed dropped into the right place automatically? Hand this prompt to Cursor, Claude, or GitHub Copilot — it adds the responsive iframe (or share link) to your page.</p>
+                    <div id="demos-ai-prompt" class="ai-prompt-block mb-6 overflow-hidden rounded-xl border border-brand/20 bg-gradient-to-b from-brand-tint/70 to-white shadow-card">
+                      <div class="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+                        <div class="flex items-start gap-3">
+                          <div class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-brand text-white">
+                            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.8L20 9.5l-5.8 1.9L12 17l-1.9-5.8L4 9.5l5.8-1.6L12 2z"/></svg>
+                          </div>
+                          <div>
+                            <p class="text-sm font-semibold text-ink">Integrate using AI</p>
+                            <p class="mt-0.5 text-sm leading-relaxed text-slate-500">Copy this prompt into Cursor, Claude, or GitHub Copilot and let it wire PagePilot into your codebase, step by step.</p>
+                          </div>
+                        </div>
+                        <button type="button" class="ai-prompt-copy flex shrink-0 items-center gap-1.5 self-start rounded-lg bg-brand px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-dark sm:self-center" data-prompt="Embed a PagePilot demo into my application. Do the following steps automatically:
+
+No npm install or SDK setup is required. PagePilot demos are embedded via an iframe.
+
+Add the following responsive iframe embed to the page where the demo should appear:
+
+&lt;div style=&quot;position:relative;padding-bottom:calc(54.75% + 25px);width:100%;height:0;&quot;&gt;
+  &lt;iframe
+    loading=&quot;lazy&quot;
+    src=&quot;https://pagepilot-demo-viewer-prod.web.app/?tid=YOUR_WORKSPACE_ID&amp;did=YOUR_DEMO_ID&amp;type=demo&amp;status=live&quot;
+    style=&quot;position:absolute;top:0;left:0;width:100%;height:100%;&quot;
+    frameborder=&quot;0&quot;
+    allowfullscreen
+  &gt;&lt;/iframe&gt;
+&lt;/div&gt;
+
+Replace YOUR_WORKSPACE_ID and YOUR_DEMO_ID with the values shown in the PagePilot admin integration dialog after publishing the demo.
+
+Insert this as plain HTML if the project is a static site; if it uses a framework, adapt the markup to that framework's conventions (e.g. JSX attribute names) while keeping the same structure and behavior.
+
+Detect my project type (plain HTML, or a specific framework) and produce the embed in the correct syntax.">
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy AI prompt
+                        </button>
+                      </div>
+                      <button type="button" class="ai-prompt-toggle flex w-full items-center gap-1.5 border-t border-brand/15 px-5 py-2.5 text-xs font-medium text-brand transition-colors hover:bg-brand-tint" aria-expanded="false">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>Preview prompt
+                      </button>
+                      <pre class="ai-prompt-preview hidden border-t border-brand/15 bg-slate-900 px-5 py-4 font-mono text-[12.5px] leading-relaxed text-slate-100">Embed a PagePilot demo into my application. Do the following steps automatically:
+
+No npm install or SDK setup is required. PagePilot demos are embedded via an iframe.
+
+Add the following responsive iframe embed to the page where the demo should appear:
+
+&lt;div style="position:relative;padding-bottom:calc(54.75% + 25px);width:100%;height:0;"&gt;
+  &lt;iframe
+    loading="lazy"
+    src="https://pagepilot-demo-viewer-prod.web.app/?tid=YOUR_WORKSPACE_ID&did=YOUR_DEMO_ID&type=demo&status=live"
+    style="position:absolute;top:0;left:0;width:100%;height:100%;"
+    frameborder="0"
+    allowfullscreen
+  &gt;&lt;/iframe&gt;
+&lt;/div&gt;
+
+Replace YOUR_WORKSPACE_ID and YOUR_DEMO_ID with the values shown in the PagePilot admin integration dialog after publishing the demo.
+
+Insert this as plain HTML if the project is a static site; if it uses a framework, adapt the markup to that framework's conventions (e.g. JSX attribute names) while keeping the same structure and behavior.
+
+Detect my project type (plain HTML, or a specific framework) and produce the embed in the correct syntax.</pre>
+                    </div>
+                  </div>
+                </section>
+
+                <section id="steps" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Steps</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600">
+                    <p>A demo is made up of one or more steps. Each step is a full-canvas card that floats on screen — <strong>no element selector is needed or used</strong>. Steps are shown in order; visitors advance with next / previous controls or automatically.</p>
+                    <div class="scroll-slim overflow-x-auto rounded-xl border border-slate-200">
+                      <table class="w-full border-collapse text-sm">
+                        <thead><tr class="bg-slate-50 text-left text-slate-500"><th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold">Property</th><th class="border-b border-slate-200 px-4 py-2.5 font-semibold">Description</th><th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold">Type</th><th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold">Default</th></tr></thead>
+                        <tbody>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">title</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Heading text shown at the top of the step card.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string</code></td><td class="border-b border-slate-200 px-4 py-2.5"><span class="text-slate-400">—</span></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">content</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Body copy for the step (supports rich text / HTML).</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string | HTML</code></td><td class="border-b border-slate-200 px-4 py-2.5"><span class="text-slate-400">—</span></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">backgroundImage</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">URL of an image rendered as the step card background.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string (URL)</code></td><td class="border-b border-slate-200 px-4 py-2.5"><span class="text-slate-400">—</span></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">position</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Placement of the card on screen.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">'top' | 'bottom' | 'left' | 'right' | 'center'</code></td><td class="border-b border-slate-200 px-4 py-2.5"><code class="font-mono text-[13px] text-slate-700">'center'</code></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">width / height</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Canvas dimensions of the step card in pixels.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">number (px)</code></td><td class="border-b border-slate-200 px-4 py-2.5"><span class="text-slate-400">—</span></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">top / left</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Absolute canvas offset for the step card.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">number (px)</code></td><td class="border-b border-slate-200 px-4 py-2.5"><span class="text-slate-400">—</span></td></tr>
+                          <tr class="align-top last:[&>td]:border-b-0"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">canvasWidth / canvasHeight</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Reference canvas size used to scale the step proportionally.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">number (px)</code></td><td class="border-b border-slate-200 px-4 py-2.5"><span class="text-slate-400">—</span></td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </section>
+
+                <section id="navigation" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Navigation</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600">
+                    <p>Control how users move between steps.</p>
+                    <div class="scroll-slim overflow-x-auto rounded-xl border border-slate-200">
+                      <table class="w-full border-collapse text-sm">
+                        <thead><tr class="bg-slate-50 text-left text-slate-500"><th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold">Property</th><th class="border-b border-slate-200 px-4 py-2.5 font-semibold">Description</th><th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold">Type</th><th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold">Default</th></tr></thead>
+                        <tbody>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">navigationMode</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">"manual" — visitor clicks next/previous. "auto" — steps advance automatically after a delay. "both" — auto-advance while still letting the visitor navigate manually.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">'manual' | 'auto' | 'both'</code></td><td class="border-b border-slate-200 px-4 py-2.5"><code class="font-mono text-[13px] text-slate-700">'manual'</code></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">navigationDelay</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Milliseconds between auto-advance steps (auto / both modes only).</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">number</code></td><td class="border-b border-slate-200 px-4 py-2.5"><code class="font-mono text-[13px] text-slate-700">3000</code></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">dismissSettings</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">How the visitor can close the demo mid-flow.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">'onOutSideClick' | 'dismissButtonClickOnly' | 'buttonClickOnly'</code></td><td class="border-b border-slate-200 px-4 py-2.5"><code class="font-mono text-[13px] text-slate-700">'onOutSideClick'</code></td></tr>
+                          <tr class="align-top last:[&>td]:border-b-0"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">showCloseIcon</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Whether the close (×) button is visible on each step.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">boolean</code></td><td class="border-b border-slate-200 px-4 py-2.5"><code class="font-mono text-[13px] text-slate-700">true</code></td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </section>
+
+                <section id="backdrop" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Backdrop</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600">
+                    <p>An optional dimmed overlay behind the step card. Because demo steps don't target specific elements, the backdrop dims the entire page behind the floating card.</p>
+                    <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                      <div class="mb-2 flex flex-wrap items-center gap-2 text-xs">
+                        <span class="rounded-md bg-emerald-50 px-2 py-0.5 font-mono text-emerald-700">boolean</span>
+                        <span class="rounded-md bg-slate-200 px-2 py-0.5 font-medium text-slate-600">optional</span>
+                        <span class="text-slate-500">default: <code class="font-mono text-slate-700">false</code></span>
+                      </div>
+                      <div class="text-sm leading-relaxed text-slate-600"><strong>isBackdrop</strong> — render the full-page dimmed overlay behind the card.</div>
+                    </div>
+                  </div>
+                </section>
+
+                <section id="device-language" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Device &amp; Language</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600">
+                    <p>Restrict the demo to a specific device type and serve localised content.</p>
+                    <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                      <div class="mb-2 flex flex-wrap items-center gap-2 text-xs">
+                        <span class="rounded-md bg-emerald-50 px-2 py-0.5 font-mono text-emerald-700">'desktop' | 'tablet' | 'mobile'</span>
+                        <span class="rounded-md bg-slate-200 px-2 py-0.5 font-medium text-slate-600">optional</span>
+                        <span class="text-slate-500">default: <code class="font-mono text-slate-700">'desktop'</code></span>
+                      </div>
+                      <div class="text-sm leading-relaxed text-slate-600"><strong>device</strong> — the demo is only served on the matching device type.</div>
+                    </div>
+                    <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                      <div class="mb-2 flex flex-wrap items-center gap-2 text-xs">
+                        <span class="rounded-md bg-emerald-50 px-2 py-0.5 font-mono text-emerald-700">'en' | 'hi'</span>
+                        <span class="rounded-md bg-slate-200 px-2 py-0.5 font-medium text-slate-600">optional</span>
+                        <span class="text-slate-500">default: <code class="font-mono text-slate-700">'en'</code></span>
+                      </div>
+                      <div class="text-sm leading-relaxed text-slate-600"><strong>language</strong> — locale of the demo content.</div>
+                    </div>
+                  </div>
+                </section>
+
+                <section id="scheduling" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Scheduling</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600">
+                    <p>Control the window during which the demo is served. Outside this window PagePilot does not return the demo.</p>
+                    <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                      <div class="mb-2 flex flex-wrap items-center gap-2 text-xs">
+                        <span class="rounded-md bg-emerald-50 px-2 py-0.5 font-mono text-emerald-700">Date</span>
+                        <span class="rounded-md bg-slate-200 px-2 py-0.5 font-medium text-slate-600">optional</span>
+                        <span class="text-slate-500">default: <code class="font-mono text-slate-700">now</code></span>
+                      </div>
+                      <div class="text-sm leading-relaxed text-slate-600"><strong>Start date</strong> — when the demo goes live.</div>
+                    </div>
+                    <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
+                      <div class="mb-2 flex flex-wrap items-center gap-2 text-xs">
+                        <span class="rounded-md bg-emerald-50 px-2 py-0.5 font-mono text-emerald-700">Date | null</span>
+                        <span class="rounded-md bg-slate-200 px-2 py-0.5 font-medium text-slate-600">optional</span>
+                        <span class="text-slate-500">default: <code class="font-mono text-slate-700">null</code></span>
+                      </div>
+                      <div class="text-sm leading-relaxed text-slate-600"><strong>End date</strong> — when it stops. Toggle <strong>Run Forever</strong> to keep it active indefinitely.</div>
+                    </div>
+                    <p class="rounded-lg border border-amber-100 bg-amber-50 px-4 py-3 text-sm text-amber-800">Demos always run every time a visitor triggers them — <strong>Show only once</strong> is not available for demos.</p>
+                  </div>
+                </section>
+
+                <section id="styling" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Step styling</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600">
+                    <p>Each step card can be styled independently of your app's CSS.</p>
+                    <div class="scroll-slim overflow-x-auto rounded-xl border border-slate-200">
+                      <table class="w-full border-collapse text-sm">
+                        <thead><tr class="bg-slate-50 text-left text-slate-500"><th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold">Property</th><th class="border-b border-slate-200 px-4 py-2.5 font-semibold">Description</th><th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold">Type</th><th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold">Default</th></tr></thead>
+                        <tbody>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">canvasColor</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Background color of the step card.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string (hex)</code></td><td class="border-b border-slate-200 px-4 py-2.5"><code class="font-mono text-[13px] text-slate-700">'#FFFFFF'</code></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">textColor</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Text color inside the card.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string (hex)</code></td><td class="border-b border-slate-200 px-4 py-2.5"><code class="font-mono text-[13px] text-slate-700">'#262626'</code></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">fontFamily</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Font family for the card content.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string</code></td><td class="border-b border-slate-200 px-4 py-2.5"><code class="font-mono text-[13px] text-slate-700">'MODERN_SANS'</code></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">borderRadius</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Card corner radius in pixels.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">number</code></td><td class="border-b border-slate-200 px-4 py-2.5"><code class="font-mono text-[13px] text-slate-700">8</code></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">borderColor</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Card border color.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string (hex)</code></td><td class="border-b border-slate-200 px-4 py-2.5"><span class="text-slate-400">—</span></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">borderWidth</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Card border width in pixels.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">number</code></td><td class="border-b border-slate-200 px-4 py-2.5"><code class="font-mono text-[13px] text-slate-700">0</code></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">iconCloseColor</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Color of the close (×) icon.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string (hex)</code></td><td class="border-b border-slate-200 px-4 py-2.5"><code class="font-mono text-[13px] text-slate-700">'#64748B'</code></td></tr>
+                          <tr class="align-top last:[&>td]:border-b-0"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">animationType</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">How each step card enters the screen. "slide" supports a direction (slideDown / slideLeft / slideRight).</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">'instant' | 'fadeIn' | 'slide'</code></td><td class="border-b border-slate-200 px-4 py-2.5"><code class="font-mono text-[13px] text-slate-700">'fadeIn'</code></td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </section>
+              </article>
+            </div>
+
+            <aside id="doc-right-rail" class="hidden w-56 shrink-0 xl:block"></aside>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    window.PAGE_DOC_CONFIG = {
+      title: 'Demos',
+      sections: [
+        { id: 'overview', label: 'Overview' },
+        { id: 'live-demo', label: 'Live demo' },
+        { id: 'integration', label: 'Integration' },
+        { id: 'embed-visibility', label: 'Conditional visibility' },
+        { id: 'ai-prompt', label: 'Integrate using AI' },
+        { id: 'steps', label: 'Steps' },
+        { id: 'navigation', label: 'Navigation' },
+        { id: 'backdrop', label: 'Backdrop' },
+        { id: 'device-language', label: 'Device & Language' },
+        { id: 'scheduling', label: 'Scheduling' },
+        { id: 'styling', label: 'Step styling' },
+      ],
+    };
+  </script>
+  <script src="site.js" defer></script>
+</body>
+</html>

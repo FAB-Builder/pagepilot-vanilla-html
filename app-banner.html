@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>App Banner — PagePilot Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { DEFAULT: '#5550ff', dark: '#4338ca', tint: '#eef2ff' },
+            canvas: '#fafafa',
+            ink: '#0f172a',
+            muted: '#64748b',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+            mono: ['SFMono-Regular', 'Consolas', 'Menlo', 'monospace'],
+          },
+          boxShadow: {
+            card: '0 1px 2px 0 rgba(15, 23, 42, 0.04), 0 1px 3px 0 rgba(15, 23, 42, 0.06)',
+            soft: '0 4px 16px -4px rgba(15, 23, 42, 0.08)',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="site.css" />
+  <link rel="stylesheet" href="https://unpkg.com/ahdjs/build/css/index.css" />
+</head>
+<body class="font-sans">
+  <div class="flex h-screen flex-col overflow-hidden">
+    <header id="site-header" class="z-20 shrink-0 border-b border-slate-200/80 bg-white/80 backdrop-blur-md"></header>
+
+    <div class="flex flex-1 overflow-hidden">
+      <main class="scroll-slim flex-1 overflow-y-auto">
+        <div class="mx-auto max-w-[1700px] px-4 pb-16 pt-8 sm:px-6">
+          <div class="flex gap-6 lg:gap-10">
+            <aside id="doc-left-rail" class="hidden w-56 shrink-0 lg:block xl:w-64"></aside>
+
+            <div class="min-w-0 w-0 flex-1 overflow-x-hidden">
+              <article>
+                <header class="mb-8 border-b border-slate-200 pb-6">
+                  <h1 class="mt-1 text-3xl font-bold">App Banner</h1>
+                  <p class="mt-3 text-lg leading-relaxed text-slate-600">
+                    App banners are announcement blocks fetched by <strong>identifier</strong> and rendered
+                    into a container in your app — great for promotions, release notes, or channel-specific
+                    messaging. Banners come in several layouts, and one integration call —
+                    <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">renderAppBanner(identifier, true)</code>
+                    — renders whichever type you configured in Page Pilot.
+                  </p>
+                </header>
+
+                <section id="overview" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Overview</h2>
+                  <ul class="list-disc space-y-2 pl-5 leading-relaxed text-slate-600">
+                    <li>Announce a promotion, update, or maintenance window.</li>
+                    <li>Show channel- or audience-specific messaging by identifier.</li>
+                    <li>Choose the layout that fits — an inline <strong>Simple Banner</strong>, a rotating <strong>Carousel</strong>, an attention-grabbing <strong>Modal</strong>, or a persistent <strong>Floater</strong>.</li>
+                    <li>The layout is decided in Page Pilot; your app code stays the same regardless of type.</li>
+                  </ul>
+                  <p class="mt-3 leading-relaxed text-slate-600">
+                    Banners are authored in
+                    <a href="https://pagepilot.fabbuilder.com" target="_blank" rel="noreferrer" class="font-medium text-brand underline underline-offset-2 hover:text-brand-dark">Page Pilot → App Banners</a>,
+                    then rendered into your app with the AHDjs SDK.
+                  </p>
+
+                  <h3 class="mt-6 font-semibold text-slate-800">What is an identifier?</h3>
+                  <p class="mt-2 leading-relaxed text-slate-600">
+                    The <strong>identifier</strong> is the unique name you give a banner in Page Pilot (for example
+                    <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">FAB_BANNER_TYPE_SIMPLE</code>).
+                    It is the single link between the banner you author and the spot in your app where it
+                    appears: you create a container with that same
+                    <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">id</code>,
+                    and AHDjs injects the banner into it. <strong>Identifiers must be unique</strong> —
+                    one identifier maps to exactly one banner and one container.
+                  </p>
+
+                  <h3 class="mt-6 font-semibold text-slate-800">How to embed a banner — in 3 steps</h3>
+                  <ol class="mt-2 space-y-3 leading-relaxed text-slate-600">
+                    <li class="flex gap-3">
+                      <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand text-[11px] font-bold text-white">1</span>
+                      <span><strong>Create the banner</strong> in Page Pilot → App Banners, pick a <strong>type</strong>, and give it an <strong>identifier</strong>.</span>
+                    </li>
+                    <li class="flex gap-3">
+                      <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand text-[11px] font-bold text-white">2</span>
+                      <span><strong>Add a container</strong> with the matching id where you want it to show: <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">&lt;div id="FAB_BANNER_TYPE_SIMPLE"&gt;&lt;/div&gt;</code>.</span>
+                    </li>
+                    <li class="flex gap-3">
+                      <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand text-[11px] font-bold text-white">3</span>
+                      <span><strong>Initialize AHDjs and render</strong> — call <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">initializeSiteMap()</code> then <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">renderAppBanner("FAB_BANNER_TYPE_SIMPLE", true)</code>. The same call works for <strong>every banner type</strong>.</span>
+                    </li>
+                  </ol>
+                </section>
+
+                <section id="integration" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Integration</h2>
+                  <p class="mb-4 leading-relaxed text-slate-600">
+                    Integrating a banner takes three things: load the SDK, render an empty container whose
+                    <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">id</code>
+                    matches the identifier, then call
+                    <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">renderAppBanner(identifier, true)</code>
+                    once the page has loaded. The second argument (<code class="font-mono text-[13px]">refetch</code>)
+                    forces a fresh fetch instead of using a cached copy.
+                  </p>
+
+                  <ol class="my-4 space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-600">
+                    <li><strong class="text-ink">1. Install</strong> — add the <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">ahdjs</code> script tag (or npm install ahdjs) to your page.</li>
+                    <li><strong class="text-ink">2. Add a container</strong> — render <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">&lt;div id="{identifier}"&gt;&lt;/div&gt;</code> where the banner should appear.</li>
+                    <li><strong class="text-ink">3. Render</strong> — call <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">initializeSiteMap()</code> then <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">renderAppBanner(identifier, true)</code> once the DOM is ready.</li>
+                  </ol>
+
+                  <p class="mb-2 text-sm leading-relaxed text-slate-600">
+                    This example uses the simple banner's <code class="font-mono text-[13px]">FAB_BANNER_TYPE_SIMPLE</code>
+                    identifier — swap it for any other (carousel, modal, floater). <strong>The code is identical for every type.</strong>
+                  </p>
+
+                  <div class="code-snippet overflow-hidden rounded-xl border border-slate-800 shadow-sm">
+                    <div class="flex items-center justify-between border-b border-white/5 bg-[#1e1e2e] px-4 py-2">
+                      <div class="flex items-center gap-1.5">
+                        <span class="h-2.5 w-2.5 rounded-full bg-[#ff5f56]"></span>
+                        <span class="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]"></span>
+                        <span class="h-2.5 w-2.5 rounded-full bg-[#27c93f]"></span>
+                        <span class="ml-2 font-mono text-xs text-slate-400">html</span>
+                      </div>
+                      <button type="button" class="code-snippet-copy flex items-center gap-1.5 rounded-md border border-white/10 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:bg-white/10">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy
+                      </button>
+                    </div>
+                    <pre class="scroll-slim overflow-x-auto bg-[#181825] py-3"><code class="block font-mono text-[13px] leading-relaxed text-slate-200" data-code="&lt;div id=&quot;FAB_BANNER_TYPE_SIMPLE&quot;&gt;&lt;/div&gt;
+
+&lt;script src=&quot;https://unpkg.com/ahdjs/build/index.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+  const AHDjs = window.AHDjs.default;
+
+  const ahdJs = AHDjs(undefined, {
+    applicationId: 'YOUR_WORKSPACE_ID',
+    apiHost: 'https://pagepilot.fabbuilder.com',
+    // visitorId: the current logged-in user's ID from your platform.
+    visitorId: currentUser.id,
+    showProgressbar: false,
+  });
+
+  document.addEventListener('DOMContentLoaded', () =&gt; {
+    ahdJs.initializeSiteMap(false).then(() =&gt; {
+      // Renders into the &lt;div id=&quot;FAB_BANNER_TYPE_SIMPLE&quot;&gt; above.
+      ahdJs.renderAppBanner('FAB_BANNER_TYPE_SIMPLE', true);
+    });
+  });
+&lt;/script&gt;"><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">1</span><span class="whitespace-pre pr-4">&lt;div id="FAB_BANNER_TYPE_SIMPLE"&gt;&lt;/div&gt;</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">2</span><span class="whitespace-pre pr-4"></span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">3</span><span class="whitespace-pre pr-4">&lt;script src="https://unpkg.com/ahdjs/build/index.js"&gt;&lt;/script&gt;</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">4</span><span class="whitespace-pre pr-4">&lt;script&gt;</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">5</span><span class="whitespace-pre pr-4">  const AHDjs = window.AHDjs.default;</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">6</span><span class="whitespace-pre pr-4"></span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">7</span><span class="whitespace-pre pr-4">  const ahdJs = AHDjs(undefined, {</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">8</span><span class="whitespace-pre pr-4">    applicationId: 'YOUR_WORKSPACE_ID',</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">9</span><span class="whitespace-pre pr-4">    apiHost: 'https://pagepilot.fabbuilder.com',</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">10</span><span class="whitespace-pre pr-4">    // visitorId: the current logged-in user's ID from your platform.</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">11</span><span class="whitespace-pre pr-4">    visitorId: currentUser.id,</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">12</span><span class="whitespace-pre pr-4">    showProgressbar: false,</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">13</span><span class="whitespace-pre pr-4">  });</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">14</span><span class="whitespace-pre pr-4"></span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">15</span><span class="whitespace-pre pr-4">  document.addEventListener('DOMContentLoaded', () =&gt; {</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">16</span><span class="whitespace-pre pr-4">    ahdJs.initializeSiteMap(false).then(() =&gt; {</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">17</span><span class="whitespace-pre pr-4">      // Renders into the &lt;div id="FAB_BANNER_TYPE_SIMPLE"&gt; above.</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">18</span><span class="whitespace-pre pr-4">      ahdJs.renderAppBanner('FAB_BANNER_TYPE_SIMPLE', true);</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">19</span><span class="whitespace-pre pr-4">    });</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">20</span><span class="whitespace-pre pr-4">  });</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">21</span><span class="whitespace-pre pr-4">&lt;/script&gt;</span></span></code></pre>
+                  </div>
+                </section>
+
+                <section id="ai-prompt" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Integrate using AI</h2>
+                  <p class="mb-4 text-sm leading-relaxed text-slate-600">
+                    Don't want to wire it by hand? Hand this prompt to Cursor, Claude, or GitHub
+                    Copilot — it walks through the script tag, config, the container, and the
+                    <code class="font-mono text-[13px]">renderAppBanner</code> call.
+                  </p>
+                  <div id="app-banner-ai-prompt" class="ai-prompt-block mb-6 overflow-hidden rounded-xl border border-brand/20 bg-gradient-to-b from-brand-tint/70 to-white shadow-card">
+                    <div class="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+                      <div class="flex items-start gap-3">
+                        <div class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-brand text-white">
+                          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.8L20 9.5l-5.8 1.9L12 17l-1.9-5.8L4 9.5l5.8-1.6L12 2z"/></svg>
+                        </div>
+                        <div>
+                          <p class="text-sm font-semibold text-ink">Integrate using AI</p>
+                          <p class="mt-0.5 text-sm leading-relaxed text-slate-500">Copy this prompt into Cursor, Claude, or GitHub Copilot and let it wire PagePilot into your codebase, step by step.</p>
+                        </div>
+                      </div>
+                      <button type="button" class="ai-prompt-copy flex shrink-0 items-center gap-1.5 self-start rounded-lg bg-brand px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-dark sm:self-center" data-prompt="Do the following steps automatically:
+
+Add the ahdjs script tag and its CSS to the page &lt;head&gt;:
+&lt;link rel=&quot;stylesheet&quot; href=&quot;https://unpkg.com/ahdjs/build/css/index.css&quot; /&gt;
+&lt;script src=&quot;https://unpkg.com/ahdjs/build/index.js&quot;&gt;&lt;/script&gt;
+
+Initialize AHDjs with the following configuration:
+
+applicationId: &quot;YOUR_WORKSPACE_ID&quot;
+
+apiHost: &quot;https://pagepilot.fabbuilder.com&quot;
+
+visitorId: &quot;visitor-id&quot;
+
+showProgressbar: false
+
+Render an empty container whose id matches the banner identifier, e.g. &lt;div id=&quot;FAB_BANNER_TYPE_SIMPLE&quot;&gt;&lt;/div&gt;.
+
+Call:
+
+initializeSiteMap()
+
+renderAppBanner(&quot;FAB_BANNER_TYPE_SIMPLE&quot;, true) // Replace the identifier with your banner's identifier.
+
+Run the render inside a DOMContentLoaded listener so it fires after the container exists in the DOM.
+
+Add brief comments explaining what each step does.">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy AI prompt
+                      </button>
+                    </div>
+                    <button type="button" class="ai-prompt-toggle flex w-full items-center gap-1.5 border-t border-brand/15 px-5 py-2.5 text-xs font-medium text-brand transition-colors hover:bg-brand-tint" aria-expanded="false">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>Preview prompt
+                    </button>
+                    <pre class="ai-prompt-preview hidden border-t border-brand/15 bg-slate-900 px-5 py-4 font-mono text-[12.5px] leading-relaxed text-slate-100">Do the following steps automatically:
+
+Add the ahdjs script tag and its CSS to the page &lt;head&gt;:
+&lt;link rel="stylesheet" href="https://unpkg.com/ahdjs/build/css/index.css" /&gt;
+&lt;script src="https://unpkg.com/ahdjs/build/index.js"&gt;&lt;/script&gt;
+
+Initialize AHDjs with the following configuration:
+
+applicationId: "YOUR_WORKSPACE_ID"
+
+apiHost: "https://pagepilot.fabbuilder.com"
+
+visitorId: "visitor-id"
+
+showProgressbar: false
+
+Render an empty container whose id matches the banner identifier, e.g. &lt;div id="FAB_BANNER_TYPE_SIMPLE"&gt;&lt;/div&gt;.
+
+Call:
+
+initializeSiteMap()
+
+renderAppBanner("FAB_BANNER_TYPE_SIMPLE", true) // Replace the identifier with your banner's identifier.
+
+Run the render inside a DOMContentLoaded listener so it fires after the container exists in the DOM.
+
+Add brief comments explaining what each step does.</pre>
+                  </div>
+                </section>
+
+                <section id="types" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Banner types &amp; demos</h2>
+                  <p class="mb-6 leading-relaxed text-slate-600">
+                    The four banner types and a live demo of each. The type only controls <em>how</em> the
+                    banner is presented — the integration code above is the same for all of them; just change
+                    the identifier.
+                  </p>
+
+                  <div class="mb-10 scroll-mt-24" id="type-simpleBanner">
+                    <div class="mb-2 flex flex-wrap items-center gap-2">
+                      <h3 class="text-lg font-bold text-ink">Simple Banner</h3>
+                      <code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[11px] text-emerald-700">type: simpleBanner</code>
+                      <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[12px] text-brand">FAB_BANNER_TYPE_SIMPLE</code>
+                    </div>
+                    <p class="mb-1 text-sm font-medium text-slate-700">A single inline strip rendered into your layout.</p>
+                    <p class="mb-3 text-sm leading-relaxed text-slate-500">The most common banner. It renders one block of content directly into the container you place in your page — inline, in the normal document flow. It stays where you put it and scrolls with the page.</p>
+                    <dl class="mb-4 space-y-1.5 text-sm">
+                      <div class="flex gap-2"><dt class="w-20 shrink-0 font-semibold text-slate-500">Best for</dt><dd class="text-slate-600">A promotion, product update, or maintenance notice that sits within the page.</dd></div>
+                      <div class="flex gap-2"><dt class="w-20 shrink-0 font-semibold text-slate-500">Placement</dt><dd class="text-slate-600">Inline — wherever you put the container.</dd></div>
+                    </dl>
+                    <div class="flex flex-col gap-3" data-banner-demo data-identifier="FAB_BANNER_TYPE_SIMPLE" data-auto-render="true" data-name="simple banner">
+                      <div class="flex flex-wrap items-center gap-2.5">
+                        <span class="rounded-full bg-brand-tint px-2.5 py-0.5 text-xs font-semibold text-brand">FAB_BANNER_TYPE_SIMPLE</span>
+                        <button type="button" class="banner-fetch-btn rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-dark disabled:opacity-60">Re-fetch</button>
+                      </div>
+                      <p class="banner-error hidden text-sm font-semibold text-rose-600"></p>
+                      <div class="min-h-[60px] rounded-xl border border-dashed border-slate-300 bg-slate-50 p-3">
+                        <div id="FAB_BANNER_TYPE_SIMPLE"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mb-10 scroll-mt-24" id="type-carousel">
+                    <div class="mb-2 flex flex-wrap items-center gap-2">
+                      <h3 class="text-lg font-bold text-ink">Carousel</h3>
+                      <code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[11px] text-emerald-700">type: carousel</code>
+                      <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[12px] text-brand">FAB_BANNER_TYPE_CROUSAL</code>
+                    </div>
+                    <p class="mb-1 text-sm font-medium text-slate-700">A rotating set of slides in one container.</p>
+                    <p class="mb-3 text-sm leading-relaxed text-slate-500">Cycles through multiple slides inside a single inline container, auto-advancing (or with controls). Each slide can carry its own message, image, and call-to-action.</p>
+                    <dl class="mb-4 space-y-1.5 text-sm">
+                      <div class="flex gap-2"><dt class="w-20 shrink-0 font-semibold text-slate-500">Best for</dt><dd class="text-slate-600">Several messages competing for the same spot — multiple offers, release notes, or channel-specific announcements.</dd></div>
+                      <div class="flex gap-2"><dt class="w-20 shrink-0 font-semibold text-slate-500">Placement</dt><dd class="text-slate-600">Inline — same container, rotating content.</dd></div>
+                    </dl>
+                    <div class="flex flex-col gap-3" data-banner-demo data-identifier="FAB_BANNER_TYPE_CROUSAL" data-auto-render="true" data-name="carousel">
+                      <div class="flex flex-wrap items-center gap-2.5">
+                        <span class="rounded-full bg-brand-tint px-2.5 py-0.5 text-xs font-semibold text-brand">FAB_BANNER_TYPE_CROUSAL</span>
+                        <button type="button" class="banner-fetch-btn rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-dark disabled:opacity-60">Re-fetch</button>
+                      </div>
+                      <p class="banner-error hidden text-sm font-semibold text-rose-600"></p>
+                      <div class="min-h-[60px] rounded-xl border border-dashed border-slate-300 bg-slate-50 p-3">
+                        <div id="FAB_BANNER_TYPE_CROUSAL"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mb-10 scroll-mt-24" id="type-modal">
+                    <div class="mb-2 flex flex-wrap items-center gap-2">
+                      <h3 class="text-lg font-bold text-ink">Modal</h3>
+                      <code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[11px] text-emerald-700">type: modal</code>
+                      <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[12px] text-brand">FAB_BANNER_TYPE_MODAL</code>
+                    </div>
+                    <p class="mb-1 text-sm font-medium text-slate-700">An overlay dialog centered above your app.</p>
+                    <p class="mb-3 text-sm leading-relaxed text-slate-500">Opens as a dialog on top of your app with a backdrop, taking over the screen until the user acts or dismisses it. The highest-attention option — use it sparingly.</p>
+                    <dl class="mb-4 space-y-1.5 text-sm">
+                      <div class="flex gap-2"><dt class="w-20 shrink-0 font-semibold text-slate-500">Best for</dt><dd class="text-slate-600">A high-priority announcement or a call-to-action you do not want missed.</dd></div>
+                      <div class="flex gap-2"><dt class="w-20 shrink-0 font-semibold text-slate-500">Placement</dt><dd class="text-slate-600">Overlay — centered, above all content with a backdrop.</dd></div>
+                    </dl>
+                    <div class="flex flex-col gap-3" data-banner-demo data-identifier="FAB_BANNER_TYPE_MODAL" data-auto-render="true" data-name="modal" data-no-container="true">
+                      <div class="flex flex-wrap items-center gap-2.5">
+                        <span class="rounded-full bg-brand-tint px-2.5 py-0.5 text-xs font-semibold text-brand">FAB_BANNER_TYPE_MODAL</span>
+                        <button type="button" class="banner-fetch-btn rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-dark disabled:opacity-60">Re-fetch</button>
+                      </div>
+                      <p class="banner-error hidden text-sm font-semibold text-rose-600"></p>
+                    </div>
+                  </div>
+
+                  <div class="mb-10 scroll-mt-24" id="type-floater">
+                    <div class="mb-2 flex flex-wrap items-center gap-2">
+                      <h3 class="text-lg font-bold text-ink">Floater</h3>
+                      <code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[11px] text-emerald-700">type: floater</code>
+                      <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[12px] text-brand">FAB_BANNER_TYPE_FLOATER</code>
+                    </div>
+                    <p class="mb-1 text-sm font-medium text-slate-700">A small element pinned to a corner of the viewport.</p>
+                    <p class="mb-3 text-sm leading-relaxed text-slate-500">A compact, persistent element that floats over a corner of the screen and stays visible as the user scrolls. Non-blocking — the user can keep working with it on screen.</p>
+                    <dl class="mb-4 space-y-1.5 text-sm">
+                      <div class="flex gap-2"><dt class="w-20 shrink-0 font-semibold text-slate-500">Best for</dt><dd class="text-slate-600">A persistent, low-friction nudge — a tip, link, or reminder that should linger.</dd></div>
+                      <div class="flex gap-2"><dt class="w-20 shrink-0 font-semibold text-slate-500">Placement</dt><dd class="text-slate-600">Fixed — pinned to a viewport corner, follows scroll.</dd></div>
+                    </dl>
+                    <div class="flex flex-col gap-3" data-banner-demo data-identifier="FAB_BANNER_TYPE_FLOATER" data-auto-render="false" data-name="floater">
+                      <div class="flex flex-wrap items-center gap-2.5">
+                        <span class="rounded-full bg-brand-tint px-2.5 py-0.5 text-xs font-semibold text-brand">FAB_BANNER_TYPE_FLOATER</span>
+                        <button type="button" class="banner-fetch-btn rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-dark disabled:opacity-60">Fetch &amp; render</button>
+                      </div>
+                      <p class="banner-error hidden text-sm font-semibold text-rose-600"></p>
+                      <div class="min-h-[60px] rounded-xl border border-dashed border-slate-300 bg-slate-50 p-3">
+                        <div id="FAB_BANNER_TYPE_FLOATER"></div>
+                        <p class="banner-placeholder text-sm text-slate-400">Click "Fetch &amp; render" to load the floater.</p>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section id="configure" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">Configuring a banner</h2>
+                  <p class="mb-4 leading-relaxed text-slate-600">
+                    In Page Pilot → App Banners, create a banner and fill in these fields. The
+                    <strong>identifier</strong> and <strong>type</strong> are the ones that matter most for
+                    integration — the rest control content, styling, scheduling, and ordering.
+                  </p>
+                  <div class="scroll-slim overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="w-full border-collapse text-sm">
+                      <thead>
+                        <tr class="bg-slate-50 text-left text-slate-500">
+                          <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold">Property</th>
+                          <th class="border-b border-slate-200 px-4 py-2.5 font-semibold">Description</th>
+                          <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold">Type</th>
+                          <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold">Default</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">identifier</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">The unique key you pass to renderAppBanner(). The banner renders into the matching &lt;div id="{identifier}" /&gt;.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string</code></td><td class="border-b border-slate-200 px-4 py-2.5"><span class="text-slate-400">—</span></td></tr>
+                        <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">type</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">The banner layout. See Banner types below.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">simpleBanner | carousel | modal | floater</code></td><td class="border-b border-slate-200 px-4 py-2.5"><span class="text-slate-400">—</span></td></tr>
+                        <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">content</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">The content (text / images) shown in the banner, authored in Page Pilot.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">reference</code></td><td class="border-b border-slate-200 px-4 py-2.5"><span class="text-slate-400">—</span></td></tr>
+                        <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">buttonText</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Label for the call-to-action button.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string</code></td><td class="border-b border-slate-200 px-4 py-2.5"><span class="text-slate-400">—</span></td></tr>
+                        <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">buttonColor</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Background color of the call-to-action button.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string</code></td><td class="border-b border-slate-200 px-4 py-2.5"><span class="text-slate-400">—</span></td></tr>
+                        <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">buttonTextColor</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Text color of the call-to-action button.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string</code></td><td class="border-b border-slate-200 px-4 py-2.5"><span class="text-slate-400">—</span></td></tr>
+                        <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">link</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">URL the banner / button navigates to when clicked.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string</code></td><td class="border-b border-slate-200 px-4 py-2.5"><span class="text-slate-400">—</span></td></tr>
+                        <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">sequence</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Order used when more than one banner can render in the same place.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">number</code></td><td class="border-b border-slate-200 px-4 py-2.5"><span class="text-slate-400">—</span></td></tr>
+                        <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">start / end</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Optional schedule window — the banner only shows live between these times.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">datetime</code></td><td class="border-b border-slate-200 px-4 py-2.5"><span class="text-slate-400">—</span></td></tr>
+                        <tr class="align-top last:[&>td]:border-b-0"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">isActive</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Whether the banner is live. Inactive banners are not rendered.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">boolean</code></td><td class="border-b border-slate-200 px-4 py-2.5"><span class="text-slate-400">—</span></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+
+                <section id="api" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold">API reference</h2>
+                  <div class="scroll-slim overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="w-full border-collapse text-sm">
+                      <thead>
+                        <tr class="bg-slate-50 text-left text-slate-500">
+                          <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold">Property</th>
+                          <th class="border-b border-slate-200 px-4 py-2.5 font-semibold">Description</th>
+                          <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold">Type</th>
+                          <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold">Default</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">renderAppBanner(identifier, refetch)</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Renders the banner into &lt;div id="{identifier}" /&gt; in your DOM. Works for all banner types (simpleBanner, carousel, modal, floater).</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">(identifier: string, refetch: boolean) =&gt; Promise&lt;unknown&gt;</code></td><td class="border-b border-slate-200 px-4 py-2.5"><span class="text-slate-400">—</span></td></tr>
+                        <tr class="align-top last:[&>td]:border-b-0"><td class="border-b border-slate-200 px-4 py-2.5"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">initializeSiteMap(refetch)</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600">Builds the sitemap before rendering. Call once after init.</td><td class="border-b border-slate-200 px-4 py-2.5"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">(refetch: boolean) =&gt; Promise&lt;void&gt;</code></td><td class="border-b border-slate-200 px-4 py-2.5"><span class="text-slate-400">—</span></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+              </article>
+            </div>
+
+            <aside id="doc-right-rail" class="hidden w-56 shrink-0 xl:block"></aside>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    window.PAGE_DOC_CONFIG = {
+      title: 'App Banner',
+      sections: [
+        { id: 'overview', label: 'Overview' },
+        { id: 'integration', label: 'Integration' },
+        { id: 'ai-prompt', label: 'Integrate using AI' },
+        { id: 'types', label: 'Banner types & demos' },
+        { id: 'configure', label: 'Configuring a banner' },
+        { id: 'api', label: 'API reference' },
+      ],
+    };
+  </script>
+  <script src="site.js" defer></script>
+  <script src="https://unpkg.com/ahdjs/build/index.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      let ahdInstance = null;
+
+      async function ensureAhd() {
+        if (!ahdInstance) {
+          ahdInstance = createAhd({ applicationId: DEMO_WORKSPACE_ID });
+          await ahdInstance.initializeSiteMap(false);
+        }
+        return ahdInstance;
+      }
+
+      document.querySelectorAll('[data-banner-demo]').forEach((block) => {
+        const identifier = block.getAttribute('data-identifier');
+        const autoRender = block.getAttribute('data-auto-render') === 'true';
+        const name = block.getAttribute('data-name');
+        const btn = block.querySelector('.banner-fetch-btn');
+        const errorEl = block.querySelector('.banner-error');
+        const placeholderEl = block.querySelector('.banner-placeholder');
+
+        async function render() {
+          errorEl.classList.add('hidden');
+          btn.disabled = true;
+          btn.textContent = 'Fetching...';
+          if (placeholderEl) placeholderEl.classList.add('hidden');
+          try {
+            const ahd = await ensureAhd();
+            await ahd.renderAppBanner(identifier, true);
+          } catch (err) {
+            errorEl.textContent = (err && err.message) || `Failed to render the ${name}.`;
+            errorEl.classList.remove('hidden');
+          } finally {
+            btn.disabled = false;
+            btn.textContent = 'Re-fetch';
+          }
+        }
+
+        btn.addEventListener('click', render);
+        if (autoRender) render();
+      });
+    });
+  </script>
+</body>
+</html>
