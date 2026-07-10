@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Link a Page to a Menu — PagePilot Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <!-- Favicons (mirrors the React app's set) -->
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" sizes="120x120" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="mask-icon" href="safari-pinned-tab.svg" color="#5bbad5" />
+  <meta name="msapplication-TileColor" content="#da532c" />
+  <meta name="theme-color" content="#ffffff" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem('pp-theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if (theme === 'dark') document.documentElement.classList.add('dark');
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: { DEFAULT: '#5550ff', dark: '#4338ca', tint: '#eef2ff' },
+            canvas: '#fafafa',
+            ink: '#0f172a',
+            muted: '#64748b',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+            mono: ['SFMono-Regular', 'Consolas', 'Menlo', 'monospace'],
+          },
+          boxShadow: {
+            card: '0 1px 2px 0 rgba(15, 23, 42, 0.04), 0 1px 3px 0 rgba(15, 23, 42, 0.06)',
+            soft: '0 4px 16px -4px rgba(15, 23, 42, 0.08)',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="site.css" />
+</head>
+<body class="font-sans">
+  <div class="flex h-screen flex-col overflow-hidden">
+    <header id="site-header" class="z-20 shrink-0 border-b border-slate-200/80 bg-white/80 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/80"></header>
+    <div class="flex flex-1 overflow-hidden">
+      <main class="scroll-slim flex-1 overflow-y-auto">
+        <div class="mx-auto max-w-[1700px] px-4 pb-16 pt-8 sm:px-6">
+          <div class="flex gap-6 lg:gap-10">
+            <aside id="doc-left-rail" class="hidden w-56 shrink-0 lg:block xl:w-64"></aside>
+            <div class="min-w-0 w-0 flex-1 overflow-x-hidden">
+              <article>
+                <header class="mb-8 border-b border-slate-200 pb-6 dark:border-slate-700">
+                  <h1 class="mt-1 text-3xl font-bold dark:text-slate-100" style="width:fit-content">Link a Page to a Menu</h1>
+                  <p class="mt-3 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+                    Build a page, publish it, and make it reachable from your site's navigation — all
+                    without leaving the editor. This guide walks you through every step, from naming your
+                    page to seeing it appear as a clickable menu item.
+                  </p>
+                </header>
+
+                <section id="overview" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Overview</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
+                    <p>Think of a page and a menu item as two separate things that need to know about each other. The <strong>page</strong> holds the content (text, images, blocks). The <strong>menu item</strong> is just a link in your navigation that points visitors to that page. Page Pilot lets you create both in one flow.</p>
+                    <p>Here's the full journey at a glance:</p>
+                    <ol class="my-4 space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-400">
+                      <li><strong class="text-ink dark:text-slate-100">1. Create a page</strong> — give it a name, a URL slug, and optional grouping. This is the identity of your page.</li>
+                      <li><strong class="text-ink dark:text-slate-100">2. Design your page</strong> — use the editor to add text, images, buttons, and more. You can skip this for now and come back.</li>
+                      <li><strong class="text-ink dark:text-slate-100">3. Publish the page</strong> — open the Publish dialog, click Publish. The page goes live on its URL.</li>
+                      <li><strong class="text-ink dark:text-slate-100">4. Link to a menu</strong> — inside the same Publish dialog, switch to the Menu &amp; Links tab, pick your menu, and click Add to Menu. The navigation link is created instantly.</li>
+                      <li><strong class="text-ink dark:text-slate-100">5. Verify</strong> — confirm the page now shows up in the linked menus list, and open the menu editor if you need to reorder or nest it.</li>
+                    </ol>
+                    <div class="rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-400">
+                      <strong class="text-ink dark:text-slate-100">Good to know:</strong> The Publish dialog stays open after you publish, so you can switch to the Menu &amp; Links tab right away — no need to reopen anything.
+                    </div>
+                  </div>
+                </section>
+
+                <section id="create-page" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">1. Create a page</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
+                    <p>Every page starts with a name and a slug. Think of the name as the internal label you'll see in the Pages list, and the slug as the address people visit in their browser (e.g. <em>yoursite.com/about-us</em>).</p>
+                    <p class="mt-4 font-semibold text-ink">How to open the dialog</p>
+                    <ol class="my-3 space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-400">
+                      <li><strong class="text-ink dark:text-slate-100">1.</strong> Go to the <strong>Pages</strong> section from the main sidebar.</li>
+                      <li><strong class="text-ink dark:text-slate-100">2.</strong> Click <strong>New Page</strong> (top-right corner). The <strong>Set Page Details</strong> dialog opens.</li>
+                    </ol>
+                    <p class="mt-4 font-semibold text-ink">Fill in the details</p>
+                    <ul class="my-3 space-y-4 text-sm text-slate-600">
+                      <li class="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/60">
+                        <p class="font-semibold text-ink">Name <span class="font-normal text-red-500">*</span></p>
+                        <p class="mt-1">The internal label shown in your Pages list — only your team sees this. Keep it descriptive so you can find the page later. Example: <em>About Us</em>, <em>Pricing Page Q3</em>, <em>Blog – Getting Started</em>.</p>
+                      </li>
+                      <li class="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/60">
+                        <p class="font-semibold text-ink">Slug <span class="font-normal text-red-500">*</span></p>
+                        <p class="mt-1">The URL path visitors will use to reach this page. Page Pilot auto-generates it from the name (spaces become hyphens, everything lowercased), but you can edit it freely. <em>about-us</em> → the page lives at <em>yoursite.com/about-us</em>.</p>
+                        <p class="mt-2 text-slate-500">The slug must be unique — no two pages in your workspace can share the same slug. If you try to save a duplicate, you'll see a warning.</p>
+                      </li>
+                      <li class="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/60">
+                        <p class="font-semibold text-ink">+ Add Alternative Slug</p>
+                        <p class="mt-1">Optional. Click this link to add extra aliases that also point to the same page. Useful when you rename a slug but want the old URL to keep working without breaking links.</p>
+                      </li>
+                      <li class="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/60">
+                        <p class="font-semibold text-ink">Assign</p>
+                        <p class="mt-1">Optional. Assign the page to a specific team member so everyone knows who owns it. This is just for internal tracking — it has no effect on the live page.</p>
+                      </li>
+                      <li class="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/60">
+                        <p class="font-semibold text-ink">Groups</p>
+                        <p class="mt-1">Optional. Put the page into one or more groups (e.g. <em>Blog</em>, <em>Landing Pages</em>, <em>Help Center</em>). Groups let you filter pages in the dashboard and fetch a whole category of pages at once via the API.</p>
+                      </li>
+                    </ul>
+                    <p class="mt-2">Click <strong>Next</strong> when you're happy with the details. The editor opens on a blank canvas, ready for you to design.</p>
+                  </div>
+                </section>
+
+                <section id="design-page" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">2. Design your page</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
+                    <p>The canvas is where you build what visitors will actually see. You can add text blocks, headings, images, buttons, videos, carousels, accordions — anything from the block library on the left sidebar.</p>
+                    <p>You don't have to finish the design before publishing. It's perfectly fine to publish a page with placeholder content, then come back and refine it. The important thing at this stage is that the page exists so you can link it to a menu.</p>
+                    <div class="rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-400">
+                      <strong class="text-ink dark:text-slate-100">Tip:</strong> If you already have a saved template that matches this page's purpose, apply it from the <strong>Saved Templates</strong> panel to get a head start — then just swap out the content.
+                    </div>
+                  </div>
+                </section>
+
+                <section id="publish-page" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">3. Publish the page</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
+                    <p>Publishing makes the page live so anyone with the URL can visit it. Until you publish, the page exists only in the editor and isn't accessible on the web.</p>
+                    <p class="mt-4 font-semibold text-ink">Open the Publish dialog</p>
+                    <ol class="my-3 space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-400">
+                      <li><strong class="text-ink dark:text-slate-100">1.</strong> Click the <strong>Publish</strong> button in the top-right corner of the editor.</li>
+                      <li><strong class="text-ink dark:text-slate-100">2.</strong> The <strong>Publish Page</strong> dialog opens. You'll see three tabs at the top: <strong>Basic Info</strong>, <strong>Menu &amp; Links</strong>, and <strong>Scripts &amp; Styles</strong>. You're on Basic Info by default — you only need to fill this tab to publish. The other tabs are optional extras.</li>
+                    </ol>
+                    <p class="mt-2">When you're ready, click <strong>Publish</strong> at the bottom of the dialog. The page is now live. If you aren't ready to go live yet, click <strong>Save Draft</strong> to save your settings without publishing — you can come back and publish later.</p>
+                    <div class="mt-4 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-400">
+                      <strong class="text-ink dark:text-slate-100">Remember:</strong> The dialog does <em>not</em> close after you publish. Stay in it and move straight to the next step.
+                    </div>
+                  </div>
+                </section>
+
+                <section id="link-to-menu" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">4. Link to a menu</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
+                    <p>Now switch to the <strong>Menu &amp; Links</strong> tab (the second tab at the top of the dialog). This is where you connect your page to your site's navigation.</p>
+                    <p class="mt-5 font-semibold text-ink">What you'll see first — existing links</p>
+                    <p>When you open this tab, Page Pilot automatically looks up all menus that already contain a link pointing to this page's slug. If any are found, they appear as a list here — each showing the menu name with a small edit icon on the right.</p>
+                    <ul class="my-3 space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-400">
+                      <li><strong class="text-ink dark:text-slate-100">If you see menus listed</strong> — this page is already part of those menus. You can click the edit icon to open the menu editor in a new browser tab and manage the item there.</li>
+                      <li><strong class="text-ink dark:text-slate-100">If the list is empty</strong> — no menus link to this page yet. That's completely normal for a freshly created page. Use the form below to add it now.</li>
+                    </ul>
+                    <p class="mt-5 font-semibold text-ink">Add to a menu — step by step</p>
+                    <ol class="my-3 space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-400">
+                      <li><strong class="text-ink dark:text-slate-100">1. Select Menu</strong> — click the dropdown and choose one or more menus you want this page to appear in. All menus in your workspace are listed. You can select multiple at once — for example, add the page to both the main header navigation and the footer in one go.</li>
+                      <li><strong class="text-ink dark:text-slate-100">2. Menu Item Name</strong> — this is the label that visitors will read in the navigation. It's pre-filled with the page name, but you can change it to anything. Example: the page name might be <em>Pricing Page Q3 (Internal)</em> but you want the menu label to just say <em>Pricing</em>.</li>
+                      <li><strong class="text-ink dark:text-slate-100">3. Click "Add to Menu"</strong> — Page Pilot creates a new menu item in each selected menu. The item's link (href) is set to this page's slug automatically — you don't need to type a URL.</li>
+                    </ol>
+                    <div class="rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-400">
+                      <strong class="text-ink dark:text-slate-100">What happens behind the scenes:</strong> Page Pilot finds each selected menu, appends a new item to its list with your chosen name and the page's slug as the href, and saves the menu. The whole thing happens in one click.
+                    </div>
+                  </div>
+                </section>
+
+                <section id="verify" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">5. Verify &amp; manage</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
+                    <p>After clicking <strong>Add to Menu</strong>, the linked menus list at the top of the tab automatically refreshes. The menus you just added should now appear in the list — that's your confirmation that it worked.</p>
+                    <p class="mt-4 font-semibold text-ink">Check the menu item in the editor</p>
+                    <p>Click the <strong>edit icon</strong> next to any menu in the list. The Menu editor opens in a new browser tab showing the full tree of that menu. Scroll to the bottom — you should see your new item there.</p>
+                    <p class="mt-4 font-semibold text-ink">Reorder or nest the item</p>
+                    <p>The Publish dialog only <em>creates</em> the menu item at the bottom of the list. If you need to move it to a different position — or nest it under a parent item (e.g. under a "Company" dropdown) — do that inside the Menu editor. Drag and drop items to reorder them, or indent them to create a nested structure.</p>
+                    <p class="mt-4 font-semibold text-ink">Edit the item name later</p>
+                    <p>If you want to rename the navigation label after the fact, open the Menu editor from the edit icon, find the item, and update its name there. Changes to the menu item name do not affect the page's internal name or its slug.</p>
+                    <div class="mt-4 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-400">
+                      <strong class="text-ink dark:text-slate-100">Result:</strong> Your page is live and linked. Visitors who click the menu item in your navigation will land on the published page.
+                    </div>
+                  </div>
+                </section>
+
+                <section id="tips" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Tips &amp; things to know</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
+                    <ul class="space-y-4 text-sm text-slate-600">
+                      <li class="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/60">
+                        <p class="font-semibold text-ink">You can add a page to multiple menus at once</p>
+                        <p class="mt-1">The menu selector supports multi-select. Pick your header menu and footer menu at the same time and click Add to Menu once — both are updated in a single action.</p>
+                      </li>
+                      <li class="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/60">
+                        <p class="font-semibold text-ink">The menu item name and the page name are independent</p>
+                        <p class="mt-1">The page name (internal label), the public name (shown in the browser tab), and the menu item name are all separate. You can have a page named <em>Pricing v2 Experiment</em> internally, published as <em>Pricing</em> publicly, with the menu label reading <em>Plans &amp; Pricing</em> — they don't need to match.</p>
+                      </li>
+                      <li class="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/60">
+                        <p class="font-semibold text-ink">Changing the slug breaks existing menu links</p>
+                        <p class="mt-1">If you update a page's slug after it's already linked to a menu, the menu item will still point to the old slug. You'll need to update the href in the Menu editor manually, or add the old slug as an Alternative Slug on the page to keep both URLs working.</p>
+                      </li>
+                      <li class="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/60">
+                        <p class="font-semibold text-ink">You can link a draft page to a menu</p>
+                        <p class="mt-1">The Menu &amp; Links tab works even if you clicked <strong>Save Draft</strong> instead of Publish. The menu item will be created, but clicking it will lead to a page that isn't live yet — so link draft pages to menus only when you're close to publishing.</p>
+                      </li>
+                      <li class="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/60">
+                        <p class="font-semibold text-ink">Full menu management lives in the Menus module</p>
+                        <p class="mt-1">The Publish dialog is designed for quickly creating a new item. For anything more advanced — reordering, nesting, renaming existing items, or removing items — use the <strong>Menus</strong> section in the main sidebar.</p>
+                      </li>
+                    </ul>
+                  </div>
+                </section>
+              </article>
+            </div>
+            <aside id="doc-right-rail" class="hidden w-56 shrink-0 xl:block"></aside>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    window.PAGE_DOC_CONFIG = {
+      title: 'Link a Page to a Menu',
+      subModules: [
+        { to: 'pages-fetch-pages.html', label: 'Fetch Pages' },
+        { to: 'pages-template-variables.html', label: 'Create a Template' },
+        { to: 'pages-link-page-to-menu.html', label: 'Link a Page to a Menu' },
+        { to: 'pages-external-sections.html', label: 'External Sections' },
+        { to: 'pages-editor-css.html', label: 'Editor Block CSS' },
+      ],
+      subModulesLabel: 'Pages',
+      sections: [
+        { id: 'overview', label: 'Overview' },
+        { id: 'create-page', label: '1. Create a page' },
+        { id: 'design-page', label: '2. Design your page' },
+        { id: 'publish-page', label: '3. Publish the page' },
+        { id: 'link-to-menu', label: '4. Link to a menu' },
+        { id: 'verify', label: '5. Verify & manage' },
+        { id: 'tips', label: 'Tips & things to know' },
+      ],
+    };
+  </script>
+  <script src="site.js" defer></script>
+</body>
+</html>

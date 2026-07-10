@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forms — PagePilot Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <!-- Favicons (mirrors the React app's set) -->
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" sizes="120x120" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="mask-icon" href="safari-pinned-tab.svg" color="#5bbad5" />
+  <meta name="msapplication-TileColor" content="#da532c" />
+  <meta name="theme-color" content="#ffffff" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem('pp-theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if (theme === 'dark') document.documentElement.classList.add('dark');
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: { DEFAULT: '#5550ff', dark: '#4338ca', tint: '#eef2ff' },
+            canvas: '#fafafa',
+            ink: '#0f172a',
+            muted: '#64748b',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+            mono: ['SFMono-Regular', 'Consolas', 'Menlo', 'monospace'],
+          },
+          boxShadow: {
+            card: '0 1px 2px 0 rgba(15, 23, 42, 0.04), 0 1px 3px 0 rgba(15, 23, 42, 0.06)',
+            soft: '0 4px 16px -4px rgba(15, 23, 42, 0.08)',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="site.css" />
+</head>
+<body class="font-sans">
+  <div class="flex h-screen flex-col overflow-hidden">
+    <header id="site-header" class="z-20 shrink-0 border-b border-slate-200/80 bg-white/80 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/80"></header>
+    <div class="flex flex-1 overflow-hidden">
+      <main class="scroll-slim flex-1 overflow-y-auto">
+        <div class="mx-auto max-w-[1700px] px-4 pb-16 pt-8 sm:px-6">
+          <div class="lg:flex lg:gap-6 xl:gap-10">
+            <aside id="doc-left-rail" class="hidden w-56 shrink-0 lg:block xl:w-64"></aside>
+            <div class="min-w-0 lg:w-0 lg:flex-1 overflow-x-hidden">
+              <article>
+                <header class="mb-8 border-b border-slate-200 pb-6 dark:border-slate-700">
+                  <h1 class="mt-1 text-3xl font-bold dark:text-slate-100" style="width:fit-content">Forms</h1>
+                  <p class="mt-3 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+                    Build fully custom forms in the <a href="https://cs-app-form-builder-fe.web.app/tenant/YOUR_WORKSPACE_ID/form/create" target="_blank" rel="noreferrer" class="font-medium text-brand underline underline-offset-2 hover:text-brand-dark">Form Builder</a>,
+                    then embed them in your product or fetch submissions via the REST API — no backend required.
+                  </p>
+                </header>
+
+                <section id="overview" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Overview</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
+                    <p>Forms is a separate microservice. You design your form visually in the <a href="https://cs-app-form-builder-fe.web.app/tenant/YOUR_WORKSPACE_ID/form/create" target="_blank" rel="noreferrer" class="font-medium text-brand underline underline-offset-2 hover:text-brand-dark">Form Builder UI</a>, which runs at <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">cs-app-form-builder-fe.web.app</code>. Once published, you get a shareable <strong>view URL</strong> you can embed directly in an <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">&lt;iframe&gt;</code>, plus REST endpoints to list forms, read responses, and delete forms.</p>
+                    <p class="mt-3">Every request to the API is scoped to your workspace id — the same id you use across the rest of the Page Pilot platform. Copy yours from <a href="https://pagepilot.fabbuilder.com/tenant" target="_blank" rel="noreferrer" class="font-medium text-brand underline underline-offset-2 hover:text-brand-dark">Page Pilot app</a>.</p>
+                    <ol class="my-4 space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-400">
+                      <li><strong class="text-ink dark:text-slate-100">1. Build your form</strong> — open the Form Builder, drag in fields, configure validation and submit behaviour, then publish.</li>
+                      <li><strong class="text-ink dark:text-slate-100">2. Embed or link it</strong> — drop the view URL into an <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">&lt;iframe&gt;</code> in your product, or link to it directly.</li>
+                      <li><strong class="text-ink dark:text-slate-100">3. Read responses</strong> — poll the responses endpoint to pull submissions into your own pipeline.</li>
+                    </ol>
+                  </div>
+                </section>
+
+                <section id="create-form" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Create a form</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
+                    <p>Forms are created entirely in the browser-based Form Builder — there is no API endpoint to create a form programmatically. Open the builder for your workspace:</p>
+                    <div class="demo-block mb-6 overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-card dark:border-slate-700/80 dark:bg-slate-800">
+                      <div class="border-t border-dashed border-slate-200 px-6 pb-4 pt-4 dark:border-slate-700">
+                        <div class="flex items-start justify-between gap-3">
+                          <div><span class="text-sm font-semibold text-ink dark:text-slate-100">Form Builder URL</span><p class="mt-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">Replace YOUR_WORKSPACE_ID with your workspace id from General Settings.</p></div>
+                          <button type="button" class="demo-block-toggle flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-brand dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-brand" aria-expanded="true" title="Hide code"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>Hide code</button>
+                        </div>
+                      </div>
+                      <div class="demo-block-code bg-slate-50 px-6 pb-6 pt-4 dark:bg-slate-900/40">
+                        <div class="code-snippet overflow-hidden rounded-xl border border-slate-800 shadow-sm">
+                          <div class="flex items-center justify-between border-b border-white/5 bg-[#1e1e2e] px-4 py-2"><div class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-[#ff5f56]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#27c93f]"></span><span class="ml-2 font-mono text-xs text-slate-400">javascript</span></div><button type="button" class="code-snippet-copy flex items-center gap-1.5 rounded-md border border-white/10 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:bg-white/10"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button></div>
+                          <pre class="scroll-slim overflow-x-auto bg-[#181825] py-3"><code class="block font-mono text-[13px] leading-relaxed text-slate-200" data-code="// Open this URL in a browser to launch the Form Builder for your workspace.
+// Replace YOUR_WORKSPACE_ID with the id from Page Pilot app → pagepilot.fabbuilder.com/tenant.
+const FORM_BUILDER_URL = 'https://cs-app-form-builder-fe.web.app/tenant/YOUR_WORKSPACE_ID/form/create';"><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">1</span><span class="whitespace-pre pr-4">// Open this URL in a browser to launch the Form Builder for your workspace.</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">2</span><span class="whitespace-pre pr-4">// Replace YOUR_WORKSPACE_ID with the id from Page Pilot app → pagepilot.fabbuilder.com/tenant.</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">3</span><span class="whitespace-pre pr-4">const FORM_BUILDER_URL = 'https://cs-app-form-builder-fe.web.app/tenant/YOUR_WORKSPACE_ID/form/create';</span></span></code></pre>
+                        </div>
+                      </div>
+                    </div>
+                    <p class="text-sm text-slate-600">Inside the builder you can:</p>
+                    <ul class="my-2 list-disc space-y-1.5 pl-5 text-sm text-slate-600">
+                      <li><strong class="text-ink dark:text-slate-100">Add fields</strong> — drag in text inputs, email, phone, dropdowns, checkboxes, radio groups, date pickers, file uploads, ratings, and more.</li>
+                      <li><strong class="text-ink dark:text-slate-100">Configure validation</strong> — mark fields required, set min/max lengths, regex patterns, or custom error messages per field.</li>
+                      <li><strong class="text-ink dark:text-slate-100">Conditional logic</strong> — show or hide fields based on the value of another field.</li>
+                      <li><strong class="text-ink dark:text-slate-100">Customise appearance</strong> — set the form title, description, button label, success message, and redirect URL after submission.</li>
+                      <li><strong class="text-ink dark:text-slate-100">Publish</strong> — toggle the form status from <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">draft</code> → <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">live</code> to make it accessible.</li>
+                    </ul>
+                    <p class="mt-3 text-sm text-slate-600">Every saved form gets an <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">id</code> that you use in all API calls below.</p>
+                  </div>
+                </section>
+
+                <section id="view-form" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">View a form</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
+                    <p>The <strong>view URL</strong> renders the published form as a standalone page — clean, no builder chrome. This is the URL you embed in an <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">&lt;iframe&gt;</code> or share directly with end users.</p>
+                    <div class="demo-block mb-6 overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-card dark:border-slate-700/80 dark:bg-slate-800">
+                      <div class="border-t border-dashed border-slate-200 px-6 pb-4 pt-4 dark:border-slate-700">
+                        <div class="flex items-start justify-between gap-3">
+                          <div><span class="text-sm font-semibold text-ink dark:text-slate-100">View URL pattern</span><p class="mt-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">Replace workspaceId and formId with your own values.</p></div>
+                          <button type="button" class="demo-block-toggle flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-brand dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-brand" aria-expanded="true" title="Hide code"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>Hide code</button>
+                        </div>
+                      </div>
+                      <div class="demo-block-code bg-slate-50 px-6 pb-6 pt-4 dark:bg-slate-900/40">
+                        <div class="code-snippet overflow-hidden rounded-xl border border-slate-800 shadow-sm">
+                          <div class="flex items-center justify-between border-b border-white/5 bg-[#1e1e2e] px-4 py-2"><div class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-[#ff5f56]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#27c93f]"></span><span class="ml-2 font-mono text-xs text-slate-400">javascript</span></div><button type="button" class="code-snippet-copy flex items-center gap-1.5 rounded-md border border-white/10 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:bg-white/10"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button></div>
+                          <pre class="scroll-slim overflow-x-auto bg-[#181825] py-3"><code class="block font-mono text-[13px] leading-relaxed text-slate-200" data-code="// Pattern: https://cs-app-form-builder-fe.web.app/tenant/{workspaceId}/form/{formId}/view
+//
+// workspaceId — your workspace id (Page Pilot app → pagepilot.fabbuilder.com/tenant)
+// formId      — the _id returned by GET /form
+
+const viewUrl = `https://cs-app-form-builder-fe.web.app/tenant/${workspaceId}/form/${formId}/view`;"><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">1</span><span class="whitespace-pre pr-4">// Pattern: https://cs-app-form-builder-fe.web.app/tenant/{workspaceId}/form/{formId}/view</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">2</span><span class="whitespace-pre pr-4">//</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">3</span><span class="whitespace-pre pr-4">// workspaceId — your workspace id (Page Pilot app → pagepilot.fabbuilder.com/tenant)</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">4</span><span class="whitespace-pre pr-4">// formId      — the _id returned by GET /form</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">5</span><span class="whitespace-pre pr-4"></span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">6</span><span class="whitespace-pre pr-4">const viewUrl = `https://cs-app-form-builder-fe.web.app/tenant/${workspaceId}/form/${formId}/view`;</span></span></code></pre>
+                        </div>
+                      </div>
+                    </div>
+                    <p class="mt-3 text-sm text-slate-600">Live demo — the iframe below points at a real published form:</p>
+                    <div class="mt-3 overflow-hidden rounded-xl border border-slate-200 bg-white">
+                      <iframe src="https://cs-app-form-builder-fe.web.app/tenant/64d2b934c6cfdc96aa3734c5/form/6a29548df19c616e3a621c0e/view" title="Live form demo" width="100%" height="700" style="border:none;display:block"></iframe>
+                    </div>
+                  </div>
+                </section>
+
+                <section id="edit-form" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Edit a form</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
+                    <p>The <strong>edit URL</strong> opens the visual Form Builder for a specific form. Only authenticated workspace members can access it — it is not embeddable.</p>
+                    <div class="demo-block mb-6 overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-card dark:border-slate-700/80 dark:bg-slate-800">
+                      <div class="border-t border-dashed border-slate-200 px-6 pb-4 pt-4 dark:border-slate-700">
+                        <div class="flex items-start justify-between gap-3">
+                          <div><span class="text-sm font-semibold text-ink dark:text-slate-100">Edit URL pattern</span><p class="mt-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">Open this in a browser to edit an existing form.</p></div>
+                          <button type="button" class="demo-block-toggle flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-brand dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-brand" aria-expanded="true" title="Hide code"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>Hide code</button>
+                        </div>
+                      </div>
+                      <div class="demo-block-code bg-slate-50 px-6 pb-6 pt-4 dark:bg-slate-900/40">
+                        <div class="code-snippet overflow-hidden rounded-xl border border-slate-800 shadow-sm">
+                          <div class="flex items-center justify-between border-b border-white/5 bg-[#1e1e2e] px-4 py-2"><div class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-[#ff5f56]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#27c93f]"></span><span class="ml-2 font-mono text-xs text-slate-400">javascript</span></div><button type="button" class="code-snippet-copy flex items-center gap-1.5 rounded-md border border-white/10 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:bg-white/10"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button></div>
+                          <pre class="scroll-slim overflow-x-auto bg-[#181825] py-3"><code class="block font-mono text-[13px] leading-relaxed text-slate-200" data-code="// Pattern: https://cs-app-form-builder-fe.web.app/tenant/{workspaceId}/form/{formId}/edit
+//
+// Open in a browser — requires authentication. Not embeddable.
+
+const editUrl = `https://cs-app-form-builder-fe.web.app/tenant/${workspaceId}/form/${formId}/edit`;"><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">1</span><span class="whitespace-pre pr-4">// Pattern: https://cs-app-form-builder-fe.web.app/tenant/{workspaceId}/form/{formId}/edit</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">2</span><span class="whitespace-pre pr-4">//</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">3</span><span class="whitespace-pre pr-4">// Open in a browser — requires authentication. Not embeddable.</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">4</span><span class="whitespace-pre pr-4"></span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">5</span><span class="whitespace-pre pr-4">const editUrl = `https://cs-app-form-builder-fe.web.app/tenant/${workspaceId}/form/${formId}/edit`;</span></span></code></pre>
+                        </div>
+                      </div>
+                    </div>
+                    <p class="mt-3 text-sm text-slate-600">Inside the builder you can drag fields from the <strong>Toolbox</strong> on the right rail onto the canvas:</p>
+                    <div class="scroll-slim overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+                      <table class="w-full border-collapse text-sm">
+                        <thead><tr class="bg-slate-50 text-left text-slate-500 dark:bg-slate-800 dark:text-slate-400"><th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold dark:border-slate-700">Property</th><th class="border-b border-slate-200 px-4 py-2.5 font-semibold dark:border-slate-700">Description</th><th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold dark:border-slate-700">Type</th><th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold dark:border-slate-700">Default</th></tr></thead>
+                        <tbody>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">Header Text</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">A styled heading — use it to label sections of a long form.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">layout</code></td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><span class="text-slate-400">—</span></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">Paragraph</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">Free-text block for instructions or descriptions.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">layout</code></td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><span class="text-slate-400">—</span></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">Line Break</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">Visual separator between groups of fields.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">layout</code></td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><span class="text-slate-400">—</span></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">Website</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">URL input with basic format validation.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">input</code></td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><span class="text-slate-400">—</span></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">Text Input</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">Single-line text field. Supports required toggle and placeholder.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">input</code></td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><span class="text-slate-400">—</span></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">Multiple Choice</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">Radio-style selector — respondent picks one option.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">input</code></td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><span class="text-slate-400">—</span></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">Checkboxes</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">Multi-select — respondent can pick several options.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">input</code></td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><span class="text-slate-400">—</span></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">Image</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">Embed a static image into the form layout.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">layout</code></td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><span class="text-slate-400">—</span></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">Tags</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">Tag/chip input for collecting multiple values in one field.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">input</code></td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><span class="text-slate-400">—</span></td></tr>
+                          <tr class="align-top last:[&>td]:border-b-0"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">Fieldset</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">Groups related fields under a shared label.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">layout</code></td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><span class="text-slate-400">—</span></td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <p class="mt-3 text-sm text-slate-600">The top bar provides: <strong>Theme</strong> (colours and font), <strong>Preview</strong> (see the form as a respondent), <strong>Save as Template</strong>, and <strong>Save</strong>.</p>
+                  </div>
+                </section>
+
+                <section id="embed" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Embed a form</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
+                    <p>Drop the view URL into an <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">&lt;iframe&gt;</code> to embed the live form anywhere in your product. No backend needed — submissions are handled by the Form Builder service.</p>
+                    <div class="demo-block mb-6 overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-card dark:border-slate-700/80 dark:bg-slate-800">
+                      <div class="border-t border-dashed border-slate-200 px-6 pb-4 pt-4 dark:border-slate-700">
+                        <div class="flex items-start justify-between gap-3">
+                          <div><span class="text-sm font-semibold text-ink dark:text-slate-100">Embed snippet</span><p class="mt-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">A ready-to-paste iframe. Adjust height to match the number of fields.</p></div>
+                          <button type="button" class="demo-block-toggle flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-brand dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-brand" aria-expanded="true" title="Hide code"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>Hide code</button>
+                        </div>
+                      </div>
+                      <div class="demo-block-code bg-slate-50 px-6 pb-6 pt-4 dark:bg-slate-900/40">
+                        <div class="code-snippet overflow-hidden rounded-xl border border-slate-800 shadow-sm">
+                          <div class="flex items-center justify-between border-b border-white/5 bg-[#1e1e2e] px-4 py-2"><div class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-[#ff5f56]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#27c93f]"></span><span class="ml-2 font-mono text-xs text-slate-400">html</span></div><button type="button" class="code-snippet-copy flex items-center gap-1.5 rounded-md border border-white/10 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:bg-white/10"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button></div>
+                          <pre class="scroll-slim overflow-x-auto bg-[#181825] py-3"><code class="block font-mono text-[13px] leading-relaxed text-slate-200" data-code="&lt;!-- Drop this wherever you want the form to appear in your UI.
+     Adjust the height to match the number of fields in your form. --&gt;
+&lt;iframe
+  src=&quot;https://cs-app-form-builder-fe.web.app/tenant/YOUR_WORKSPACE_ID/form/YOUR_FORM_ID/view&quot;
+  title=&quot;Contact form&quot;
+  width=&quot;100%&quot;
+  height=&quot;600&quot;
+  style=&quot;border: none;&quot;
+  allow=&quot;camera&quot;
+&gt;&lt;/iframe&gt;"><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">1</span><span class="whitespace-pre pr-4">&lt;!-- Drop this wherever you want the form to appear in your UI.</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">2</span><span class="whitespace-pre pr-4">     Adjust the height to match the number of fields in your form. --&gt;</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">3</span><span class="whitespace-pre pr-4">&lt;iframe</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">4</span><span class="whitespace-pre pr-4">  src="https://cs-app-form-builder-fe.web.app/tenant/YOUR_WORKSPACE_ID/form/YOUR_FORM_ID/view"</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">5</span><span class="whitespace-pre pr-4">  title="Contact form"</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">6</span><span class="whitespace-pre pr-4">  width="100%"</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">7</span><span class="whitespace-pre pr-4">  height="600"</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">8</span><span class="whitespace-pre pr-4">  style="border: none;"</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">9</span><span class="whitespace-pre pr-4">  allow="camera"</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">10</span><span class="whitespace-pre pr-4">&gt;&lt;/iframe&gt;</span></span></code></pre>
+                        </div>
+                      </div>
+                    </div>
+                    <p class="text-sm text-slate-600">After a visitor submits, the form shows the success message you configured in the builder. If you set a redirect URL in the builder it navigates the iframe there instead.</p>
+                  </div>
+                </section>
+
+                <section id="fetch-forms" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Fetch forms</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
+                    <p>Use the list endpoint to retrieve all forms for your workspace. This is useful for building a form picker, syncing form metadata to your own database, or checking which forms are currently live.</p>
+                    <div class="demo-block mb-6 overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-card dark:border-slate-700/80 dark:bg-slate-800">
+                      <div class="border-t border-dashed border-slate-200 px-6 pb-4 pt-4 dark:border-slate-700">
+                        <div class="flex items-start justify-between gap-3">
+                          <div><span class="text-sm font-semibold text-ink dark:text-slate-100">List forms</span><p class="mt-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">Fetch all forms for your workspace — returns an array of form objects.</p></div>
+                          <button type="button" class="demo-block-toggle flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-brand dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-brand" aria-expanded="true" title="Hide code"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>Hide code</button>
+                        </div>
+                      </div>
+                      <div class="demo-block-code bg-slate-50 px-6 pb-6 pt-4 dark:bg-slate-900/40">
+                        <div class="code-snippet overflow-hidden rounded-xl border border-slate-800 shadow-sm">
+                          <div class="flex items-center justify-between border-b border-white/5 bg-[#1e1e2e] px-4 py-2"><div class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-[#ff5f56]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#27c93f]"></span><span class="ml-2 font-mono text-xs text-slate-400">javascript</span></div><button type="button" class="code-snippet-copy flex items-center gap-1.5 rounded-md border border-white/10 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:bg-white/10"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button></div>
+                          <pre class="scroll-slim overflow-x-auto bg-[#181825] py-3"><code class="block font-mono text-[13px] leading-relaxed text-slate-200" data-code="// Replace YOUR_WORKSPACE_ID and YOUR_AUTH_TOKEN.
+const API_BASE = 'https://cs.fabbuilder.com/cs-app/form-builder/api/tenant/YOUR_WORKSPACE_ID';
+
+async function listForms() {
+  const res = await fetch(`${API_BASE}/form`, {
+    headers: { Authorization: 'Bearer YOUR_AUTH_TOKEN' },
+  });
+  const data = await res.json();
+  // data is an array of form objects: [{ _id, name, status, createdAt, … }, …]
+  return data;
+}"><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">1</span><span class="whitespace-pre pr-4">// Replace YOUR_WORKSPACE_ID and YOUR_AUTH_TOKEN.</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">2</span><span class="whitespace-pre pr-4">const API_BASE = 'https://cs.fabbuilder.com/cs-app/form-builder/api/tenant/YOUR_WORKSPACE_ID';</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">3</span><span class="whitespace-pre pr-4"></span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">4</span><span class="whitespace-pre pr-4">async function listForms() {</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">5</span><span class="whitespace-pre pr-4">  const res = await fetch(`${API_BASE}/form`, {</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">6</span><span class="whitespace-pre pr-4">    headers: { Authorization: 'Bearer YOUR_AUTH_TOKEN' },</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">7</span><span class="whitespace-pre pr-4">  });</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">8</span><span class="whitespace-pre pr-4">  const data = await res.json();</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">9</span><span class="whitespace-pre pr-4">  return data;</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">10</span><span class="whitespace-pre pr-4">}</span></span></code></pre>
+                        </div>
+                      </div>
+                    </div>
+                    <p class="text-sm text-slate-600">Each form object in the response includes:</p>
+                    <div class="scroll-slim overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+                      <table class="w-full border-collapse text-sm">
+                        <thead><tr class="bg-slate-50 text-left text-slate-500 dark:bg-slate-800 dark:text-slate-400"><th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold dark:border-slate-700">Property</th><th class="border-b border-slate-200 px-4 py-2.5 font-semibold dark:border-slate-700">Description</th><th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold dark:border-slate-700">Type</th><th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold dark:border-slate-700">Default</th></tr></thead>
+                        <tbody>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">_id</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">Unique form id. Use this in all other API calls.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string</code></td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><span class="text-slate-400">—</span></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">name</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">Display name set in the builder.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string</code></td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><span class="text-slate-400">—</span></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">status</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">Current state of the form.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">'draft' | 'live' | 'paused'</code></td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><span class="text-slate-400">—</span></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">createdAt</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">ISO 8601 timestamp of when the form was created.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string</code></td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><span class="text-slate-400">—</span></td></tr>
+                          <tr class="align-top last:[&>td]:border-b-0"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">updatedAt</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">ISO 8601 timestamp of the last edit.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string</code></td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><span class="text-slate-400">—</span></td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </section>
+
+                <section id="view-responses" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">View responses</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
+                    <p>Open the responses dashboard URL in a browser to see all submissions for a form. It shows a table with <strong>Submission #</strong>, <strong>Submitted At</strong>, <strong>Response ID</strong>, and a <strong>View Details</strong> button per row, plus a <strong>Total Submissions</strong> count at the top.</p>
+                    <div class="demo-block mb-6 overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-card dark:border-slate-700/80 dark:bg-slate-800">
+                      <div class="border-t border-dashed border-slate-200 px-6 pb-4 pt-4 dark:border-slate-700">
+                        <div class="flex items-start justify-between gap-3">
+                          <div><span class="text-sm font-semibold text-ink dark:text-slate-100">Responses dashboard URL</span><p class="mt-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">Open this in a browser to see submissions in the Form Builder UI.</p></div>
+                          <button type="button" class="demo-block-toggle flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-brand dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-brand" aria-expanded="true" title="Hide code"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>Hide code</button>
+                        </div>
+                      </div>
+                      <div class="demo-block-code bg-slate-50 px-6 pb-6 pt-4 dark:bg-slate-900/40">
+                        <div class="code-snippet overflow-hidden rounded-xl border border-slate-800 shadow-sm">
+                          <div class="flex items-center justify-between border-b border-white/5 bg-[#1e1e2e] px-4 py-2"><div class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-[#ff5f56]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#27c93f]"></span><span class="ml-2 font-mono text-xs text-slate-400">javascript</span></div><button type="button" class="code-snippet-copy flex items-center gap-1.5 rounded-md border border-white/10 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:bg-white/10"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button></div>
+                          <pre class="scroll-slim overflow-x-auto bg-[#181825] py-3"><code class="block font-mono text-[13px] leading-relaxed text-slate-200" data-code="// Pattern: https://cs-app-form-builder-fe.web.app/tenant/{workspaceId}/form/{formId}/responses
+//
+// Shows a table: Submission #, Submitted At, Response ID, and a View Details button.
+// Displays total submission count at the top.
+
+const responsesUrl = `https://cs-app-form-builder-fe.web.app/tenant/${workspaceId}/form/${formId}/responses`;"><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">1</span><span class="whitespace-pre pr-4">// Pattern: https://cs-app-form-builder-fe.web.app/tenant/{workspaceId}/form/{formId}/responses</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">2</span><span class="whitespace-pre pr-4">//</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">3</span><span class="whitespace-pre pr-4">// Shows a table: Submission #, Submitted At, Response ID, and a View Details button.</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">4</span><span class="whitespace-pre pr-4">// Displays total submission count at the top.</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">5</span><span class="whitespace-pre pr-4"></span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">6</span><span class="whitespace-pre pr-4">const responsesUrl = `https://cs-app-form-builder-fe.web.app/tenant/${workspaceId}/form/${formId}/responses`;</span></span></code></pre>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section id="delete-form" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Delete a form</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
+                    <p>Send a <code class="inline-block max-w-full break-all rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">DELETE</code> request with the form id to permanently remove the form and all of its responses. This cannot be undone.</p>
+                    <div class="demo-block mb-6 overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-card dark:border-slate-700/80 dark:bg-slate-800">
+                      <div class="border-t border-dashed border-slate-200 px-6 pb-4 pt-4 dark:border-slate-700">
+                        <div class="flex items-start justify-between gap-3">
+                          <div><span class="text-sm font-semibold text-ink dark:text-slate-100">Delete a form</span><p class="mt-1 text-sm leading-relaxed text-slate-500 dark:text-slate-400">Permanently deletes the form and all its submissions.</p></div>
+                          <button type="button" class="demo-block-toggle flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-brand dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-brand" aria-expanded="true" title="Hide code"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>Hide code</button>
+                        </div>
+                      </div>
+                      <div class="demo-block-code bg-slate-50 px-6 pb-6 pt-4 dark:bg-slate-900/40">
+                        <div class="code-snippet overflow-hidden rounded-xl border border-slate-800 shadow-sm">
+                          <div class="flex items-center justify-between border-b border-white/5 bg-[#1e1e2e] px-4 py-2"><div class="flex items-center gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-[#ff5f56]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#27c93f]"></span><span class="ml-2 font-mono text-xs text-slate-400">javascript</span></div><button type="button" class="code-snippet-copy flex items-center gap-1.5 rounded-md border border-white/10 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:bg-white/10"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button></div>
+                          <pre class="scroll-slim overflow-x-auto bg-[#181825] py-3"><code class="block font-mono text-[13px] leading-relaxed text-slate-200" data-code="// Replace YOUR_WORKSPACE_ID, YOUR_AUTH_TOKEN, and FORM_ID.
+const API_BASE = 'https://cs.fabbuilder.com/cs-app/form-builder/api/tenant/YOUR_WORKSPACE_ID';
+
+async function deleteForm(formId) {
+  const res = await fetch(`${API_BASE}/form/${formId}`, {
+    method: 'DELETE',
+    headers: { Authorization: 'Bearer YOUR_AUTH_TOKEN' },
+  });
+  if (!res.ok) throw new Error(`Delete failed: ${res.status}`);
+  // Form and all its responses are permanently removed.
+}"><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">1</span><span class="whitespace-pre pr-4">// Replace YOUR_WORKSPACE_ID, YOUR_AUTH_TOKEN, and FORM_ID.</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">2</span><span class="whitespace-pre pr-4">const API_BASE = 'https://cs.fabbuilder.com/cs-app/form-builder/api/tenant/YOUR_WORKSPACE_ID';</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">3</span><span class="whitespace-pre pr-4"></span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">4</span><span class="whitespace-pre pr-4">async function deleteForm(formId) {</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">5</span><span class="whitespace-pre pr-4">  const res = await fetch(`${API_BASE}/form/${formId}`, {</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">6</span><span class="whitespace-pre pr-4">    method: 'DELETE',</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">7</span><span class="whitespace-pre pr-4">    headers: { Authorization: 'Bearer YOUR_AUTH_TOKEN' },</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">8</span><span class="whitespace-pre pr-4">  });</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">9</span><span class="whitespace-pre pr-4">  if (!res.ok) throw new Error(`Delete failed: ${res.status}`);</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">10</span><span class="whitespace-pre pr-4">  // Form and all its responses are permanently removed.</span></span><span class="flex"><span class="w-10 flex-none select-none pr-4 text-right text-slate-600">11</span><span class="whitespace-pre pr-4">}</span></span></code></pre>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section id="ai-prompt" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Integrate using AI</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
+                    <p class="text-sm text-slate-600">Copy this prompt into Cursor, Claude, or GitHub Copilot and your AI assistant will wire up the list, embed, and responses flow for you.</p>
+                    <div id="forms-ai-prompt" class="ai-prompt-block mb-6 overflow-hidden rounded-xl border border-brand/20 bg-gradient-to-b from-brand-tint/70 to-white shadow-card">
+                      <div class="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+                        <div class="flex items-start gap-3">
+                          <div class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-brand text-white"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 5.8L20 9.5l-5.8 1.9L12 17l-1.9-5.8L4 9.5l5.8-1.6L12 2z"/></svg></div>
+                          <div><p class="text-sm font-semibold text-ink dark:text-slate-100">Integrate using AI</p><p class="mt-0.5 text-sm leading-relaxed text-slate-500">Copy this prompt into Cursor, Claude, or GitHub Copilot and let it wire PagePilot into your codebase, step by step.</p></div>
+                        </div>
+                        <button type="button" class="ai-prompt-copy flex shrink-0 items-center gap-1.5 self-start rounded-lg bg-brand px-3.5 py-2 text-sm font-semibold text-white transition-colors hover:bg-brand-dark sm:self-center" data-prompt="You are helping me integrate the Page Pilot Forms microservice into my web app.
+
+GOAL
+1. Fetch the list of live forms for my workspace and render them as cards.
+2. When the user clicks a card, open an iframe pointing at that form's view URL.
+3. Add a &quot;Responses&quot; button that fetches and displays the latest 20 submissions for the selected form.
+
+API
+- Base: https://cs.fabbuilder.com/cs-app/form-builder/api/tenant/YOUR_WORKSPACE_ID
+  (replace YOUR_WORKSPACE_ID with the id from CS app → Page Pilot app → pagepilot.fabbuilder.com/tenant)
+- List forms:        GET  /form
+- Fetch responses:   GET  /form/:id/responses?limit=20&offset=0
+- Delete a form:     DELETE /form/:id
+- Embed URL pattern: https://cs-app-form-builder-fe.web.app/tenant/YOUR_WORKSPACE_ID/form/:id/view
+
+AUTH
+All requests need: Authorization: Bearer YOUR_AUTH_TOKEN
+
+DELIVERABLES (plain HTML/CSS/JavaScript — no framework, no build step)
+1. A function renderFormList(container) that fetches GET /form, filters to status === 'live', and renders a card grid into container. Each card shows name, status badge, and two buttons: &quot;Open&quot; and &quot;Responses&quot;.
+2. A function renderFormEmbed(container, formId) that renders an &lt;iframe src={viewUrl}&gt; at 100% width, 600px height, no border.
+3. A function renderFormResponses(container, formId) that fetches GET /form/:id/responses?limit=20&offset=0 and renders a table with columns: Submission ID, Submitted At, and one column per field in data.
+
+CONSTRAINTS
+- Plain JavaScript with the native fetch API — no extra dependencies.
+- Handle loading and error states.
+- Keep each function self-contained and reusable.">
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy AI prompt
+                        </button>
+                      </div>
+                      <button type="button" class="ai-prompt-toggle flex w-full items-center gap-1.5 border-t border-brand/15 px-5 py-2.5 text-xs font-medium text-brand transition-colors hover:bg-brand-tint" aria-expanded="false"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>Preview prompt</button>
+                      <pre class="ai-prompt-preview hidden border-t border-brand/15 bg-slate-900 px-5 py-4 font-mono text-[12.5px] leading-relaxed text-slate-100">You are helping me integrate the Page Pilot Forms microservice into my web app.
+
+GOAL
+1. Fetch the list of live forms for my workspace and render them as cards.
+2. When the user clicks a card, open an iframe pointing at that form's view URL.
+3. Add a "Responses" button that fetches and displays the latest 20 submissions for the selected form.
+
+API
+- Base: https://cs.fabbuilder.com/cs-app/form-builder/api/tenant/YOUR_WORKSPACE_ID
+  (replace YOUR_WORKSPACE_ID with the id from CS app → Page Pilot app → pagepilot.fabbuilder.com/tenant)
+- List forms:        GET  /form
+- Fetch responses:   GET  /form/:id/responses?limit=20&offset=0
+- Delete a form:     DELETE /form/:id
+- Embed URL pattern: https://cs-app-form-builder-fe.web.app/tenant/YOUR_WORKSPACE_ID/form/:id/view
+
+AUTH
+All requests need: Authorization: Bearer YOUR_AUTH_TOKEN
+
+DELIVERABLES (plain HTML/CSS/JavaScript — no framework, no build step)
+1. A function renderFormList(container) that fetches GET /form, filters to status === 'live', and renders a card grid into container. Each card shows name, status badge, and two buttons: "Open" and "Responses".
+2. A function renderFormEmbed(container, formId) that renders an &lt;iframe src={viewUrl}&gt; at 100% width, 600px height, no border.
+3. A function renderFormResponses(container, formId) that fetches GET /form/:id/responses?limit=20&offset=0 and renders a table with columns: Submission ID, Submitted At, and one column per field in data.
+
+CONSTRAINTS
+- Plain JavaScript with the native fetch API — no extra dependencies.
+- Handle loading and error states.
+- Keep each function self-contained and reusable.</pre>
+                    </div>
+                  </div>
+                </section>
+
+                <section id="api" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">API reference</h2>
+                  <div class="space-y-3 leading-relaxed text-slate-600 dark:text-slate-400">
+                    <h3 class="mb-2 mt-4 text-base font-semibold text-ink">Base URL</h3>
+                    <div class="scroll-slim overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+                      <table class="w-full border-collapse text-sm">
+                        <thead><tr class="bg-slate-50 text-left text-slate-500 dark:bg-slate-800 dark:text-slate-400"><th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold dark:border-slate-700">Property</th><th class="border-b border-slate-200 px-4 py-2.5 font-semibold dark:border-slate-700">Description</th><th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold dark:border-slate-700">Type</th><th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold dark:border-slate-700">Default</th></tr></thead>
+                        <tbody>
+                          <tr class="align-top last:[&>td]:border-b-0"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">Base URL</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">All endpoints are relative to this. Scoped to your workspace id.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">https://cs.fabbuilder.com/cs-app/form-builder/api/tenant/YOUR_WORKSPACE_ID</code></td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><span class="text-slate-400">—</span></td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <h3 class="mb-2 mt-6 text-base font-semibold text-ink dark:text-slate-100">Endpoints</h3>
+                    <div class="scroll-slim overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+                      <table class="w-full border-collapse text-sm">
+                        <thead><tr class="bg-slate-50 text-left text-slate-500 dark:bg-slate-800 dark:text-slate-400"><th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold dark:border-slate-700">Property</th><th class="border-b border-slate-200 px-4 py-2.5 font-semibold dark:border-slate-700">Description</th><th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold dark:border-slate-700">Type</th><th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold dark:border-slate-700">Default</th></tr></thead>
+                        <tbody>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">GET /form</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">List all forms for the workspace.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">.../tenant/YOUR_WORKSPACE_ID/form</code></td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><span class="text-slate-400">—</span></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">GET /form/:id/responses</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">Fetch paginated submissions for a specific form.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">.../tenant/YOUR_WORKSPACE_ID/form/:id/responses</code></td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><span class="text-slate-400">—</span></td></tr>
+                          <tr class="align-top last:[&>td]:border-b-0"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">DELETE /form/:id</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">Permanently delete a form and all its responses.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">.../tenant/YOUR_WORKSPACE_ID/form/:id</code></td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><span class="text-slate-400">—</span></td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <h3 class="mb-2 mt-6 text-base font-semibold text-ink dark:text-slate-100">Form status values</h3>
+                    <div class="scroll-slim overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+                      <table class="w-full border-collapse text-sm">
+                        <thead><tr class="bg-slate-50 text-left text-slate-500 dark:bg-slate-800 dark:text-slate-400"><th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold dark:border-slate-700">Property</th><th class="border-b border-slate-200 px-4 py-2.5 font-semibold dark:border-slate-700">Description</th><th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold dark:border-slate-700">Type</th><th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold dark:border-slate-700">Default</th></tr></thead>
+                        <tbody>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">draft</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">Form is saved but not yet publicly accessible.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string</code></td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><span class="text-slate-400">—</span></td></tr>
+                          <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">live</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">Form is published and accepting responses.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string</code></td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><span class="text-slate-400">—</span></td></tr>
+                          <tr class="align-top last:[&>td]:border-b-0"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand">paused</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">Form is temporarily not accepting new responses.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">string</code></td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><span class="text-slate-400">—</span></td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </section>
+              </article>
+            </div>
+            <aside id="doc-right-rail" class="hidden w-56 shrink-0 xl:block"></aside>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    window.PAGE_DOC_CONFIG = {
+      title: 'Forms',
+      sections: [
+        { id: 'overview', label: 'Overview' },
+        { id: 'create-form', label: 'Create a form' },
+        { id: 'view-form', label: 'View a form' },
+        { id: 'edit-form', label: 'Edit a form' },
+        { id: 'embed', label: 'Embed a form' },
+        { id: 'fetch-forms', label: 'Fetch forms' },
+        { id: 'view-responses', label: 'View responses' },
+        { id: 'delete-form', label: 'Delete a form' },
+        { id: 'ai-prompt', label: 'Integrate using AI' },
+        { id: 'api', label: 'API reference' },
+      ],
+    };
+  </script>
+  <script src="site.js" defer></script>
+</body>
+</html>
