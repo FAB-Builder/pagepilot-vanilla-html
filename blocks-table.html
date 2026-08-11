@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Table Block — PagePilot Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <!-- Favicons (mirrors the React app's set) -->
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" sizes="120x120" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="mask-icon" href="safari-pinned-tab.svg" color="#5bbad5" />
+  <meta name="msapplication-TileColor" content="#da532c" />
+  <meta name="theme-color" content="#ffffff" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem('pp-theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if (theme === 'dark') document.documentElement.classList.add('dark');
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: { DEFAULT: '#5550ff', dark: '#4338ca', tint: '#eef2ff' },
+            canvas: '#fafafa',
+            ink: '#0f172a',
+            muted: '#64748b',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+            mono: ['SFMono-Regular', 'Consolas', 'Menlo', 'monospace'],
+          },
+          boxShadow: {
+            card: '0 1px 2px 0 rgba(15, 23, 42, 0.04), 0 1px 3px 0 rgba(15, 23, 42, 0.06)',
+            soft: '0 4px 16px -4px rgba(15, 23, 42, 0.08)',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="site.css" />
+</head>
+<body class="font-sans">
+  <div class="flex h-screen flex-col overflow-hidden">
+    <header id="site-header" class="z-20 shrink-0 border-b border-slate-200/80 bg-white/80 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/80"></header>
+
+    <div class="flex flex-1 overflow-hidden">
+      <main class="scroll-slim flex-1 overflow-y-auto">
+        <div class="mx-auto max-w-[1700px] px-4 pb-16 pt-8 sm:px-6">
+          <div class="lg:flex lg:gap-6 xl:gap-10">
+            <aside id="doc-left-rail" class="hidden w-56 shrink-0 lg:block xl:w-64"></aside>
+
+            <div class="min-w-0 lg:w-0 lg:flex-1 overflow-x-hidden">
+              <article>
+                <header class="mb-8 border-b border-slate-200 pb-6 dark:border-slate-700">
+                  <h1 class="mt-1 text-3xl font-bold">Table Block</h1>
+                  <p class="mt-3 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+                    A real HTML table with an optional header row. Cells are edited directly on the
+                    canvas; rows, columns, and styling come from the sidebar.
+                  </p>
+                </header>
+
+                <section id="overview" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Overview</h2>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    A new Table starts as a 3×3 grid with the first row set as a header. Cell contents are
+                    stored as a flat array, which is why resizing the table preserves the text that still
+                    fits inside the new shape.
+                  </p>
+                </section>
+
+                <section id="editing" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Editing cells</h2>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">Two canvas interactions drive most table editing:</p>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">click</code>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Click any cell</strong> to edit its text in place.</div>
+                  </div>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">right-click</code>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Right-click a cell</strong> for a context menu to insert or delete rows and columns at that position, or delete the whole table.</div>
+                  </div>
+                  <div class="my-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-slate-600 dark:border-emerald-900 dark:bg-emerald-950/20 dark:text-slate-400">
+                    <strong class="text-ink dark:text-slate-100">Resizing keeps what fits.</strong>
+                    Changing the row or column count doesn't clear the table. Content that still falls
+                    inside the new grid is preserved, and newly created positions come in blank — so
+                    trimming a column and adding it back loses only that column's text.
+                  </div>
+                </section>
+
+                <section id="structure" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Structure</h2>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">number (1–50)</code>
+                      <span class="text-slate-400 dark:text-slate-500">default: <code class="font-mono">3</code></span>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Rows</strong></div>
+                  </div>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">number (1–20)</code>
+                      <span class="text-slate-400 dark:text-slate-500">default: <code class="font-mono">3</code></span>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Columns</strong></div>
+                  </div>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">boolean</code>
+                      <span class="text-slate-400 dark:text-slate-500">default: <code class="font-mono">true</code></span>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">First row as header</strong> — renders the first row as header cells, which pick up the header background and header text color below.</div>
+                  </div>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">percent (1–100)</code>
+                      <span class="text-slate-400 dark:text-slate-500">default: <code class="font-mono">100%</code></span>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Width</strong> — the table's width as a percentage of its container. Stored as a CSS length string (e.g. <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">"100%"</code>).</div>
+                  </div>
+                  <div class="my-4 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400">
+                    <strong class="text-ink dark:text-slate-100">Structure is shared across devices.</strong>
+                    Rows, columns, the header toggle, cell contents, and width always write to the base
+                    block regardless of which device tab is active — a table can't have a different number
+                    of columns per device. The whole Structure section is hidden on Tablet/Mobile.
+                  </div>
+                </section>
+
+                <section id="appearance" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Appearance</h2>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">per-side spacing</code>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Padding</strong> and <strong class="text-ink dark:text-slate-100">Margin</strong> — around the table as a whole.</div>
+                  </div>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">number (0–60)</code>
+                      <span class="text-slate-400 dark:text-slate-500">default: <code class="font-mono">8</code></span>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Cell padding</strong> — space inside every cell, in px.</div>
+                  </div>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">number (0–10)</code>
+                      <span class="text-slate-400 dark:text-slate-500">default: <code class="font-mono">2</code></span>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Border width</strong> — in px.</div>
+                  </div>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">solid color</code>
+                      <span class="text-slate-400 dark:text-slate-500">default: <code class="font-mono">#e5e7eb</code></span>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Border color</strong> — solid only; gradients aren't accepted here.</div>
+                  </div>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">color | null</code>
+                      <span class="text-slate-400 dark:text-slate-500">default: <code class="font-mono">#f3f4f6</code></span>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Header background</strong></div>
+                  </div>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">color | null</code>
+                      <span class="text-slate-400 dark:text-slate-500">default: <code class="font-mono">#111827</code></span>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Header text color</strong></div>
+                  </div>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">font stack</code>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Font family</strong></div>
+                  </div>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">number (8–48)</code>
+                      <span class="text-slate-400 dark:text-slate-500">default: <code class="font-mono">14</code></span>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Font size</strong> — in px.</div>
+                  </div>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">color | null</code>
+                      <span class="text-slate-400 dark:text-slate-500">default: <code class="font-mono">#262626</code></span>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Text color</strong></div>
+                  </div>
+                </section>
+
+                <section id="alignment" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Alignment</h2>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    Two separate controls that are easy to mix up: one moves the <em>table</em>, the other
+                    moves <em>text inside the header row</em>.
+                  </p>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">'left' | 'center' | 'right'</code>
+                      <span class="text-slate-400 dark:text-slate-500">default: <code class="font-mono">left</code></span>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Table alignment</strong> — positions the whole table within its container.</div>
+                  </div>
+                  <div class="my-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-slate-600 dark:border-amber-900/40 dark:bg-amber-950/20 dark:text-slate-400">
+                    <strong class="text-ink dark:text-slate-100">Only does something when Width is under 100%.</strong>
+                    A full-width table already fills its container, so there's nowhere to move it. Drop
+                    <strong>Width</strong> below <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">100%</code> first, then this control takes effect —
+                    the sidebar shows the same reminder as a tooltip.
+                  </div>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">'left' | 'center' | 'right'</code>
+                      <span class="text-slate-400 dark:text-slate-500">default: <code class="font-mono">left</code></span>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Header alignment</strong> — aligns text in the header row only. Body cells and the caption keep their own default alignment and aren't affected.</div>
+                  </div>
+                  <div class="my-4 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400">
+                    <strong class="text-ink dark:text-slate-100">Header row must be on.</strong>
+                    Header alignment applies to header cells, so it has no visible effect unless
+                    <strong>First row as header</strong> is enabled.
+                  </div>
+                </section>
+
+                <section id="responsive" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Per-device behaviour</h2>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    Padding, margin, border color, header colors, font family, font size, text color, and
+                    both alignment controls can differ per device. Each device falls back to
+                    <strong>Desktop</strong> when unset; Tablet and Mobile are independent.
+                  </p>
+                  <div class="my-4 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400">
+                    <strong class="text-ink dark:text-slate-100">Not per-device.</strong>
+                    The whole Structure section — rows, columns, header toggle, width — plus
+                    <strong>cell padding</strong> and <strong>border width</strong> are shared across
+                    devices and hidden on the Tablet/Mobile tabs.
+                  </div>
+                </section>
+              </article>
+            </div>
+
+            <aside id="doc-right-rail" class="hidden w-64 shrink-0 xl:block"></aside>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    window.PAGE_DOC_CONFIG = {
+      title: 'Table',
+
+      subModules: [
+        // Text/Content
+        { to: 'blocks-heading.html', label: 'Heading' },
+        { to: 'blocks-text.html', label: 'Text' },
+        { to: 'blocks-list.html', label: 'List' },
+        { to: 'blocks-table.html', label: 'Table' },
+        { to: 'blocks-markdown.html', label: 'Markdown' },
+        { to: 'blocks-quill.html', label: 'Quill Editor' },
+        // Actions/Controls
+        { to: 'blocks-button.html', label: 'Button' },
+        { to: 'blocks-button-group.html', label: 'Button Group' },
+        { to: 'blocks-accordion.html', label: 'Accordion' },
+        { to: 'blocks-tabs.html', label: 'Tabs' },
+        { to: 'blocks-stepper.html', label: 'Stepper' },
+        // Media
+        { to: 'blocks-image.html', label: 'Image' },
+        { to: 'blocks-logo.html', label: 'Logo' },
+        { to: 'blocks-video.html', label: 'Video' },
+        { to: 'blocks-avatar.html', label: 'Avatar' },
+        // Layout/Structure
+        { to: 'blocks-container.html', label: 'Container' },
+        { to: 'blocks-columns.html', label: 'Columns' },
+        { to: 'blocks-flex-columns.html', label: 'Flex Columns' },
+        { to: 'blocks-grid.html', label: 'Grid' },
+        { to: 'blocks-carousel.html', label: 'Carousel' },
+        { to: 'blocks-pagination.html', label: 'Pagination' },
+        { to: 'blocks-marquee.html', label: 'Marquee' },
+        { to: 'blocks-breadcrumb.html', label: 'Breadcrumb' },
+        { to: 'blocks-divider.html', label: 'Divider' },
+        { to: 'blocks-spacer.html', label: 'Spacer' },
+        { to: 'blocks-html.html', label: 'HTML' },
+        // Embeds/Integrations
+        { to: 'blocks-menu.html', label: 'Menu' },
+        { to: 'blocks-forms-picker.html', label: 'Forms' },
+        { to: 'blocks-demo-picker.html', label: 'Demo' },
+        { to: 'blocks-app-banner-picker.html', label: 'App Banner' },
+        { to: 'blocks-calendly.html', label: 'Calendly' },
+        { to: 'blocks-timer.html', label: 'Timer' },
+        { to: 'blocks-iframe.html', label: 'Iframe' },
+        // Support/Utility
+        { to: 'blocks-progress.html', label: 'Progress' },
+        { to: 'blocks-rating.html', label: 'Rating' },
+        { to: 'blocks-accessibility-tools.html', label: 'Accessibility Tools' },
+        { to: 'blocks-skip-link.html', label: 'Skip Link' },
+      ],
+      subModulesLabel: 'Blocks',
+      sections: [
+        { id: 'overview', label: 'Overview' },
+        { id: 'editing', label: 'Editing cells' },
+        { id: 'structure', label: 'Structure' },
+        { id: 'appearance', label: 'Appearance' },
+        { id: 'alignment', label: 'Alignment' },
+        { id: 'responsive', label: 'Per-device behaviour' },
+      ],
+    };
+  </script>
+  <script src="site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>App Banner Block — PagePilot Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <!-- Favicons (mirrors the React app's set) -->
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" sizes="120x120" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="mask-icon" href="safari-pinned-tab.svg" color="#5bbad5" />
+  <meta name="msapplication-TileColor" content="#da532c" />
+  <meta name="theme-color" content="#ffffff" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem('pp-theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if (theme === 'dark') document.documentElement.classList.add('dark');
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: { DEFAULT: '#5550ff', dark: '#4338ca', tint: '#eef2ff' },
+            canvas: '#fafafa',
+            ink: '#0f172a',
+            muted: '#64748b',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+            mono: ['SFMono-Regular', 'Consolas', 'Menlo', 'monospace'],
+          },
+          boxShadow: {
+            card: '0 1px 2px 0 rgba(15, 23, 42, 0.04), 0 1px 3px 0 rgba(15, 23, 42, 0.06)',
+            soft: '0 4px 16px -4px rgba(15, 23, 42, 0.08)',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="site.css" />
+</head>
+<body class="font-sans">
+  <div class="flex h-screen flex-col overflow-hidden">
+    <header id="site-header" class="z-20 shrink-0 border-b border-slate-200/80 bg-white/80 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/80"></header>
+
+    <div class="flex flex-1 overflow-hidden">
+      <main class="scroll-slim flex-1 overflow-y-auto">
+        <div class="mx-auto max-w-[1700px] px-4 pb-16 pt-8 sm:px-6">
+          <div class="lg:flex lg:gap-6 xl:gap-10">
+            <aside id="doc-left-rail" class="hidden w-56 shrink-0 lg:block xl:w-64"></aside>
+
+            <div class="min-w-0 lg:w-0 lg:flex-1 overflow-x-hidden">
+              <article>
+                <header class="mb-8 border-b border-slate-200 pb-6 dark:border-slate-700">
+                  <h1 class="mt-1 text-3xl font-bold">App Banner Block</h1>
+                  <p class="mt-3 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+                    Places an announcement banner you've built in the App Banner module directly into a
+                    page's layout.
+                  </p>
+                </header>
+
+                <section id="overview" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Overview</h2>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    Banners are designed in the <strong>App Banner</strong> module — announcements,
+                    promotions, and notices. This block embeds one at a specific point in a page.
+                  </p>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    You'll find it under <strong>Embeds/Integrations</strong> in the Add Block menu.
+                  </p>
+                </section>
+
+                <section id="picking" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Picking a banner</h2>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">string</code>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Banner</strong> — chosen from a dropdown of the banners in your workspace. The block stores the banner's id and name, plus a copy of its content document for rendering.</div>
+                  </div>
+                  <div class="my-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-slate-600 dark:border-emerald-900 dark:bg-emerald-950/20 dark:text-slate-400">
+                    <strong class="text-ink dark:text-slate-100">Design the banner first.</strong>
+                    The picker lists banners that already exist. Build yours in the App Banner module, then
+                    come back and select it here.
+                  </div>
+                </section>
+
+                <section id="inline-vs-sdk" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Inline vs SDK banners</h2>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    There are two ways to get a banner in front of visitors, and they suit different jobs:
+                  </p>
+                  <ul class="my-3 space-y-4 text-sm text-slate-600 dark:text-slate-400">
+                    <li class="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/60">
+                      <p class="font-semibold text-ink dark:text-slate-100">This block — inline, on one page</p>
+                      <p class="mt-1">
+                        The banner is part of the page's content, in the exact position you place it. It
+                        appears on that page only, and only for visitors who reach it. Good for a promotion
+                        that belongs to a specific landing page.
+                      </p>
+                    </li>
+                    <li class="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/60">
+                      <p class="font-semibold text-ink dark:text-slate-100">The SDK — app-wide, by identifier</p>
+                      <p class="mt-1">
+                        <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">renderAppBanner(identifier)</code> injects a banner into your application at
+                        runtime — floating, modal, or carousel — across whatever pages you call it on.
+                        Good for site-wide notices. See the <strong>App Banner</strong> module for that
+                        approach.
+                      </p>
+                    </li>
+                  </ul>
+                  <div class="my-4 rounded-xl border border-indigo-200 bg-indigo-50 p-4 text-sm text-slate-600 dark:border-indigo-900 dark:bg-indigo-950/20 dark:text-slate-400">
+                    <strong class="text-ink dark:text-slate-100">Same banners, two delivery routes.</strong>
+                    Both draw from the same set of banners. Choosing between them is about <em>where</em>
+                    the banner should appear, not about how it's designed.
+                  </div>
+                </section>
+
+                <section id="spacing" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Spacing</h2>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">per-side spacing</code>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Padding</strong> — inside the block, around the banner.</div>
+                  </div>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">per-side spacing</code>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Margin</strong> — outside the block, separating it from surrounding content.</div>
+                  </div>
+                  <div class="my-4 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400">
+                    <strong class="text-ink dark:text-slate-100">Appearance comes from the banner itself.</strong>
+                    Colors, typography, and layout are part of the banner's own design in the App Banner
+                    module. This block controls placement and spacing only — so one banner looks consistent
+                    everywhere it's used.
+                  </div>
+                </section>
+
+                <section id="responsive" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Per-device behaviour</h2>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    Padding and margin are stored on the block and can be adjusted to suit each device's
+                    layout.
+                  </p>
+                  <div class="my-4 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400">
+                    <strong class="text-ink dark:text-slate-100">Not per-device.</strong>
+                    The selected banner is shared across devices — as is its design, which is governed by
+                    the banner itself rather than this block.
+                  </div>
+                </section>
+              </article>
+            </div>
+
+            <aside id="doc-right-rail" class="hidden w-64 shrink-0 xl:block"></aside>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    window.PAGE_DOC_CONFIG = {
+      title: 'App Banner',
+
+      subModules: [
+        // Text/Content
+        { to: 'blocks-heading.html', label: 'Heading' },
+        { to: 'blocks-text.html', label: 'Text' },
+        { to: 'blocks-list.html', label: 'List' },
+        { to: 'blocks-table.html', label: 'Table' },
+        { to: 'blocks-markdown.html', label: 'Markdown' },
+        { to: 'blocks-quill.html', label: 'Quill Editor' },
+        // Actions/Controls
+        { to: 'blocks-button.html', label: 'Button' },
+        { to: 'blocks-button-group.html', label: 'Button Group' },
+        { to: 'blocks-accordion.html', label: 'Accordion' },
+        { to: 'blocks-tabs.html', label: 'Tabs' },
+        { to: 'blocks-stepper.html', label: 'Stepper' },
+        // Media
+        { to: 'blocks-image.html', label: 'Image' },
+        { to: 'blocks-logo.html', label: 'Logo' },
+        { to: 'blocks-video.html', label: 'Video' },
+        { to: 'blocks-avatar.html', label: 'Avatar' },
+        // Layout/Structure
+        { to: 'blocks-container.html', label: 'Container' },
+        { to: 'blocks-columns.html', label: 'Columns' },
+        { to: 'blocks-flex-columns.html', label: 'Flex Columns' },
+        { to: 'blocks-grid.html', label: 'Grid' },
+        { to: 'blocks-carousel.html', label: 'Carousel' },
+        { to: 'blocks-pagination.html', label: 'Pagination' },
+        { to: 'blocks-marquee.html', label: 'Marquee' },
+        { to: 'blocks-breadcrumb.html', label: 'Breadcrumb' },
+        { to: 'blocks-divider.html', label: 'Divider' },
+        { to: 'blocks-spacer.html', label: 'Spacer' },
+        { to: 'blocks-html.html', label: 'HTML' },
+        // Embeds/Integrations
+        { to: 'blocks-menu.html', label: 'Menu' },
+        { to: 'blocks-forms-picker.html', label: 'Forms' },
+        { to: 'blocks-demo-picker.html', label: 'Demo' },
+        { to: 'blocks-app-banner-picker.html', label: 'App Banner' },
+        { to: 'blocks-calendly.html', label: 'Calendly' },
+        { to: 'blocks-timer.html', label: 'Timer' },
+        { to: 'blocks-iframe.html', label: 'Iframe' },
+        // Support/Utility
+        { to: 'blocks-progress.html', label: 'Progress' },
+        { to: 'blocks-rating.html', label: 'Rating' },
+        { to: 'blocks-accessibility-tools.html', label: 'Accessibility Tools' },
+        { to: 'blocks-skip-link.html', label: 'Skip Link' },
+      ],
+      subModulesLabel: 'Blocks',
+      sections: [
+        { id: 'overview', label: 'Overview' },
+        { id: 'picking', label: 'Picking a banner' },
+        { id: 'inline-vs-sdk', label: 'Inline vs SDK banners' },
+        { id: 'spacing', label: 'Spacing' },
+        { id: 'responsive', label: 'Per-device behaviour' },
+      ],
+    };
+  </script>
+  <script src="site.js" defer></script>
+</body>
+</html>
