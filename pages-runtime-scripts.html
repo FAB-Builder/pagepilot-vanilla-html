@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Runtime Scripts &amp; Animations — PagePilot Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <!-- Favicons (mirrors the React app's set) -->
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" sizes="120x120" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="mask-icon" href="safari-pinned-tab.svg" color="#5bbad5" />
+  <meta name="msapplication-TileColor" content="#da532c" />
+  <meta name="theme-color" content="#ffffff" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem('pp-theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if (theme === 'dark') document.documentElement.classList.add('dark');
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: { DEFAULT: '#5550ff', dark: '#4338ca', tint: '#eef2ff' },
+            canvas: '#fafafa',
+            ink: '#0f172a',
+            muted: '#64748b',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+            mono: ['SFMono-Regular', 'Consolas', 'Menlo', 'monospace'],
+          },
+          boxShadow: {
+            card: '0 1px 2px 0 rgba(15, 23, 42, 0.04), 0 1px 3px 0 rgba(15, 23, 42, 0.06)',
+            soft: '0 4px 16px -4px rgba(15, 23, 42, 0.08)',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="site.css" />
+</head>
+<body class="font-sans">
+  <div class="flex h-screen flex-col overflow-hidden">
+    <header id="site-header" class="z-20 shrink-0 border-b border-slate-200/80 bg-white/80 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/80"></header>
+
+    <div class="flex flex-1 overflow-hidden">
+      <main class="scroll-slim flex-1 overflow-y-auto">
+        <div class="mx-auto max-w-[1700px] px-4 pb-16 pt-8 sm:px-6">
+          <div class="lg:flex lg:gap-6 xl:gap-10">
+            <aside id="doc-left-rail" class="hidden w-56 shrink-0 lg:block xl:w-64"></aside>
+
+            <div class="min-w-0 lg:w-0 lg:flex-1 overflow-x-hidden">
+              <article>
+                <header class="mb-8 border-b border-slate-200 pb-6 dark:border-slate-700">
+                  <h1 class="mt-1 text-3xl font-bold">Runtime Scripts &amp; Animations</h1>
+                  <p class="mt-3 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+                    Tabs, carousels, pagination, timers and animations need JavaScript to actually do
+                    something once published. Page Pilot hosts one small script per feature — this page
+                    covers when they're needed, how to include them, and what to do when your app injects
+                    the HTML itself.
+                  </p>
+                  <div class="mt-5 rounded-xl border border-indigo-200 bg-indigo-50 p-5 dark:border-indigo-900 dark:bg-indigo-950/20">
+                    <p class="text-sm font-semibold text-ink dark:text-slate-100">Applies to everything you publish</p>
+                    <p class="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                      Not just Pages. The same blocks — and therefore the same scripts — are available
+                      inside <strong>Tours</strong>, <strong>Tooltips</strong>,
+                      <strong>App Banners</strong>, <strong>Demos</strong> and <strong>FAQs</strong>. Every
+                      one of those has the same <strong>Scripts &amp; Styles</strong> tab in its publish
+                      dialog.
+                    </p>
+                  </div>
+                </header>
+
+                <section id="overview" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Why scripts are needed</h2>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    Everything Page Pilot publishes — a page, a tour step, a tooltip, an app banner, a demo
+                    — is <strong>static HTML</strong>. Most blocks need nothing more than that: text,
+                    images, layout and even per-device styling are all handled by markup and CSS.
+                  </p>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    But some blocks are interactive. A carousel has to respond to a click on the arrow. A
+                    tab has to swap panels. Those behaviours can't be expressed in CSS, so Page Pilot ships
+                    a small script for each one, hosted at:
+                  </p>
+                  <div class="my-3 rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                    https://pagepilot.fabbuilder.com/scripts/
+                  </div>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    Each script is independent and only touches its own blocks — it finds them by data
+                    attributes in the markup. Include only the ones your page actually uses.
+                  </p>
+                  <div class="my-4 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400">
+                    <strong class="text-ink dark:text-slate-100">Blocks degrade rather than break.</strong>
+                    Without its script a carousel still shows its first slide and a tab still shows its
+                    first panel — you get a static version of the block, not an empty gap or an error.
+                  </div>
+                </section>
+
+                <section id="which" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Which block needs which script</h2>
+                  <div class="scroll-slim overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+                    <table class="w-full border-collapse text-sm">
+                      <thead>
+                        <tr class="bg-slate-50 text-left text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                          <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold dark:border-slate-700">Script</th>
+                          <th class="border-b border-slate-200 px-4 py-2.5 font-semibold dark:border-slate-700">Description</th>
+                          <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold dark:border-slate-700">Block</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">pagePilotTabs.js</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">Tabs block — panel switching, keyboard navigation, and smooth scroll-to-section for tabs set to "Scroll to selected section".</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800">Tabs</td></tr>
+                        <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">pagePilotCarousel.js</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">Carousel block — arrows, dots, autoplay and touch swipe.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800">Carousel</td></tr>
+                        <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">pagePilotPagination.js</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">Pagination block — page numbers, prev/next, and URL sync (?page=2) for deep links.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800">Pagination</td></tr>
+                        <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">pagePilotTimer.js</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">Timer block — makes the countdown actually tick. Without it the timer renders the time remaining as at page load and stays there.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800">Timer</td></tr>
+                        <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">pagePilotAnimation.js</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">Any animated block — entrance and scroll animations on Image, Container, Button, Avatar, Logo, Heading and Text.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800">Animations</td></tr>
+                        <tr class="align-top last:[&amp;>td]:border-b-0"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">pagePilotDemoScale.js</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">Demo block — scales the embedded demo to fit its container.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800">Demo</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="my-4 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400">
+                    <strong class="text-ink dark:text-slate-100">Accessibility Tools is the exception.</strong>
+                    That block bundles its own JavaScript inline with its markup, so it needs no separate
+                    script and no publish option.
+                  </div>
+                </section>
+
+                <section id="enabling" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Turning them on</h2>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    Open the <strong>Publish</strong> dialog and switch to the
+                    <strong>Scripts &amp; Styles</strong> tab. Page Pilot scans the content and lists a
+                    checkbox only for the scripts it actually needs — content with no carousel never shows
+                    the carousel option.
+                  </p>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    Each row shows the script's URL with a copy button. Leave the boxes ticked and the
+                    script tags go into the published HTML for you.
+                  </p>
+                  <div class="my-4 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400">
+                    <strong class="text-ink dark:text-slate-100">Same tab wherever you publish.</strong>
+                    Pages, Tours, Tooltips, App Banners, Demos and FAQs all share this behaviour — if the
+                    content contains an interactive block, the matching option appears. A tour step with a
+                    carousel in it needs the carousel script exactly as a page would.
+                  </div>
+                  <div class="my-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-slate-600 dark:border-amber-900/40 dark:bg-amber-950/20 dark:text-slate-400">
+                    <strong class="text-ink dark:text-slate-100">Ticking the box is not always enough.</strong>
+                    If your application renders the page by injecting raw HTML, those injected
+                    <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">&lt;script&gt;</code> tags will not run — see the next section. This is the
+                    single most common reason a carousel "doesn't work" on a live site.
+                  </div>
+                </section>
+
+                <section id="embedding" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Loading them yourself</h2>
+
+                  <p class="mt-6 mb-2 font-semibold text-ink dark:text-slate-100">The problem</p>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    Browsers deliberately ignore <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">&lt;script&gt;</code> tags inserted through
+                    <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">innerHTML</code>. If you fetch a page's HTML and render it with
+                    <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">dangerouslySetInnerHTML</code> — the normal pattern when embedding Page Pilot
+                    content in your own app — the markup appears but the script never executes.
+                  </p>
+                  <div class="mb-4 code-snippet overflow-hidden rounded-xl border border-slate-800 shadow-sm">
+                    <div class="flex items-center justify-between border-b border-white/5 bg-[#1e1e2e] px-4 py-2">
+                      <div class="flex items-center gap-1.5">
+                        <span class="h-2.5 w-2.5 rounded-full bg-[#ff5f56]"></span>
+                        <span class="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]"></span>
+                        <span class="h-2.5 w-2.5 rounded-full bg-[#27c93f]"></span>
+                        <span class="ml-2 font-mono text-xs text-slate-400">the gotcha</span>
+                      </div>
+                      <button type="button" class="code-snippet-copy flex items-center gap-1.5 rounded-md border border-white/10 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:bg-white/10"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+                    </div>
+                    <pre class="scroll-slim overflow-x-auto bg-[#181825] py-3"><code class="block font-mono text-[13px] leading-relaxed text-slate-200" data-code="// Injecting page HTML this way is fine — but any &lt;script&gt; tag INSIDE&#10;// that HTML will not run. The browser ignores scripts inserted via&#10;// innerHTML, by design. So &quot;Inject script&quot; alone is not enough here.&#10;&lt;div dangerouslySetInnerHTML={{ __html: pageInfo.content }} /&gt;&#10;&#10;// THE FIX — keep the markup injection exactly as it is, and load the&#10;// script yourself from your app shell (see the React / Next.js examples).&#10;// It finds the markup by data attributes, so order does not matter.">// Injecting page HTML this way is fine — but any &lt;script&gt; tag INSIDE
+// that HTML will not run. The browser ignores scripts inserted via
+// innerHTML, by design. So "Inject script" alone is not enough here.
+&lt;div dangerouslySetInnerHTML={{ __html: pageInfo.content }} /&gt;
+
+// THE FIX — keep the markup injection exactly as it is, and load the
+// script yourself from your app shell (see the React / Next.js examples).
+// It finds the markup by data attributes, so order does not matter.</code></pre>
+                  </div>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    The fix is simple: keep injecting the HTML exactly as you do now, and load the script
+                    once from your own app shell instead.
+                  </p>
+
+                  <div class="my-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-slate-600 dark:border-amber-900/40 dark:bg-amber-950/20 dark:text-slate-400">
+                    <strong class="text-ink dark:text-slate-100">This affects SDK-rendered content too.</strong>
+                    Tours, tooltips and app banners are injected into your app by AHDjs at runtime, which
+                    means their markup also arrives through the DOM rather than a page load. If a tour step
+                    contains a carousel or an animated block, load that script from your app shell — the
+                    same fix, for the same reason.
+                  </div>
+
+                  <p class="mt-6 mb-2 font-semibold text-ink dark:text-slate-100">Plain HTML</p>
+                  <div class="mb-4 code-snippet overflow-hidden rounded-xl border border-slate-800 shadow-sm">
+                    <div class="flex items-center justify-between border-b border-white/5 bg-[#1e1e2e] px-4 py-2">
+                      <div class="flex items-center gap-1.5">
+                        <span class="h-2.5 w-2.5 rounded-full bg-[#ff5f56]"></span>
+                        <span class="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]"></span>
+                        <span class="h-2.5 w-2.5 rounded-full bg-[#27c93f]"></span>
+                        <span class="ml-2 font-mono text-xs text-slate-400">index.html</span>
+                      </div>
+                      <button type="button" class="code-snippet-copy flex items-center gap-1.5 rounded-md border border-white/10 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:bg-white/10"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+                    </div>
+                    <pre class="scroll-slim overflow-x-auto bg-[#181825] py-3"><code class="block font-mono text-[13px] leading-relaxed text-slate-200" data-code="&lt;!-- Only include the ones your page actually uses. --&gt;&#10;&lt;script src=&quot;https://pagepilot.fabbuilder.com/scripts/pagePilotTabs.js&quot; defer&gt;&lt;/script&gt;&#10;&lt;script src=&quot;https://pagepilot.fabbuilder.com/scripts/pagePilotCarousel.js&quot; defer&gt;&lt;/script&gt;&#10;&lt;script src=&quot;https://pagepilot.fabbuilder.com/scripts/pagePilotPagination.js&quot; defer&gt;&lt;/script&gt;&#10;&lt;script src=&quot;https://pagepilot.fabbuilder.com/scripts/pagePilotTimer.js&quot; defer&gt;&lt;/script&gt;&#10;&lt;script src=&quot;https://pagepilot.fabbuilder.com/scripts/pagePilotAnimation.js&quot; defer&gt;&lt;/script&gt;&#10;&lt;script src=&quot;https://pagepilot.fabbuilder.com/scripts/pagePilotDemoScale.js&quot; defer&gt;&lt;/script&gt;">&lt;!-- Only include the ones your page actually uses. --&gt;
+&lt;script src="https://pagepilot.fabbuilder.com/scripts/pagePilotTabs.js" defer&gt;&lt;/script&gt;
+&lt;script src="https://pagepilot.fabbuilder.com/scripts/pagePilotCarousel.js" defer&gt;&lt;/script&gt;
+&lt;script src="https://pagepilot.fabbuilder.com/scripts/pagePilotPagination.js" defer&gt;&lt;/script&gt;
+&lt;script src="https://pagepilot.fabbuilder.com/scripts/pagePilotTimer.js" defer&gt;&lt;/script&gt;
+&lt;script src="https://pagepilot.fabbuilder.com/scripts/pagePilotAnimation.js" defer&gt;&lt;/script&gt;
+&lt;script src="https://pagepilot.fabbuilder.com/scripts/pagePilotDemoScale.js" defer&gt;&lt;/script&gt;</code></pre>
+                  </div>
+
+                  <p class="mt-6 mb-2 font-semibold text-ink dark:text-slate-100">Next.js</p>
+                  <div class="mb-4 code-snippet overflow-hidden rounded-xl border border-slate-800 shadow-sm">
+                    <div class="flex items-center justify-between border-b border-white/5 bg-[#1e1e2e] px-4 py-2">
+                      <div class="flex items-center gap-1.5">
+                        <span class="h-2.5 w-2.5 rounded-full bg-[#ff5f56]"></span>
+                        <span class="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]"></span>
+                        <span class="h-2.5 w-2.5 rounded-full bg-[#27c93f]"></span>
+                        <span class="ml-2 font-mono text-xs text-slate-400">app/layout.tsx</span>
+                      </div>
+                      <button type="button" class="code-snippet-copy flex items-center gap-1.5 rounded-md border border-white/10 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:bg-white/10"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+                    </div>
+                    <pre class="scroll-slim overflow-x-auto bg-[#181825] py-3"><code class="block font-mono text-[13px] leading-relaxed text-slate-200" data-code="// app/layout.tsx — App Router&#10;import Script from 'next/script';&#10;&#10;export default function RootLayout({ children }: { children: React.ReactNode }) {&#10;  return (&#10;    &lt;html lang=&quot;en&quot;&gt;&#10;      &lt;body&gt;&#10;        {children}&#10;&#10;        {/* strategy=&quot;afterInteractive&quot; runs the script once the page is&#10;            interactive — early enough that a visitor rarely sees a static&#10;            carousel, late enough that it never blocks first paint. */}&#10;        &lt;Script&#10;          src=&quot;https://pagepilot.fabbuilder.com/scripts/pagePilotCarousel.js&quot;&#10;          strategy=&quot;afterInteractive&quot;&#10;        /&gt;&#10;        &lt;Script&#10;          src=&quot;https://pagepilot.fabbuilder.com/scripts/pagePilotAnimation.js&quot;&#10;          strategy=&quot;afterInteractive&quot;&#10;        /&gt;&#10;      &lt;/body&gt;&#10;    &lt;/html&gt;&#10;  );&#10;}">// app/layout.tsx — App Router
+import Script from 'next/script';
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    &lt;html lang="en"&gt;
+      &lt;body&gt;
+        {children}
+
+        {/* strategy="afterInteractive" runs the script once the page is
+            interactive — early enough that a visitor rarely sees a static
+            carousel, late enough that it never blocks first paint. */}
+        &lt;Script
+          src="https://pagepilot.fabbuilder.com/scripts/pagePilotCarousel.js"
+          strategy="afterInteractive"
+        /&gt;
+        &lt;Script
+          src="https://pagepilot.fabbuilder.com/scripts/pagePilotAnimation.js"
+          strategy="afterInteractive"
+        /&gt;
+      &lt;/body&gt;
+    &lt;/html&gt;
+  );
+}</code></pre>
+                  </div>
+
+                  <p class="mt-6 mb-2 font-semibold text-ink dark:text-slate-100">React (Vite, CRA, any SPA)</p>
+                  <div class="mb-4 code-snippet overflow-hidden rounded-xl border border-slate-800 shadow-sm">
+                    <div class="flex items-center justify-between border-b border-white/5 bg-[#1e1e2e] px-4 py-2">
+                      <div class="flex items-center gap-1.5">
+                        <span class="h-2.5 w-2.5 rounded-full bg-[#ff5f56]"></span>
+                        <span class="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]"></span>
+                        <span class="h-2.5 w-2.5 rounded-full bg-[#27c93f]"></span>
+                        <span class="ml-2 font-mono text-xs text-slate-400">App.tsx</span>
+                      </div>
+                      <button type="button" class="code-snippet-copy flex items-center gap-1.5 rounded-md border border-white/10 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:bg-white/10"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+                    </div>
+                    <pre class="scroll-slim overflow-x-auto bg-[#181825] py-3"><code class="block font-mono text-[13px] leading-relaxed text-slate-200" data-code="// A plain React app that injects page HTML itself.&#10;// Load each script once, at app level — not per page render.&#10;import { useEffect } from 'react';&#10;&#10;const SCRIPTS = [&#10;  'https://pagepilot.fabbuilder.com/scripts/pagePilotTabs.js',&#10;  'https://pagepilot.fabbuilder.com/scripts/pagePilotAnimation.js',&#10;];&#10;&#10;function usePagePilotScripts() {&#10;  useEffect(() =&gt; {&#10;    SCRIPTS.forEach((src) =&gt; {&#10;      // Guard against double-injection on re-mount / fast refresh.&#10;      if (document.querySelector(`script[src=&quot;${src}&quot;]`)) return;&#10;&#10;      const el = document.createElement('script');&#10;      el.src = src;&#10;      el.defer = true;&#10;      document.body.appendChild(el);&#10;    });&#10;  }, []);&#10;}&#10;&#10;export default function App() {&#10;  usePagePilotScripts();&#10;  return &lt;YourRoutes /&gt;;&#10;}">// A plain React app that injects page HTML itself.
+// Load each script once, at app level — not per page render.
+import { useEffect } from 'react';
+
+const SCRIPTS = [
+  'https://pagepilot.fabbuilder.com/scripts/pagePilotTabs.js',
+  'https://pagepilot.fabbuilder.com/scripts/pagePilotAnimation.js',
+];
+
+function usePagePilotScripts() {
+  useEffect(() =&gt; {
+    SCRIPTS.forEach((src) =&gt; {
+      // Guard against double-injection on re-mount / fast refresh.
+      if (document.querySelector(`script[src="${src}"]`)) return;
+
+      const el = document.createElement('script');
+      el.src = src;
+      el.defer = true;
+      document.body.appendChild(el);
+    });
+  }, []);
+}
+
+export default function App() {
+  usePagePilotScripts();
+  return &lt;YourRoutes /&gt;;
+}</code></pre>
+                  </div>
+                  <div class="my-4 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400">
+                    <strong class="text-ink dark:text-slate-100">Load once, at app level.</strong>
+                    Don't load these inside a component that mounts per page — you'd add a duplicate tag on
+                    every navigation. The guard in the example above makes that harmless, but app-level is
+                    still the right place.
+                  </div>
+                </section>
+
+                <section id="dynamic" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Content that loads late</h2>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    A common worry: the script loads at startup, but your page content arrives afterwards
+                    — from a fetch, a client-side route change, or a modal opening. Does the block still
+                    get wired up?
+                  </p>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    <strong>Yes, automatically.</strong> Every script attaches a
+                    <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">MutationObserver</code> to the document and re-runs its initialisation whenever
+                    new nodes appear. Elements it has already handled are skipped, so re-binding costs
+                    almost nothing.
+                  </p>
+                  <div class="mb-4 code-snippet overflow-hidden rounded-xl border border-slate-800 shadow-sm">
+                    <div class="flex items-center justify-between border-b border-white/5 bg-[#1e1e2e] px-4 py-2">
+                      <div class="flex items-center gap-1.5">
+                        <span class="h-2.5 w-2.5 rounded-full bg-[#ff5f56]"></span>
+                        <span class="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]"></span>
+                        <span class="h-2.5 w-2.5 rounded-full bg-[#27c93f]"></span>
+                        <span class="ml-2 font-mono text-xs text-slate-400">nothing extra to do</span>
+                      </div>
+                      <button type="button" class="code-snippet-copy flex items-center gap-1.5 rounded-md border border-white/10 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:bg-white/10"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+                    </div>
+                    <pre class="scroll-slim overflow-x-auto bg-[#181825] py-3"><code class="block font-mono text-[13px] leading-relaxed text-slate-200" data-code="// Content that arrives AFTER the script loaded — a client-side route&#10;// change, a fetch that resolves late, a modal — needs no extra work.&#10;//&#10;// Each script attaches a MutationObserver to the document and re-runs its&#10;// own initialisation whenever new nodes appear. Already-initialised&#10;// elements are skipped, so re-binding is cheap and safe.&#10;&#10;export default function PageView({ slug }) {&#10;  const html = usePageContent(slug);   // resolves whenever&#10;&#10;  // No init call, no cleanup, no re-run on slug change.&#10;  return &lt;div dangerouslySetInnerHTML={{ __html: html }} /&gt;;&#10;}">// Content that arrives AFTER the script loaded — a client-side route
+// change, a fetch that resolves late, a modal — needs no extra work.
+//
+// Each script attaches a MutationObserver to the document and re-runs its
+// own initialisation whenever new nodes appear. Already-initialised
+// elements are skipped, so re-binding is cheap and safe.
+
+export default function PageView({ slug }) {
+  const html = usePageContent(slug);   // resolves whenever
+
+  // No init call, no cleanup, no re-run on slug change.
+  return &lt;div dangerouslySetInnerHTML={{ __html: html }} /&gt;;
+}</code></pre>
+                  </div>
+                  <div class="my-4 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400">
+                    <strong class="text-ink dark:text-slate-100">No init function to call.</strong>
+                    There's no <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">window.PagePilot*.init()</code> API — the scripts are self-contained
+                    and self-rebinding. If a block isn't working after a route change, the cause is
+                    something else; see Troubleshooting.
+                  </div>
+                </section>
+
+                <section id="animations" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Animations</h2>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    Seven blocks — <strong>Image</strong>, <strong>Container</strong>,
+                    <strong>Button</strong>, <strong>Avatar</strong>, <strong>Logo</strong>,
+                    <strong>Heading</strong> and <strong>Text</strong> — have an animation section in their
+                    sidebar. All of them are driven by the single
+                    <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">pagePilotAnimation.js</code> script.
+                  </p>
+
+                  <p class="mt-6 mb-2 font-semibold text-ink dark:text-slate-100">Options</p>
+                  <div class="scroll-slim overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+                    <table class="w-full border-collapse text-sm">
+                      <thead>
+                        <tr class="bg-slate-50 text-left text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                          <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold dark:border-slate-700">Property</th>
+                          <th class="border-b border-slate-200 px-4 py-2.5 font-semibold dark:border-slate-700">Description</th>
+                          <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold dark:border-slate-700">Type</th>
+                          <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold dark:border-slate-700">Default</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">type</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">fade-in, slide-left, slide-right, slide-up, slide-down, zoom-in, or bounce. Set to none to disable.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">enum</code></td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="font-mono text-[13px] text-slate-700 dark:text-slate-300">none</code></td></tr>
+                        <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">trigger</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">load — plays immediately. scroll — plays when the element enters the viewport. hover / click — plays on interaction.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">enum</code></td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="font-mono text-[13px] text-slate-700 dark:text-slate-300">load</code></td></tr>
+                        <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">speed</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">slow (1.2s), medium (0.7s), or fast (0.35s).</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">enum</code></td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="font-mono text-[13px] text-slate-700 dark:text-slate-300">medium</code></td></tr>
+                        <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">delay</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">Milliseconds to wait before playing, up to 10000. Useful for staggering several elements.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">number</code></td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="font-mono text-[13px] text-slate-700 dark:text-slate-300">0</code></td></tr>
+                        <tr class="align-top last:[&amp;>td]:border-b-0"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">disableOnMobile</code></td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">Skips the animation at mobile width, where entrance motion is often more distracting than useful.</td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="rounded bg-emerald-50 px-1.5 py-0.5 font-mono text-[13px] text-emerald-700">boolean</code></td><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="font-mono text-[13px] text-slate-700 dark:text-slate-300">false</code></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <p class="mt-6 mb-2 font-semibold text-ink dark:text-slate-100">How it renders</p>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    The editor writes your settings onto the element as data attributes. The stylesheet
+                    defines the motion; the script reads the attributes and applies the timing.
+                  </p>
+                  <div class="mb-4 code-snippet overflow-hidden rounded-xl border border-slate-800 shadow-sm">
+                    <div class="flex items-center justify-between border-b border-white/5 bg-[#1e1e2e] px-4 py-2">
+                      <div class="flex items-center gap-1.5">
+                        <span class="h-2.5 w-2.5 rounded-full bg-[#ff5f56]"></span>
+                        <span class="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]"></span>
+                        <span class="h-2.5 w-2.5 rounded-full bg-[#27c93f]"></span>
+                        <span class="ml-2 font-mono text-xs text-slate-400">published markup</span>
+                      </div>
+                      <button type="button" class="code-snippet-copy flex items-center gap-1.5 rounded-md border border-white/10 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:bg-white/10"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+                    </div>
+                    <pre class="scroll-slim overflow-x-auto bg-[#181825] py-3"><code class="block font-mono text-[13px] leading-relaxed text-slate-200" data-code="&lt;!-- What the editor emits for an animated block. The runtime script&#10;     reads these attributes; the stylesheet defines the motion. --&gt;&#10;&lt;div&#10;  data-animate-type=&quot;slide-up&quot;&#10;  data-animate-trigger=&quot;scroll&quot;&#10;  data-animate-speed=&quot;medium&quot;&#10;  data-animate-delay=&quot;200&quot;&#10;&gt;&#10;  ...your block...&#10;&lt;/div&gt;">&lt;!-- What the editor emits for an animated block. The runtime script
+     reads these attributes; the stylesheet defines the motion. --&gt;
+&lt;div
+  data-animate-type="slide-up"
+  data-animate-trigger="scroll"
+  data-animate-speed="medium"
+  data-animate-delay="200"
+&gt;
+  ...your block...
+&lt;/div&gt;</code></pre>
+                  </div>
+
+                  <div class="my-4 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400">
+                    <strong class="text-ink dark:text-slate-100">Nothing shifts on the page.</strong>
+                    Animations only ever use <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">transform</code> and <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">opacity</code> — never width,
+                    height or margin — so playing one can't reflow the page or push content around.
+                  </div>
+
+                  <p class="mt-6 mb-2 font-semibold text-ink dark:text-slate-100">Without the script</p>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    This is the one case worth understanding properly. Elements set to animate on
+                    <strong>scroll</strong>, <strong>hover</strong> or <strong>click</strong> would
+                    normally start hidden, waiting for their trigger — so if the script never loaded, they
+                    would stay invisible forever.
+                  </p>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    To prevent that, the "start hidden" rule is scoped behind a class that
+                    <em>only the script itself adds</em>, once it has loaded and bound. No script means the
+                    rule never applies and every element simply renders in its normal, visible state.
+                  </p>
+                  <div class="my-4 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400">
+                    <strong class="text-ink dark:text-slate-100">So a missing animation script costs you the animation, not the content.</strong>
+                    Worth knowing when deciding whether to bother including it — a page without it looks
+                    static, never broken.
+                  </div>
+
+                  <p class="mt-6 mb-2 font-semibold text-ink dark:text-slate-100">Reduced motion</p>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    Visitors who have asked their operating system to reduce motion get no animations. This
+                    is handled for you and isn't configurable.
+                  </p>
+                </section>
+
+                <section id="troubleshooting" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Troubleshooting</h2>
+
+                  <p class="mt-6 mb-2 font-semibold text-ink dark:text-slate-100">The block renders but doesn't respond</p>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    The script isn't running. Open your browser's Network tab and check whether the
+                    <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">pagePilot*.js</code> request appears and returns 200. If it isn't there at all,
+                    you're hitting the <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">innerHTML</code> problem — load the script from your app shell
+                    instead.
+                  </p>
+
+                  <p class="mt-6 mb-2 font-semibold text-ink dark:text-slate-100">Works in preview, not on the live site</p>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    Page Pilot's own preview renders the page directly, so injected script tags run
+                    normally. Your application probably embeds the HTML instead. Same fix as above.
+                  </p>
+
+                  <p class="mt-6 mb-2 font-semibold text-ink dark:text-slate-100">Blocked by Content-Security-Policy</p>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    If your site sets a CSP header, it must allow the Page Pilot script host. A blocked
+                    script shows as a console error naming the directive that rejected it.
+                  </p>
+                  <div class="mb-4 code-snippet overflow-hidden rounded-xl border border-slate-800 shadow-sm">
+                    <div class="flex items-center justify-between border-b border-white/5 bg-[#1e1e2e] px-4 py-2">
+                      <div class="flex items-center gap-1.5">
+                        <span class="h-2.5 w-2.5 rounded-full bg-[#ff5f56]"></span>
+                        <span class="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]"></span>
+                        <span class="h-2.5 w-2.5 rounded-full bg-[#27c93f]"></span>
+                        <span class="ml-2 font-mono text-xs text-slate-400">CSP header</span>
+                      </div>
+                      <button type="button" class="code-snippet-copy flex items-center gap-1.5 rounded-md border border-white/10 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:bg-white/10"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+                    </div>
+                    <pre class="scroll-slim overflow-x-auto bg-[#181825] py-3"><code class="block font-mono text-[13px] leading-relaxed text-slate-200" data-code="# If your site sends a Content-Security-Policy header, allow the script host.&#10;Content-Security-Policy: script-src 'self' https://pagepilot.fabbuilder.com;"># If your site sends a Content-Security-Policy header, allow the script host.
+Content-Security-Policy: script-src 'self' https://pagepilot.fabbuilder.com;</code></pre>
+                  </div>
+
+                  <p class="mt-6 mb-2 font-semibold text-ink dark:text-slate-100">Animations never play</p>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    Check the trigger first — an element set to <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">scroll</code> only animates when
+                    scrolled into view, so one already visible on load may look like it did nothing. Then
+                    check <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">disableOnMobile</code>, and whether the visitor has reduced motion enabled.
+                  </p>
+
+                  <p class="mt-6 mb-2 font-semibold text-ink dark:text-slate-100">Works on first load, breaks after navigating</p>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    The scripts re-bind on DOM changes automatically, so this usually means the script tag
+                    was removed along with the previous page's markup — a sign it was loaded inside a
+                    per-page component rather than the app shell.
+                  </p>
+                </section>
+              </article>
+            </div>
+
+            <aside id="doc-right-rail" class="hidden w-64 shrink-0 xl:block"></aside>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    window.PAGE_DOC_CONFIG = {
+      title: 'Runtime Scripts & Animations',
+      subModules: [
+        { to: 'pages-fetch-pages.html', label: 'Fetch Pages' },
+        { to: 'pages-template-variables.html', label: 'Create a Template' },
+        { to: 'pages-link-page-to-menu.html', label: 'Link a Page to a Menu' },
+        { to: 'pages-external-sections.html', label: 'External Sections' },
+        { to: 'pages-runtime-scripts.html', label: 'Runtime Scripts & Animations' },
+        { to: 'pages-build-triggers.html', label: 'Automated Build Triggers' },
+        { to: 'pages-editor-css.html', label: 'Editor Block CSS' },
+      ],
+      subModulesLabel: 'Pages',
+      sections: [
+        { id: 'overview', label: 'Why scripts are needed' },
+        { id: 'which', label: 'Which block needs which' },
+        { id: 'enabling', label: 'Turning them on' },
+        { id: 'embedding', label: 'Loading them yourself' },
+        { id: 'dynamic', label: 'Content that loads late' },
+        { id: 'animations', label: 'Animations' },
+        { id: 'troubleshooting', label: 'Troubleshooting' },
+      ],
+    };
+  </script>
+  <script src="site.js" defer></script>
+</body>
+</html>

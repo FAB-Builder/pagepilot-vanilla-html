@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flex Columns Block — PagePilot Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <!-- Favicons (mirrors the React app's set) -->
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" sizes="120x120" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="mask-icon" href="safari-pinned-tab.svg" color="#5bbad5" />
+  <meta name="msapplication-TileColor" content="#da532c" />
+  <meta name="theme-color" content="#ffffff" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem('pp-theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if (theme === 'dark') document.documentElement.classList.add('dark');
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: { DEFAULT: '#5550ff', dark: '#4338ca', tint: '#eef2ff' },
+            canvas: '#fafafa',
+            ink: '#0f172a',
+            muted: '#64748b',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+            mono: ['SFMono-Regular', 'Consolas', 'Menlo', 'monospace'],
+          },
+          boxShadow: {
+            card: '0 1px 2px 0 rgba(15, 23, 42, 0.04), 0 1px 3px 0 rgba(15, 23, 42, 0.06)',
+            soft: '0 4px 16px -4px rgba(15, 23, 42, 0.08)',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="site.css" />
+</head>
+<body class="font-sans">
+  <div class="flex h-screen flex-col overflow-hidden">
+    <header id="site-header" class="z-20 shrink-0 border-b border-slate-200/80 bg-white/80 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/80"></header>
+
+    <div class="flex flex-1 overflow-hidden">
+      <main class="scroll-slim flex-1 overflow-y-auto">
+        <div class="mx-auto max-w-[1700px] px-4 pb-16 pt-8 sm:px-6">
+          <div class="lg:flex lg:gap-6 xl:gap-10">
+            <aside id="doc-left-rail" class="hidden w-56 shrink-0 lg:block xl:w-64"></aside>
+
+            <div class="min-w-0 lg:w-0 lg:flex-1 overflow-x-hidden">
+              <article>
+                <header class="mb-8 border-b border-slate-200 pb-6 dark:border-slate-700">
+                  <h1 class="mt-1 text-3xl font-bold">Flex Columns Block</h1>
+                  <p class="mt-3 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+                    Flexbox-based columns that can stay in a row or wrap onto multiple lines, with
+                    per-column width control and a per-device row layout.
+                  </p>
+                </header>
+
+                <section id="overview" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Overview</h2>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    A new Flex Columns block starts with two equal columns and a 16px gap. Unlike the
+                    table-based <strong>Columns</strong> block, this one uses real flexbox — so columns
+                    can wrap, stretch, and size themselves individually.
+                  </p>
+                </section>
+
+                <section id="layout" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Columns &amp; row layout</h2>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">number (min 2)</code>
+                      <span class="text-slate-400 dark:text-slate-500">default: <code class="font-mono">2</code></span>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Columns</strong> — a stepper. Adding a column adds a new per-column section below.</div>
+                  </div>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">'row' | 'wrap'</code>
+                      <span class="text-slate-400 dark:text-slate-500">default: <code class="font-mono">row</code></span>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Layout</strong> — <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">row</code> keeps all columns on one line; <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">wrap</code> lets them flow onto additional lines when they don't fit.</div>
+                  </div>
+                  <div class="my-4 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400">
+                    <strong class="text-ink dark:text-slate-100">Row layout is stored per device.</strong>
+                    This control targets whichever device tab is active, writing
+                    <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">desktopLayout</code>, <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">tabletLayout</code>, or
+                    <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">mobileLayout</code>. Mobile defaults to <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">wrap</code> even when you haven't
+                    set it, since a multi-column row rarely fits on a phone.
+                  </div>
+                </section>
+
+                <section id="options" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Gap, align &amp; column options</h2>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">number</code>
+                      <span class="text-slate-400 dark:text-slate-500">default: <code class="font-mono">16</code></span>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Gap</strong> — space between columns, in px.</div>
+                  </div>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">'flex-start' | 'center' | 'flex-end' | 'stretch'</code>
+                      <span class="text-slate-400 dark:text-slate-500">default: <code class="font-mono">flex-start</code></span>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Align</strong> — vertical alignment of columns against each other: top, centre, bottom, or stretch to equal height.</div>
+                  </div>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">boolean</code>
+                      <span class="text-slate-400 dark:text-slate-500">default: <code class="font-mono">true</code></span>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Equal columns</strong> — forces every column to the same width, ignoring per-column width settings.</div>
+                  </div>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">boolean</code>
+                      <span class="text-slate-400 dark:text-slate-500">default: <code class="font-mono">false</code></span>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Reverse order</strong> — flips the visual order of the columns without moving the underlying blocks.</div>
+                  </div>
+                </section>
+
+                <section id="per-column" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Per-column settings</h2>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    Below the layout section, each column gets its own collapsible section for
+                    individual width and styling — useful for an asymmetric split like a wide content
+                    column beside a narrow sidebar. These apply only when
+                    <strong>Equal columns</strong> is off.
+                  </p>
+                </section>
+
+                <section id="appearance" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Appearance</h2>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">color | null</code>
+                      <span class="text-slate-400 dark:text-slate-500">default: <code class="font-mono">null</code></span>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Color</strong> — background behind the columns.</div>
+                  </div>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">per-side spacing</code>
+                      <span class="text-slate-400 dark:text-slate-500">default: <code class="font-mono">0 on all sides</code></span>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Padding</strong> and <strong class="text-ink dark:text-slate-100">Margin</strong></div>
+                  </div>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">number | per-corner</code>
+                      <span class="text-slate-400 dark:text-slate-500">default: <code class="font-mono">0</code></span>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Radius</strong></div>
+                  </div>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">color | null</code>
+                      <span class="text-slate-400 dark:text-slate-500">default: <code class="font-mono">null</code></span>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Border</strong> color. Setting it reveals a per-side <strong class="text-ink dark:text-slate-100">Border width</strong> control, defaulting to 1px all round.</div>
+                  </div>
+                </section>
+
+                <section id="responsive" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Per-device behaviour</h2>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    <strong>Layout</strong> (row vs wrap) is genuinely per-device via
+                    <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">desktopLayout</code> / <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">tabletLayout</code> / <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">mobileLayout</code>,
+                    published as real <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">@media</code> CSS. Background, padding, margin, radius, and
+                    border also differ per device.
+                  </p>
+                  <div class="my-4 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400">
+                    <strong class="text-ink dark:text-slate-100">Not per-device.</strong>
+                    Column count, gap, align, equal-columns, and reverse-order are shared across devices
+                    and hidden on the Tablet/Mobile tabs.
+                  </div>
+                </section>
+              </article>
+            </div>
+
+            <aside id="doc-right-rail" class="hidden w-64 shrink-0 xl:block"></aside>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    window.PAGE_DOC_CONFIG = {
+      title: 'Flex Columns',
+
+      subModules: [
+        // Text/Content
+        { to: 'blocks-heading.html', label: 'Heading' },
+        { to: 'blocks-text.html', label: 'Text' },
+        { to: 'blocks-list.html', label: 'List' },
+        { to: 'blocks-table.html', label: 'Table' },
+        { to: 'blocks-markdown.html', label: 'Markdown' },
+        { to: 'blocks-quill.html', label: 'Quill Editor' },
+        // Actions/Controls
+        { to: 'blocks-button.html', label: 'Button' },
+        { to: 'blocks-button-group.html', label: 'Button Group' },
+        { to: 'blocks-accordion.html', label: 'Accordion' },
+        { to: 'blocks-tabs.html', label: 'Tabs' },
+        { to: 'blocks-stepper.html', label: 'Stepper' },
+        // Media
+        { to: 'blocks-image.html', label: 'Image' },
+        { to: 'blocks-logo.html', label: 'Logo' },
+        { to: 'blocks-video.html', label: 'Video' },
+        { to: 'blocks-avatar.html', label: 'Avatar' },
+        // Layout/Structure
+        { to: 'blocks-container.html', label: 'Container' },
+        { to: 'blocks-columns.html', label: 'Columns' },
+        { to: 'blocks-flex-columns.html', label: 'Flex Columns' },
+        { to: 'blocks-grid.html', label: 'Grid' },
+        { to: 'blocks-carousel.html', label: 'Carousel' },
+        { to: 'blocks-pagination.html', label: 'Pagination' },
+        { to: 'blocks-marquee.html', label: 'Marquee' },
+        { to: 'blocks-breadcrumb.html', label: 'Breadcrumb' },
+        { to: 'blocks-divider.html', label: 'Divider' },
+        { to: 'blocks-spacer.html', label: 'Spacer' },
+        { to: 'blocks-html.html', label: 'HTML' },
+        // Embeds/Integrations
+        { to: 'blocks-menu.html', label: 'Menu' },
+        { to: 'blocks-forms-picker.html', label: 'Forms' },
+        { to: 'blocks-demo-picker.html', label: 'Demo' },
+        { to: 'blocks-app-banner-picker.html', label: 'App Banner' },
+        { to: 'blocks-calendly.html', label: 'Calendly' },
+        { to: 'blocks-timer.html', label: 'Timer' },
+        { to: 'blocks-iframe.html', label: 'Iframe' },
+        // Support/Utility
+        { to: 'blocks-progress.html', label: 'Progress' },
+        { to: 'blocks-rating.html', label: 'Rating' },
+        { to: 'blocks-accessibility-tools.html', label: 'Accessibility Tools' },
+        { to: 'blocks-skip-link.html', label: 'Skip Link' },
+      ],
+      subModulesLabel: 'Blocks',
+      sections: [
+        { id: 'overview', label: 'Overview' },
+        { id: 'layout', label: 'Columns & row layout' },
+        { id: 'options', label: 'Gap, align & column options' },
+        { id: 'per-column', label: 'Per-column settings' },
+        { id: 'appearance', label: 'Appearance' },
+        { id: 'responsive', label: 'Per-device behaviour' },
+      ],
+    };
+  </script>
+  <script src="site.js" defer></script>
+</body>
+</html>

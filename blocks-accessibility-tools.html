@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accessibility Tools Block — PagePilot Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <!-- Favicons (mirrors the React app's set) -->
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" sizes="120x120" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="mask-icon" href="safari-pinned-tab.svg" color="#5bbad5" />
+  <meta name="msapplication-TileColor" content="#da532c" />
+  <meta name="theme-color" content="#ffffff" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem('pp-theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if (theme === 'dark') document.documentElement.classList.add('dark');
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: { DEFAULT: '#5550ff', dark: '#4338ca', tint: '#eef2ff' },
+            canvas: '#fafafa',
+            ink: '#0f172a',
+            muted: '#64748b',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+            mono: ['SFMono-Regular', 'Consolas', 'Menlo', 'monospace'],
+          },
+          boxShadow: {
+            card: '0 1px 2px 0 rgba(15, 23, 42, 0.04), 0 1px 3px 0 rgba(15, 23, 42, 0.06)',
+            soft: '0 4px 16px -4px rgba(15, 23, 42, 0.08)',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="site.css" />
+</head>
+<body class="font-sans">
+  <div class="flex h-screen flex-col overflow-hidden">
+    <header id="site-header" class="z-20 shrink-0 border-b border-slate-200/80 bg-white/80 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/80"></header>
+
+    <div class="flex flex-1 overflow-hidden">
+      <main class="scroll-slim flex-1 overflow-y-auto">
+        <div class="mx-auto max-w-[1700px] px-4 pb-16 pt-8 sm:px-6">
+          <div class="lg:flex lg:gap-6 xl:gap-10">
+            <aside id="doc-left-rail" class="hidden w-56 shrink-0 lg:block xl:w-64"></aside>
+
+            <div class="min-w-0 lg:w-0 lg:flex-1 overflow-x-hidden">
+              <article>
+                <header class="mb-8 border-b border-slate-200 pb-6 dark:border-slate-700">
+                  <h1 class="mt-1 text-3xl font-bold">Accessibility Tools Block</h1>
+                  <p class="mt-3 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+                    A visitor-facing accessibility widget — a button that opens a panel of display
+                    adjustments: high contrast, larger text, link highlighting, and more.
+                  </p>
+                </header>
+
+                <section id="overview" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Overview</h2>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    Drop the block on a page and visitors get a control for adapting the page to their own
+                    needs, without you building any of it. The adjustments apply to the whole page, not
+                    just the block.
+                  </p>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    You'll find it under <strong>Support/Utility</strong> in the Add Block menu.
+                  </p>
+                  <div class="my-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-slate-600 dark:border-emerald-900 dark:bg-emerald-950/20 dark:text-slate-400">
+                    <strong class="text-ink dark:text-slate-100">This one really is interactive.</strong>
+                    Unlike most blocks, Accessibility Tools ships its own JavaScript alongside the markup,
+                    so the toggles genuinely work in the published page. No wiring needed on your side.
+                  </div>
+                  <div class="my-4 rounded-xl border border-indigo-200 bg-indigo-50 p-4 text-sm text-slate-600 dark:border-indigo-900 dark:bg-indigo-950/20 dark:text-slate-400">
+                    <strong class="text-ink dark:text-slate-100">It complements a Skip Link, it doesn't replace it.</strong>
+                    This block helps with <em>display</em> preferences. Keyboard navigation is a separate
+                    concern — see the <strong>Skip Link</strong> block for that.
+                  </div>
+                </section>
+
+                <section id="render-mode" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Inline or floating</h2>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">'inline' | 'floating'</code>
+                      <span class="text-slate-400 dark:text-slate-500">default: <code class="font-mono">floating</code></span>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Render mode</strong></div>
+                  </div>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    <strong>Floating</strong> pins the trigger to a corner of the viewport, where it stays
+                    as the visitor scrolls — the usual pattern for an accessibility widget, and reachable
+                    from anywhere on the page.
+                  </p>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    <strong>Inline</strong> places the trigger in the page flow, wherever you positioned
+                    the block. Better when you want the control in a specific place, like a footer utility
+                    row.
+                  </p>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">'top-right' | 'top-left' | 'bottom-right' | 'bottom-left'</code>
+                      <span class="text-slate-400 dark:text-slate-500">default: <code class="font-mono">top-right</code></span>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Position</strong> — which corner the floating trigger sits in. Ignored in inline mode.</div>
+                  </div>
+                </section>
+
+                <section id="features" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">The feature toggles</h2>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    Each option below adds one button to the panel. Turn off anything you don't want
+                    offered — the panel's groups disappear automatically when all their buttons are off.
+                  </p>
+
+                  <p class="mt-5 mb-1 font-semibold text-ink dark:text-slate-100">Color</p>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">boolean</code>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">High contrast</strong> — increases the contrast of the whole page.</div>
+                  </div>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">boolean</code>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Invert colors</strong> — flips the page to an inverted palette. Images, video and iframes are inverted a second time so photos still look correct.</div>
+                  </div>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">boolean</code>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Grayscale</strong> — removes all color saturation.</div>
+                  </div>
+
+                  <p class="mt-5 mb-1 font-semibold text-ink dark:text-slate-100">Text</p>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">boolean</code>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Text size</strong> — adds three buttons (<code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">A-</code>, <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">A+</code>, <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">A++</code>) for stepping the page's text size down and up.</div>
+                  </div>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">boolean</code>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Text spacing</strong> — widens letter and word spacing.</div>
+                  </div>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">boolean</code>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Line height</strong> — increases the space between lines.</div>
+                  </div>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">boolean</code>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Highlight links</strong> — makes every link visually obvious, for visitors who can't rely on color alone to spot them.</div>
+                  </div>
+
+                  <p class="mt-5 mb-1 font-semibold text-ink dark:text-slate-100">Other</p>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">boolean</code>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Hide images</strong> — strips imagery to reduce visual noise.</div>
+                  </div>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">boolean</code>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Big cursor</strong> — swaps in an enlarged cursor.</div>
+                  </div>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">boolean</code>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Reset all</strong> — adds a button that clears every adjustment at once. Worth keeping on; without it a visitor has to remember which toggles they flipped.</div>
+                  </div>
+                </section>
+
+                <section id="trigger" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">The trigger button</h2>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">string</code>
+                      <span class="text-slate-400 dark:text-slate-500">default: <code class="font-mono">Accessibility</code></span>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Trigger text</strong> — the label on the button.</div>
+                  </div>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">boolean</code>
+                      <span class="text-slate-400 dark:text-slate-500">default: <code class="font-mono">true</code></span>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Show label text</strong> — turn it off for an icon-only button, which takes up far less room in a floating corner.</div>
+                  </div>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">string</code>
+                      <span class="text-slate-400 dark:text-slate-500">default: <code class="font-mono">Accessibility tools</code></span>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Trigger label</strong> — the accessible name announced by screen readers. Keep this set even when the visible text is hidden, otherwise the button is announced as unlabelled.</div>
+                  </div>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">'accessibility' | 'universal-access' | 'person' | 'eye' | 'info'</code>
+                      <span class="text-slate-400 dark:text-slate-500">default: <code class="font-mono">accessibility</code></span>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Icon</strong></div>
+                  </div>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">color</code>
+                      <span class="text-slate-400 dark:text-slate-500">default: <code class="font-mono">#2563eb</code></span>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Trigger background</strong></div>
+                  </div>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">color</code>
+                      <span class="text-slate-400 dark:text-slate-500">default: <code class="font-mono">#ffffff</code></span>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Trigger text color</strong></div>
+                  </div>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">number</code>
+                      <span class="text-slate-400 dark:text-slate-500">default: <code class="font-mono">13</code></span>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Trigger font size</strong> — in px.</div>
+                  </div>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">number</code>
+                      <span class="text-slate-400 dark:text-slate-500">default: <code class="font-mono">999</code></span>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Trigger border radius</strong> — the default is deliberately huge, giving a fully rounded pill.</div>
+                  </div>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">per-side spacing</code>
+                      <span class="text-slate-400 dark:text-slate-500">default: <code class="font-mono">8 / 14</code></span>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Trigger padding</strong> and <strong class="text-ink dark:text-slate-100">Trigger margin</strong> — around the button itself, distinct from the block's own padding and margin.</div>
+                  </div>
+                </section>
+
+                <section id="responsive" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Per-device behaviour</h2>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    The block's own padding, margin, and alignment can differ per device. Each device falls
+                    back to <strong>Desktop</strong> when unset; Tablet and Mobile are independent.
+                  </p>
+                  <div class="my-4 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400">
+                    <strong class="text-ink dark:text-slate-100">Not per-device.</strong>
+                    Render mode, position, the feature toggles, and every trigger setting are shared across
+                    devices.
+                  </div>
+                </section>
+              </article>
+            </div>
+
+            <aside id="doc-right-rail" class="hidden w-64 shrink-0 xl:block"></aside>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    window.PAGE_DOC_CONFIG = {
+      title: 'Accessibility Tools',
+
+      subModules: [
+        // Text/Content
+        { to: 'blocks-heading.html', label: 'Heading' },
+        { to: 'blocks-text.html', label: 'Text' },
+        { to: 'blocks-list.html', label: 'List' },
+        { to: 'blocks-table.html', label: 'Table' },
+        { to: 'blocks-markdown.html', label: 'Markdown' },
+        { to: 'blocks-quill.html', label: 'Quill Editor' },
+        // Actions/Controls
+        { to: 'blocks-button.html', label: 'Button' },
+        { to: 'blocks-button-group.html', label: 'Button Group' },
+        { to: 'blocks-accordion.html', label: 'Accordion' },
+        { to: 'blocks-tabs.html', label: 'Tabs' },
+        { to: 'blocks-stepper.html', label: 'Stepper' },
+        // Media
+        { to: 'blocks-image.html', label: 'Image' },
+        { to: 'blocks-logo.html', label: 'Logo' },
+        { to: 'blocks-video.html', label: 'Video' },
+        { to: 'blocks-avatar.html', label: 'Avatar' },
+        // Layout/Structure
+        { to: 'blocks-container.html', label: 'Container' },
+        { to: 'blocks-columns.html', label: 'Columns' },
+        { to: 'blocks-flex-columns.html', label: 'Flex Columns' },
+        { to: 'blocks-grid.html', label: 'Grid' },
+        { to: 'blocks-carousel.html', label: 'Carousel' },
+        { to: 'blocks-pagination.html', label: 'Pagination' },
+        { to: 'blocks-marquee.html', label: 'Marquee' },
+        { to: 'blocks-breadcrumb.html', label: 'Breadcrumb' },
+        { to: 'blocks-divider.html', label: 'Divider' },
+        { to: 'blocks-spacer.html', label: 'Spacer' },
+        { to: 'blocks-html.html', label: 'HTML' },
+        // Embeds/Integrations
+        { to: 'blocks-menu.html', label: 'Menu' },
+        { to: 'blocks-forms-picker.html', label: 'Forms' },
+        { to: 'blocks-demo-picker.html', label: 'Demo' },
+        { to: 'blocks-app-banner-picker.html', label: 'App Banner' },
+        { to: 'blocks-calendly.html', label: 'Calendly' },
+        { to: 'blocks-timer.html', label: 'Timer' },
+        { to: 'blocks-iframe.html', label: 'Iframe' },
+        // Support/Utility
+        { to: 'blocks-progress.html', label: 'Progress' },
+        { to: 'blocks-rating.html', label: 'Rating' },
+        { to: 'blocks-accessibility-tools.html', label: 'Accessibility Tools' },
+        { to: 'blocks-skip-link.html', label: 'Skip Link' },
+      ],
+      subModulesLabel: 'Blocks',
+      sections: [
+        { id: 'overview', label: 'Overview' },
+        { id: 'render-mode', label: 'Inline or floating' },
+        { id: 'features', label: 'The feature toggles' },
+        { id: 'trigger', label: 'The trigger button' },
+        { id: 'responsive', label: 'Per-device behaviour' },
+      ],
+    };
+  </script>
+  <script src="site.js" defer></script>
+</body>
+</html>

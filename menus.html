@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menus — PagePilot Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <!-- Favicons (mirrors the React app's set) -->
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" sizes="120x120" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="mask-icon" href="safari-pinned-tab.svg" color="#5bbad5" />
+  <meta name="msapplication-TileColor" content="#da532c" />
+  <meta name="theme-color" content="#ffffff" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem('pp-theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if (theme === 'dark') document.documentElement.classList.add('dark');
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: { DEFAULT: '#5550ff', dark: '#4338ca', tint: '#eef2ff' },
+            canvas: '#fafafa',
+            ink: '#0f172a',
+            muted: '#64748b',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+            mono: ['SFMono-Regular', 'Consolas', 'Menlo', 'monospace'],
+          },
+          boxShadow: {
+            card: '0 1px 2px 0 rgba(15, 23, 42, 0.04), 0 1px 3px 0 rgba(15, 23, 42, 0.06)',
+            soft: '0 4px 16px -4px rgba(15, 23, 42, 0.08)',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="site.css" />
+</head>
+<body class="font-sans">
+  <div class="flex h-screen flex-col overflow-hidden">
+    <header id="site-header" class="z-20 shrink-0 border-b border-slate-200/80 bg-white/80 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/80"></header>
+
+    <div class="flex flex-1 overflow-hidden">
+      <main class="scroll-slim flex-1 overflow-y-auto">
+        <div class="mx-auto max-w-[1700px] px-4 pb-16 pt-8 sm:px-6">
+          <div class="lg:flex lg:gap-6 xl:gap-10">
+            <aside id="doc-left-rail" class="hidden w-56 shrink-0 lg:block xl:w-64"></aside>
+
+            <div class="min-w-0 lg:w-0 lg:flex-1 overflow-x-hidden">
+              <article>
+                <header class="mb-8 border-b border-slate-200 pb-6 dark:border-slate-700">
+                  <h1 class="mt-1 text-3xl font-bold">Menus</h1>
+                  <p class="mt-3 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+                    Build navigation trees in
+                    <a href="https://pagepilot.fabbuilder.com/menu" target="_blank" rel="noreferrer" class="font-medium text-brand underline underline-offset-2 hover:text-brand-dark">Page Pilot → Menus</a>
+                    with a drag-and-drop builder, link each item to a page by slug, then fetch the whole tree as
+                    JSON — no deploy needed when the navigation changes.
+                  </p>
+                </header>
+
+                <section id="overview" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Overview</h2>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    A menu is a named, nested tree of items. Each item carries a
+                    <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">name</code> (the label) and an optional
+                    <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">href</code> — the slug of a Page Pilot page that opens
+                    when the item is clicked. Items without an
+                    <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">href</code> act as category headings.
+                  </p>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    Menus are authored in the admin UI and read by your app over a single unauthenticated
+                    endpoint, so you can restructure navigation without shipping code.
+                  </p>
+                  <ol class="my-4 space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-400">
+                    <li>
+                      <strong class="text-ink dark:text-slate-100">1. Create the menu</strong> — give it a name, add items,
+                      drag them into the shape you want.
+                    </li>
+                    <li>
+                      <strong class="text-ink dark:text-slate-100">2. Link items to pages</strong> — set each item's href
+                      to a published page slug. The builder colours the item so you can see at a glance
+                      whether the link resolves.
+                    </li>
+                    <li>
+                      <strong class="text-ink dark:text-slate-100">3. Fetch it in your app</strong> — call
+                      <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">/menu-by-name/{MENU_NAME}</code> and render
+                      <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">response.configuration</code>.
+                    </li>
+                  </ol>
+                </section>
+
+                <section id="create-menu" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Create a menu</h2>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    Open <a href="https://pagepilot.fabbuilder.com/menu" target="_blank" rel="noreferrer" class="font-medium text-brand underline underline-offset-2 hover:text-brand-dark">Page Pilot → Menus</a> and create a new menu. A menu needs:
+                  </p>
+                  <ul class="my-2 list-disc space-y-1.5 pl-5 text-sm text-slate-600 dark:text-slate-400">
+                    <li>
+                      <strong class="text-ink dark:text-slate-100">Name</strong> — the identifier you pass to the API. Keep
+                      it stable; renaming it breaks any app fetching by the old name.
+                    </li>
+                    <li>
+                      <strong class="text-ink dark:text-slate-100">Items</strong> — each with a label and an optional href.
+                    </li>
+                  </ul>
+                  <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    Item hrefs must match a page slug <strong>exactly</strong>, including any group prefix.
+                    If a page lives in the <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">guide</code> group and its slug is
+                    <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">guide/getting-started</code>, the menu href must be
+                    <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">guide/getting-started</code> — not
+                    <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">getting-started</code>. Leading slashes
+                    are not accepted.
+                  </p>
+                </section>
+
+                <section id="drag-and-drop" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Drag and drop</h2>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    The builder is a drag-and-drop tree. Every drop rewrites the whole structure, so what
+                    you see is exactly what gets saved.
+                  </p>
+                  <ul class="my-2 list-disc space-y-1.5 pl-5 text-sm text-slate-600 dark:text-slate-400">
+                    <li>
+                      <strong class="text-ink dark:text-slate-100">Drag vertically</strong> — reorder items within the same level.
+                    </li>
+                    <li>
+                      <strong class="text-ink dark:text-slate-100">Drag horizontally</strong> — indent an item under the one
+                      above it to nest it. The parent gains a <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">children</code> array.
+                    </li>
+                  </ul>
+                  <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    There is no depth limit — you can nest as deep as your navigation needs. Each node keeps
+                    the same shape at every level: <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">{ id, name, href, children }</code>.
+                  </p>
+                </section>
+
+                <section id="item-colours" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Green vs grey items</h2>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    The colour of an item in the builder is a <strong>link-integrity indicator</strong> — it
+                    says nothing about whether the item is published, enabled, or visible.
+                  </p>
+                  <div class="my-4 space-y-3">
+                    <div class="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/60">
+                      <span class="mt-0.5 h-3 w-3 shrink-0 rounded-full bg-emerald-500"></span>
+                      <div class="text-sm text-slate-600 dark:text-slate-400">
+                        <strong class="text-ink dark:text-slate-100">Green</strong> — the item's <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">href</code> matches
+                        an existing page slug. The link resolves.
+                      </div>
+                    </div>
+                    <div class="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/60">
+                      <span class="mt-0.5 h-3 w-3 shrink-0 rounded-full bg-slate-400"></span>
+                      <div class="text-sm text-slate-600 dark:text-slate-400">
+                        <strong class="text-ink dark:text-slate-100">Grey</strong> — no page has that slug. Usually a typo,
+                        a page that was deleted or renamed, a category-only item with no href, or an
+                        external URL.
+                      </div>
+                    </div>
+                  </div>
+                  <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    The check is an exact string match of the item's href against the list of known page
+                    slugs, which the admin refreshes whenever a page is created, updated, or deleted. A
+                    grey item still saves and still ships — it will simply 404 when a user clicks it, so
+                    treat grey as something to fix before publishing.
+                  </p>
+                </section>
+
+                <section id="validate-slugs" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Validate slugs</h2>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    Rather than eyeballing colours one item at a time, use
+                    <strong>Validate Slugs</strong> in the menu form to bulk-check a list. Paste one slug
+                    per line and the dialog splits the results into two buckets, filterable by tab
+                    (All / Found / Not Found):
+                  </p>
+                  <ul class="my-2 list-disc space-y-1.5 pl-5 text-sm text-slate-600 dark:text-slate-400">
+                    <li>
+                      <strong class="text-ink dark:text-slate-100">Found</strong> — the slug resolves to a real page.
+                    </li>
+                    <li>
+                      <strong class="text-ink dark:text-slate-100">Not Found</strong> — no page has that slug.
+                    </li>
+                  </ul>
+                  <p class="mt-3 mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    Slugs must be entered without a leading slash —
+                    <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">guide/foo</code>, not
+                    <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">/guide/foo</code>. The dialog rejects leading slashes with an inline error.
+                  </p>
+                  <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    This is the fastest way to audit a menu after a bulk page migration, or to verify a
+                    batch of slugs before wiring them into items.
+                  </p>
+                </section>
+
+                <section id="slug-changes" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">When a page slug changes</h2>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    Because menu items reference pages by slug, renaming a page slug would silently turn
+                    every referencing item grey. The admin guards against this: when you change a page's
+                    slug, it first searches all menus for items pointing at the old slug.
+                  </p>
+                  <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    If any are found, a conflicts dialog lists them and offers to rewrite those items to
+                    the new slug as part of the save. Accept it unless you have a reason to leave the old
+                    links in place.
+                  </p>
+                </section>
+
+                <section id="consume" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Consume a menu</h2>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    Fetch the menu by name and render <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">response.configuration</code> — the root array
+                    of items. Recurse into <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">children</code> for sub-levels.
+                  </p>
+                  <div class="mb-4 code-snippet overflow-hidden rounded-xl border border-slate-800 shadow-sm">
+                    <div class="flex items-center justify-between border-b border-white/5 bg-[#1e1e2e] px-4 py-2">
+                      <div class="flex items-center gap-1.5">
+                        <span class="h-2.5 w-2.5 rounded-full bg-[#ff5f56]"></span>
+                        <span class="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]"></span>
+                        <span class="h-2.5 w-2.5 rounded-full bg-[#27c93f]"></span>
+                        <span class="ml-2 font-mono text-xs text-slate-400">javascript</span>
+                      </div>
+                      <button type="button" class="code-snippet-copy flex items-center gap-1.5 rounded-md border border-white/10 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:bg-white/10"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy</button>
+                    </div>
+                    <pre class="scroll-slim overflow-x-auto bg-[#181825] py-3"><code class="block font-mono text-[13px] leading-relaxed text-slate-200" data-code="const PAGEPILOT_API = 'https://pagepilot.fabbuilder.com/api';&#10;&#10;async function fetchMenu(workspaceId, menuName) {&#10;  const res = await fetch(&#10;    `${PAGEPILOT_API}/tenant/${workspaceId}/menu-by-name/${menuName}`&#10;  );&#10;  if (!res.ok) throw new Error(`Menu fetch failed: ${res.status}`);&#10;  const data = await res.json();&#10;  return data.configuration; // root array of menu items&#10;}">const PAGEPILOT_API = 'https://pagepilot.fabbuilder.com/api';
+
+async function fetchMenu(workspaceId, menuName) {
+  const res = await fetch(
+    `${PAGEPILOT_API}/tenant/${workspaceId}/menu-by-name/${menuName}`
+  );
+  if (!res.ok) throw new Error(`Menu fetch failed: ${res.status}`);
+  const data = await res.json();
+  return data.configuration; // root array of menu items
+}</code></pre>
+                  </div>
+                  <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    When a user clicks an item, fetch its linked page with
+                    <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">/pagebypath/{href}</code> and render the returned sections.
+                  </p>
+                </section>
+
+                <section id="api" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">API reference</h2>
+                  <div class="scroll-slim overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+                    <table class="w-full border-collapse text-sm">
+                      <thead>
+                        <tr class="bg-slate-50 text-left text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                          <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold dark:border-slate-700">Field</th>
+                          <th class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-semibold dark:border-slate-700">Type</th>
+                          <th class="border-b border-slate-200 px-4 py-2.5 font-semibold dark:border-slate-700">Description</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">id</code></td><td class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-mono text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">string</td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">Unique identifier for the menu item.</td></tr>
+                        <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">name</code></td><td class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-mono text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">string</td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">Label shown in your navigation.</td></tr>
+                        <tr class="align-top"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">href</code></td><td class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-mono text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">string</td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">Slug of the Page Pilot page opened when the item is clicked. Empty for category-only items.</td></tr>
+                        <tr class="align-top last:[&amp;>td]:border-b-0"><td class="border-b border-slate-200 px-4 py-2.5 dark:border-slate-800"><code class="inline-block whitespace-nowrap rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">children</code></td><td class="whitespace-nowrap border-b border-slate-200 px-4 py-2.5 font-mono text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">MenuItem[]</td><td class="border-b border-slate-200 px-4 py-2.5 leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">Nested sub-items. Empty array for leaf nodes.</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <p class="mt-6 mb-2 font-semibold text-ink dark:text-slate-100">Endpoint</p>
+                  <div class="my-3 rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono text-sm text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                    GET /api/tenant/{WORKSPACE_ID}/menu-by-name/{MENU_NAME}
+                  </div>
+                  <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">WORKSPACE_ID</code> is your Page Pilot workspace id, from
+                    <a href="https://pagepilot.fabbuilder.com/tenant" target="_blank" rel="noreferrer" class="font-medium text-brand underline underline-offset-2 hover:text-brand-dark">pagepilot.fabbuilder.com/tenant</a>.
+                    <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">MENU_NAME</code> is the name you gave the menu in
+                    <a href="https://pagepilot.fabbuilder.com/menu" target="_blank" rel="noreferrer" class="font-medium text-brand underline underline-offset-2 hover:text-brand-dark">Page Pilot → Menus</a>. No authentication is required. Responses are
+                    safe to cache at the session level.
+                  </p>
+                </section>
+              </article>
+            </div>
+
+            <aside id="doc-right-rail" class="hidden w-56 shrink-0 xl:block"></aside>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    window.PAGE_DOC_CONFIG = {
+      title: 'Menus',
+      sections: [
+        { id: 'overview', label: 'Overview' },
+        { id: 'create-menu', label: 'Create a menu' },
+        { id: 'drag-and-drop', label: 'Drag and drop' },
+        { id: 'item-colours', label: 'Green vs grey items' },
+        { id: 'validate-slugs', label: 'Validate slugs' },
+        { id: 'slug-changes', label: 'When a page slug changes' },
+        { id: 'consume', label: 'Consume a menu' },
+        { id: 'api', label: 'API reference' },
+      ],
+    };
+  </script>
+  <script src="site.js" defer></script>
+</body>
+</html>

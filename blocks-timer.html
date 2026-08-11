@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Timer Block — PagePilot Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <!-- Favicons (mirrors the React app's set) -->
+  <link rel="shortcut icon" href="favicon.ico" />
+  <link rel="apple-touch-icon" sizes="120x120" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="mask-icon" href="safari-pinned-tab.svg" color="#5bbad5" />
+  <meta name="msapplication-TileColor" content="#da532c" />
+  <meta name="theme-color" content="#ffffff" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem('pp-theme');
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      if (theme === 'dark') document.documentElement.classList.add('dark');
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: { DEFAULT: '#5550ff', dark: '#4338ca', tint: '#eef2ff' },
+            canvas: '#fafafa',
+            ink: '#0f172a',
+            muted: '#64748b',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+            mono: ['SFMono-Regular', 'Consolas', 'Menlo', 'monospace'],
+          },
+          boxShadow: {
+            card: '0 1px 2px 0 rgba(15, 23, 42, 0.04), 0 1px 3px 0 rgba(15, 23, 42, 0.06)',
+            soft: '0 4px 16px -4px rgba(15, 23, 42, 0.08)',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="site.css" />
+</head>
+<body class="font-sans">
+  <div class="flex h-screen flex-col overflow-hidden">
+    <header id="site-header" class="z-20 shrink-0 border-b border-slate-200/80 bg-white/80 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/80"></header>
+
+    <div class="flex flex-1 overflow-hidden">
+      <main class="scroll-slim flex-1 overflow-y-auto">
+        <div class="mx-auto max-w-[1700px] px-4 pb-16 pt-8 sm:px-6">
+          <div class="lg:flex lg:gap-6 xl:gap-10">
+            <aside id="doc-left-rail" class="hidden w-56 shrink-0 lg:block xl:w-64"></aside>
+
+            <div class="min-w-0 lg:w-0 lg:flex-1 overflow-x-hidden">
+              <article>
+                <header class="mb-8 border-b border-slate-200 pb-6 dark:border-slate-700">
+                  <h1 class="mt-1 text-3xl font-bold">Timer Block</h1>
+                  <p class="mt-3 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+                    A countdown to a fixed date and time — for launches, offer deadlines, and event
+                    starts. Three visual layouts, with configurable behaviour once the deadline passes.
+                  </p>
+                </header>
+
+                <section id="overview" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Overview</h2>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    You set a target date; the block works out the remaining days, hours, minutes and
+                    seconds and renders them in your chosen layout.
+                  </p>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    You'll find it under <strong>Embeds/Integrations</strong> in the Add Block menu.
+                  </p>
+                  <div class="my-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-slate-600 dark:border-amber-900/40 dark:bg-amber-950/20 dark:text-slate-400">
+                    <strong class="text-ink dark:text-slate-100">The countdown needs a script.</strong>
+                    Page Pilot hosts a small <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">pagePilotTimer.js</code> that makes the numbers tick.
+                    Enable it when publishing, or load it yourself — see
+                    <a class="text-brand hover:underline" href="pages-runtime-scripts.html">Runtime Scripts &amp; Animations</a>
+                    . Without it the timer renders the time remaining at page load and stays there.
+                  </div>
+                </section>
+
+                <section id="layouts" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Layouts</h2>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">'digitalFlip' | 'circularProgress' | 'textInline'</code>
+                      <span class="text-slate-400 dark:text-slate-500">default: <code class="font-mono">digitalFlip</code></span>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Layout</strong></div>
+                  </div>
+
+                  <p class="mt-5 mb-1 font-semibold text-ink dark:text-slate-100">Digital flip</p>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    Each unit in its own card — the classic countdown look. The default.
+                  </p>
+
+                  <p class="mt-4 mb-1 font-semibold text-ink dark:text-slate-100">Circular progress</p>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    Each unit as an SVG ring that depletes as time runs out, with the number in the centre.
+                  </p>
+
+                  <p class="mt-4 mb-1 font-semibold text-ink dark:text-slate-100">Text inline</p>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    A single compact line of text. Best when the countdown is a supporting detail rather
+                    than the focus of the section.
+                  </p>
+
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">boolean</code>
+                      <span class="text-slate-400 dark:text-slate-500">default: <code class="font-mono">true</code></span>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Show labels</strong> — whether to print "Days", "Hours" and so on beneath (or beside) each number.</div>
+                  </div>
+                </section>
+
+                <section id="target" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Target date</h2>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">ISO date string</code>
+                      <span class="text-slate-400 dark:text-slate-500">default: <code class="font-mono">24 hours from creation</code></span>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Target date</strong> — the moment being counted down to. Stored as an ISO timestamp.</div>
+                  </div>
+                  <div class="my-4 rounded-xl border border-indigo-200 bg-indigo-50 p-4 text-sm text-slate-600 dark:border-indigo-900 dark:bg-indigo-950/20 dark:text-slate-400">
+                    <strong class="text-ink dark:text-slate-100">Time zones.</strong>
+                    The stored value is an absolute instant, and the remaining time is computed against the
+                    viewer's own clock. A visitor in another time zone sees the same amount of time
+                    remaining, not the same wall-clock target.
+                  </div>
+                </section>
+
+                <section id="expired" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">When it expires</h2>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">'hide' | 'showMessage' | 'showZeros'</code>
+                      <span class="text-slate-400 dark:text-slate-500">default: <code class="font-mono">showMessage</code></span>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Expired behaviour</strong> — what to render once the target date has passed.</div>
+                  </div>
+                  <ul class="my-3 space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-400">
+                    <li>
+                      <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">showMessage</code> — replaces the countdown with your expired message.
+                    </li>
+                    <li>
+                      <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">hide</code> — removes the block entirely, leaving no gap in the layout.
+                    </li>
+                    <li>
+                      <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">showZeros</code> — keeps the layout but freezes every unit at zero.
+                    </li>
+                  </ul>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">string</code>
+                      <span class="text-slate-400 dark:text-slate-500">default: <code class="font-mono">Offer has ended</code></span>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Expired message</strong> — used only by <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">showMessage</code>.</div>
+                  </div>
+                </section>
+
+                <section id="appearance" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Appearance</h2>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">color | null</code>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Background color</strong> — behind the timer as a whole.</div>
+                  </div>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">color | null</code>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Number color</strong> — the digits themselves.</div>
+                  </div>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">color | null</code>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Text color</strong> — the unit labels and expired message.</div>
+                  </div>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">color | null</code>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Accent color</strong> — the filled portion of the rings in the circular layout.</div>
+                  </div>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">color | null</code>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Border color</strong></div>
+                  </div>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">number | per-corner</code>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Border radius</strong> — a single value, or per-corner (<code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">topLeft</code>, <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">topRight</code>, <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">bottomRight</code>, <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">bottomLeft</code>).</div>
+                  </div>
+                  <div class="mb-3 rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                      <code class="rounded bg-slate-100 px-1.5 py-0.5 font-mono dark:bg-slate-700 dark:text-slate-300">per-side spacing</code>
+                    </div>
+                    <div class="mt-1 text-sm text-slate-600 dark:text-slate-400"><strong class="text-ink dark:text-slate-100">Padding</strong> and <strong class="text-ink dark:text-slate-100">Margin</strong></div>
+                  </div>
+                </section>
+
+                <section id="ticking" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Making it tick</h2>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    A published page is static HTML, so the markup alone can't update the numbers. The
+                    countdown is driven by <code class="rounded bg-brand-tint px-1.5 py-0.5 font-mono text-[13px] text-brand dark:bg-brand/20 dark:text-indigo-300">pagePilotTimer.js</code>, a small script Page Pilot hosts
+                    for you.
+                  </p>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    Tick <strong>Inject timer script</strong> in the Publish dialog's
+                    <strong>Scripts &amp; Styles</strong> tab and it's included automatically. If your
+                    application embeds the page by injecting raw HTML, you'll need to load the script from
+                    your app shell instead — the full explanation is in
+                    <a class="text-brand hover:underline" href="pages-runtime-scripts.html">Runtime Scripts &amp; Animations</a>
+                    .
+                  </p>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    The block tags every unit it renders with data attributes, which is how the script
+                    finds them:
+                  </p>
+                  <div class="my-3 rounded-xl border border-slate-200 bg-slate-50 p-4 font-mono text-xs leading-relaxed text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                    data-ahd-timer-target<br />
+                    data-ahd-timer-unit="days | hours | minutes | seconds"<br />
+                    data-ahd-timer-show-labels<br />
+                    data-ahd-timer-expired-behavior
+                  </div>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    Everything the countdown needs — the target date and the expiry behaviour — is present
+                    in the markup, so the script needs no configuration.
+                  </p>
+                  <div class="my-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-slate-600 dark:border-emerald-900 dark:bg-emerald-950/20 dark:text-slate-400">
+                    <strong class="text-ink dark:text-slate-100">Without the script it still renders.</strong>
+                    You get the time remaining as at page load, frozen. For a deadline days or weeks out
+                    that's often accurate enough. The live tick matters for short countdowns, where a
+                    visitor is watching the seconds change.
+                  </div>
+                </section>
+
+                <section id="responsive" class="mb-12 scroll-mt-24">
+                  <h2 class="mb-4 border-b border-slate-200 pb-2 text-xl font-bold dark:border-slate-700">Per-device behaviour</h2>
+                  <p class="mb-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    Padding, margin, and border radius can differ per device. Each device falls back to
+                    <strong>Desktop</strong> when unset; Tablet and Mobile are independent.
+                  </p>
+                  <div class="my-4 rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400">
+                    <strong class="text-ink dark:text-slate-100">Not per-device.</strong>
+                    The layout, target date, labels toggle, expiry behaviour and message are shared across
+                    devices, as are all the colors.
+                  </div>
+                </section>
+              </article>
+            </div>
+
+            <aside id="doc-right-rail" class="hidden w-64 shrink-0 xl:block"></aside>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    window.PAGE_DOC_CONFIG = {
+      title: 'Timer',
+
+      subModules: [
+        // Text/Content
+        { to: 'blocks-heading.html', label: 'Heading' },
+        { to: 'blocks-text.html', label: 'Text' },
+        { to: 'blocks-list.html', label: 'List' },
+        { to: 'blocks-table.html', label: 'Table' },
+        { to: 'blocks-markdown.html', label: 'Markdown' },
+        { to: 'blocks-quill.html', label: 'Quill Editor' },
+        // Actions/Controls
+        { to: 'blocks-button.html', label: 'Button' },
+        { to: 'blocks-button-group.html', label: 'Button Group' },
+        { to: 'blocks-accordion.html', label: 'Accordion' },
+        { to: 'blocks-tabs.html', label: 'Tabs' },
+        { to: 'blocks-stepper.html', label: 'Stepper' },
+        // Media
+        { to: 'blocks-image.html', label: 'Image' },
+        { to: 'blocks-logo.html', label: 'Logo' },
+        { to: 'blocks-video.html', label: 'Video' },
+        { to: 'blocks-avatar.html', label: 'Avatar' },
+        // Layout/Structure
+        { to: 'blocks-container.html', label: 'Container' },
+        { to: 'blocks-columns.html', label: 'Columns' },
+        { to: 'blocks-flex-columns.html', label: 'Flex Columns' },
+        { to: 'blocks-grid.html', label: 'Grid' },
+        { to: 'blocks-carousel.html', label: 'Carousel' },
+        { to: 'blocks-pagination.html', label: 'Pagination' },
+        { to: 'blocks-marquee.html', label: 'Marquee' },
+        { to: 'blocks-breadcrumb.html', label: 'Breadcrumb' },
+        { to: 'blocks-divider.html', label: 'Divider' },
+        { to: 'blocks-spacer.html', label: 'Spacer' },
+        { to: 'blocks-html.html', label: 'HTML' },
+        // Embeds/Integrations
+        { to: 'blocks-menu.html', label: 'Menu' },
+        { to: 'blocks-forms-picker.html', label: 'Forms' },
+        { to: 'blocks-demo-picker.html', label: 'Demo' },
+        { to: 'blocks-app-banner-picker.html', label: 'App Banner' },
+        { to: 'blocks-calendly.html', label: 'Calendly' },
+        { to: 'blocks-timer.html', label: 'Timer' },
+        { to: 'blocks-iframe.html', label: 'Iframe' },
+        // Support/Utility
+        { to: 'blocks-progress.html', label: 'Progress' },
+        { to: 'blocks-rating.html', label: 'Rating' },
+        { to: 'blocks-accessibility-tools.html', label: 'Accessibility Tools' },
+        { to: 'blocks-skip-link.html', label: 'Skip Link' },
+      ],
+      subModulesLabel: 'Blocks',
+      sections: [
+        { id: 'overview', label: 'Overview' },
+        { id: 'layouts', label: 'Layouts' },
+        { id: 'target', label: 'Target date' },
+        { id: 'expired', label: 'When it expires' },
+        { id: 'appearance', label: 'Appearance' },
+        { id: 'ticking', label: 'Making it tick' },
+        { id: 'responsive', label: 'Per-device behaviour' },
+      ],
+    };
+  </script>
+  <script src="site.js" defer></script>
+</body>
+</html>
